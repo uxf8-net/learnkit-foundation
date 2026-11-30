@@ -1,8 +1,8 @@
-import { stencil } from '@stencil/vitest';
+import { stencilVitestPlugin } from '@stencil/vitest/plugin';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-  plugins: [stencil()],
+  plugins: [stencilVitestPlugin()],
   test: {
     globals: true,
   },
