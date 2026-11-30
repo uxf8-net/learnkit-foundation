@@ -3,7 +3,10 @@
   "version": "0.0.0",
   "description": "Design system and web component library for LearnKit",
   "type": "module",
-  "files": ["dist", "loader"],
+  "files": [
+    "dist",
+    "loader"
+  ],
   "main": "./dist/index.cjs.js",
   "module": "./dist/index.js",
   "types": "./dist/types/index.d.ts",
