@@ -1,0 +1,7 @@
+{
+  "extends": "@uxf8/tsconfig/stencil",
+  "compilerOptions": {
+    "outDir": "dist/types"
+  },
+  "include": ["src"]
+}
