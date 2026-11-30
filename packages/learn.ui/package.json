@@ -17,15 +17,17 @@
     "build": "stencil build",
     "build:docs": "stencil build --docs",
     "start": "stencil build --dev --watch --serve",
-    "test": "stencil test --spec",
-    "test:watch": "stencil test --spec --watchAll",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "lint": "biome check src",
     "type-check": "tsc --noEmit"
   },
   "devDependencies": {
     "@stencil/core": "catalog:",
+    "@stencil/vitest": "catalog:",
     "@uxf8/tsconfig": "workspace:*",
     "sass": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }
