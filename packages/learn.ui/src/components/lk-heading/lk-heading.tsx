@@ -39,13 +39,12 @@ export class LkHeading {
     const n = Math.round(Number(this.level));
     const level = (Number.isNaN(n) ? 2 : Math.min(6, Math.max(1, n))) as Level;
     const size = this.size ?? DEFAULT_SIZE[level];
+    const Tag = `h${level}` as const;
     return (
       <Host>
-        {h(
-          `h${level}`,
-          { class: { heading: true, [`size-${size}`]: true }, part: 'heading' },
-          <slot />,
-        )}
+        <Tag class={{ heading: true, [`size-${size}`]: true }} part="heading">
+          <slot />
+        </Tag>
       </Host>
     );
   }
