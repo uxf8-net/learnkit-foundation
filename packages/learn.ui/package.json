@@ -17,6 +17,8 @@
     "build": "stencil build",
     "build:docs": "stencil build --docs",
     "start": "stencil build --dev --watch --serve",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
     "lint": "biome check src",
@@ -26,8 +28,12 @@
     "@stencil/core": "catalog:",
     "@stencil/sass": "catalog:",
     "@stencil/vitest": "catalog:",
+    "@storybook/addon-docs": "catalog:",
+    "@storybook/web-components-vite": "catalog:",
     "@uxf8/tsconfig": "workspace:*",
+    "lit": "catalog:",
     "sass": "catalog:",
+    "storybook": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   }
