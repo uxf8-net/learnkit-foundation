@@ -1,5 +1,12 @@
 import { AttachInternals, Component, Element, Host, h, Prop, State, Watch } from '@stencil/core';
-import { defined, describedBy, FormField, syncValidity, uniqueId } from '../../utils/form-field';
+import {
+  defined,
+  describedBy,
+  dispatchChange,
+  FormField,
+  syncValidity,
+  uniqueId,
+} from '../../utils/form-field';
 
 /**
  * A single-line text field with a label, an optional hint and an error message.
@@ -135,11 +142,7 @@ export class LkInput {
 
   private handleChange = (ev: Event) => {
     this.value = (ev.target as HTMLInputElement).value;
-    // Dispatched manually (not with @Event): the native `change` doesn't cross the shadow boundary,
-    // and Stencil warns about @Event names that collide with native events.
-    this.host.dispatchEvent(
-      new CustomEvent('change', { detail: this.value, bubbles: true, composed: true }),
-    );
+    dispatchChange(this.host, this.value);
   };
 
   render() {

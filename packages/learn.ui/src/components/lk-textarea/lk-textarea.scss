@@ -1,0 +1,13 @@
+@use "../../styles/form-field";
+
+@include form-field.styles;
+
+// A multi-line control needs vertical padding and a sensible resize behavior.
+.control {
+  padding-block: var(--lk-space-2);
+  resize: vertical;
+}
+
+:host([resize="none"]) .control {
+  resize: none;
+}

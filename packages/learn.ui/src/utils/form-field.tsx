@@ -20,6 +20,17 @@ export function describedBy(ids: Array<string | false | undefined>): string | un
 }
 
 /**
+ * Re-dispatches `change` from the host of a form control, with the new value as `detail`.
+ *
+ * Needed because the native `change` event doesn't cross the shadow boundary. Dispatched manually
+ * rather than with `@Event`: Stencil warns about `@Event` names that collide with native events,
+ * and the standard name is what consumers (and frameworks' `onChange`) expect from a form field.
+ */
+export function dispatchChange(host: HTMLElement, value: string): void {
+  host.dispatchEvent(new CustomEvent('change', { detail: value, bubbles: true, composed: true }));
+}
+
+/**
  * Drops `undefined` values, so optional props can be spread onto an element without setting
  * attributes (required under `exactOptionalPropertyTypes`).
  */

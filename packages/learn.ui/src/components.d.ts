@@ -277,6 +277,88 @@ export namespace Components {
          */
         "wrap": boolean;
     }
+    /**
+     * A multi-line text field with a label, an optional hint and an error message.
+     * Form-associated like `lk-input`: the value is submitted with the surrounding `<form>`, the field
+     * takes part in constraint validation (`required`, `minlength`, ...), and it follows `form.reset()`
+     * and `<fieldset disabled>`. Provide a `label` so the field has an accessible name.
+     * Events: the native `input` event bubbles out of the field as usual; `change` is re-dispatched
+     * from the host with the new value as `detail`, when the field loses focus after being edited.
+     */
+    interface LkTextarea {
+        /**
+          * Browser autofill hint.
+         */
+        "autocomplete"?: string;
+        /**
+          * Disables the field: not focusable, not editable, and not submitted.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Error message. Setting it marks the field invalid and shows the message.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Helper text shown below the field.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * Marks the field invalid without a message, e.g. when the message is shown elsewhere.
+          * @default false
+         */
+        "invalid": boolean;
+        /**
+          * Visible label. Also the accessible name, so it should always be set.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Maximum number of characters.
+         */
+        "maxlength"?: number;
+        /**
+          * Minimum number of characters.
+         */
+        "minlength"?: number;
+        /**
+          * Name under which the value is submitted with the form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Hint shown while the field is empty. Doesn't replace the label.
+          * @default ''
+         */
+        "placeholder": string;
+        /**
+          * Makes the value read-only. It stays focusable and is still submitted.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Requires a value before the form can be submitted. Adds an indicator to the label.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Whether the user can resize the field: `vertical` or `none`.
+          * @default 'vertical'
+         */
+        "resize": 'vertical' | 'none';
+        /**
+          * Number of visible text lines.
+          * @default 3
+         */
+        "rows": number;
+        /**
+          * Current value.
+          * @default ''
+         */
+        "value": string;
+    }
 }
 declare global {
     /**
@@ -387,6 +469,20 @@ declare global {
         prototype: HTMLLkStackElement;
         new (): HTMLLkStackElement;
     };
+    /**
+     * A multi-line text field with a label, an optional hint and an error message.
+     * Form-associated like `lk-input`: the value is submitted with the surrounding `<form>`, the field
+     * takes part in constraint validation (`required`, `minlength`, ...), and it follows `form.reset()`
+     * and `<fieldset disabled>`. Provide a `label` so the field has an accessible name.
+     * Events: the native `input` event bubbles out of the field as usual; `change` is re-dispatched
+     * from the host with the new value as `detail`, when the field loses focus after being edited.
+     */
+    interface HTMLLkTextareaElement extends Components.LkTextarea, HTMLStencilElement {
+    }
+    var HTMLLkTextareaElement: {
+        prototype: HTMLLkTextareaElement;
+        new (): HTMLLkTextareaElement;
+    };
     interface HTMLElementTagNameMap {
         "lk-button": HTMLLkButtonElement;
         "lk-card": HTMLLkCardElement;
@@ -397,6 +493,7 @@ declare global {
         "lk-input": HTMLLkInputElement;
         "lk-paragraph": HTMLLkParagraphElement;
         "lk-stack": HTMLLkStackElement;
+        "lk-textarea": HTMLLkTextareaElement;
     }
 }
 declare namespace LocalJSX {
@@ -683,6 +780,92 @@ declare namespace LocalJSX {
          */
         "wrap"?: boolean;
     }
+    /**
+     * A multi-line text field with a label, an optional hint and an error message.
+     * Form-associated like `lk-input`: the value is submitted with the surrounding `<form>`, the field
+     * takes part in constraint validation (`required`, `minlength`, ...), and it follows `form.reset()`
+     * and `<fieldset disabled>`. Provide a `label` so the field has an accessible name.
+     * Events: the native `input` event bubbles out of the field as usual; `change` is re-dispatched
+     * from the host with the new value as `detail`, when the field loses focus after being edited.
+     */
+    interface LkTextarea {
+        /**
+          * Browser autofill hint.
+         */
+        "autocomplete"?: string;
+        /**
+          * Disables the field: not focusable, not editable, and not submitted.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Error message. Setting it marks the field invalid and shows the message.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Helper text shown below the field.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * Marks the field invalid without a message, e.g. when the message is shown elsewhere.
+          * @default false
+         */
+        "invalid"?: boolean;
+        /**
+          * Visible label. Also the accessible name, so it should always be set.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Maximum number of characters.
+         */
+        "maxlength"?: number;
+        /**
+          * Minimum number of characters.
+         */
+        "minlength"?: number;
+        /**
+          * Name under which the value is submitted with the form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Hint shown while the field is empty. Doesn't replace the label.
+          * @default ''
+         */
+        "placeholder"?: string;
+        /**
+          * Makes the value read-only. It stays focusable and is still submitted.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Requires a value before the form can be submitted. Adds an indicator to the label.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Whether the user can resize the field: `vertical` or `none`.
+          * @default 'vertical'
+         */
+        "resize"?: 'vertical' | 'none';
+        /**
+          * Number of visible text lines.
+          * @default 3
+         */
+        "rows"?: number;
+        /**
+          * Current value.
+          * @default ''
+         */
+        "value"?: string;
+    }
 
     interface LkButtonAttributes {
         "variant": 'primary' | 'secondary' | 'ghost';
@@ -749,6 +932,23 @@ declare namespace LocalJSX {
         "justify": 'start' | 'center' | 'end' | 'between';
         "wrap": boolean;
     }
+    interface LkTextareaAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "value": string;
+        "placeholder": string;
+        "rows": number;
+        "resize": 'vertical' | 'none';
+        "disabled": boolean;
+        "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "autocomplete": string;
+        "minlength": number;
+        "maxlength": number;
+    }
 
     interface IntrinsicElements {
         "lk-button": Omit<LkButton, keyof LkButtonAttributes> & { [K in keyof LkButton & keyof LkButtonAttributes]?: LkButton[K] } & { [K in keyof LkButton & keyof LkButtonAttributes as `attr:${K}`]?: LkButtonAttributes[K] } & { [K in keyof LkButton & keyof LkButtonAttributes as `prop:${K}`]?: LkButton[K] };
@@ -760,6 +960,7 @@ declare namespace LocalJSX {
         "lk-input": Omit<LkInput, keyof LkInputAttributes> & { [K in keyof LkInput & keyof LkInputAttributes]?: LkInput[K] } & { [K in keyof LkInput & keyof LkInputAttributes as `attr:${K}`]?: LkInputAttributes[K] } & { [K in keyof LkInput & keyof LkInputAttributes as `prop:${K}`]?: LkInput[K] };
         "lk-paragraph": Omit<LkParagraph, keyof LkParagraphAttributes> & { [K in keyof LkParagraph & keyof LkParagraphAttributes]?: LkParagraph[K] } & { [K in keyof LkParagraph & keyof LkParagraphAttributes as `attr:${K}`]?: LkParagraphAttributes[K] } & { [K in keyof LkParagraph & keyof LkParagraphAttributes as `prop:${K}`]?: LkParagraph[K] };
         "lk-stack": Omit<LkStack, keyof LkStackAttributes> & { [K in keyof LkStack & keyof LkStackAttributes]?: LkStack[K] } & { [K in keyof LkStack & keyof LkStackAttributes as `attr:${K}`]?: LkStackAttributes[K] } & { [K in keyof LkStack & keyof LkStackAttributes as `prop:${K}`]?: LkStack[K] };
+        "lk-textarea": Omit<LkTextarea, keyof LkTextareaAttributes> & { [K in keyof LkTextarea & keyof LkTextareaAttributes]?: LkTextarea[K] } & { [K in keyof LkTextarea & keyof LkTextareaAttributes as `attr:${K}`]?: LkTextareaAttributes[K] } & { [K in keyof LkTextarea & keyof LkTextareaAttributes as `prop:${K}`]?: LkTextarea[K] };
     }
 }
 export { LocalJSX as JSX };
@@ -829,6 +1030,15 @@ declare module "@stencil/core" {
              * `gap="4"` is `--lk-space-4`. Children keep their own semantics and tab order.
              */
             "lk-stack": LocalJSX.IntrinsicElements["lk-stack"] & JSXBase.HTMLAttributes<HTMLLkStackElement>;
+            /**
+             * A multi-line text field with a label, an optional hint and an error message.
+             * Form-associated like `lk-input`: the value is submitted with the surrounding `<form>`, the field
+             * takes part in constraint validation (`required`, `minlength`, ...), and it follows `form.reset()`
+             * and `<fieldset disabled>`. Provide a `label` so the field has an accessible name.
+             * Events: the native `input` event bubbles out of the field as usual; `change` is re-dispatched
+             * from the host with the new value as `detail`, when the field loses focus after being edited.
+             */
+            "lk-textarea": LocalJSX.IntrinsicElements["lk-textarea"] & JSXBase.HTMLAttributes<HTMLLkTextareaElement>;
         }
     }
 }
