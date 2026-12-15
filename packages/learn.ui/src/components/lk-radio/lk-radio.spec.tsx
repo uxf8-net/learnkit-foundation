@@ -130,9 +130,10 @@ describe('lk-radio: state', () => {
     expect(control(root).hasAttribute('disabled')).toBe(false);
   });
 
-  it('exposes read-only state and cancels the click that would select it', async () => {
+  it('cancels the click that would select it when read-only, without an ARIA read-only state', async () => {
     const { root } = await render(<lk-radio label="Half" readonly />);
-    expect(control(root).getAttribute('aria-readonly')).toBe('true');
+    // ARIA allows aria-readonly on a radiogroup but not on a radio; lk-radio-group announces it.
+    expect(control(root).hasAttribute('aria-readonly')).toBe(false);
     const click = new MouseEvent('click', { bubbles: true, cancelable: true });
     control(root).dispatchEvent(click);
     expect(click.defaultPrevented).toBe(true);
@@ -222,5 +223,18 @@ describe('lk-radio: form participation', () => {
     const focus = vi.spyOn(control(root), 'focus');
     await (root as unknown as { setFocus: () => Promise<void> }).setFocus();
     expect(focus).toHaveBeenCalled();
+  });
+});
+
+describe('lk-radio: reset signal', () => {
+  it('tells a surrounding group when it has been reset, in its reset state', async () => {
+    const { root } = await render(<lk-radio label="Option" checked />);
+    let checkedAtSignal: boolean | undefined;
+    root.addEventListener('lk-reset', () => {
+      checkedAtSignal = host(root).checked;
+    });
+    host(root).checked = false;
+    host(root).formResetCallback();
+    expect(checkedAtSignal).toBe(true);
   });
 });

@@ -222,47 +222,39 @@ describe('lk-checkbox-group: reading the checkboxes', () => {
 });
 
 describe('lk-checkbox-group: form reset', () => {
-  it('re-reads its checkboxes after the form resets them', async () => {
+  /** What form.reset() does to each form-associated checkbox: reset it, then it signals the group. */
+  const resetBox = (box: Box) => {
+    box.checked = false;
+    box.dispatchEvent(new CustomEvent('lk-reset', { bubbles: true }));
+  };
+
+  it('re-reads its checkboxes as the form resets them, and requires a choice again', async () => {
     const { root } = await render(
-      <form>
-        <lk-checkbox-group label="Topics" required>
-          <lk-checkbox value="a" label="A" />
-          <lk-checkbox value="b" label="B" />
-        </lk-checkbox-group>
-      </form>,
+      <lk-checkbox-group label="Topics" required>
+        <lk-checkbox value="a" label="A" />
+        <lk-checkbox value="b" label="B" />
+      </lk-checkbox-group>,
     );
-    const group = root.querySelector('lk-checkbox-group') as Group;
+    const group = root as Group;
     const [a, b] = boxes(group) as [Box, Box];
     userToggle(a, true);
     userToggle(b, true);
     expect(group.value).toEqual(['a', 'b']);
     expect(a.required || b.required).toBe(false);
 
-    // What form.reset() does: dispatch `reset`, then reset each form-associated element.
-    root.dispatchEvent(new Event('reset'));
-    a.checked = false;
-    b.checked = false;
-    await new Promise((r) => setTimeout(r, 0));
+    resetBox(a);
+    resetBox(b);
 
+    // Synchronously: no deferred step that could leave the group's validity stale.
     expect(group.value).toEqual([]);
-    // Nothing is checked again, so the group's "at least one" requirement is back.
     expect(a.required && b.required).toBe(true);
   });
 
-  it('stops listening to the form when it is removed', async () => {
-    const { root } = await render(
-      <form>
-        <lk-checkbox-group label="Topics">
-          <lk-checkbox value="a" label="A" checked />
-        </lk-checkbox-group>
-      </form>,
-    );
-    const group = root.querySelector('lk-checkbox-group') as Group;
-    expect(group.value).toEqual(['a']);
-    group.remove();
-    (boxes(group)[0] as Box).checked = false;
-    root.dispatchEvent(new Event('reset'));
-    await new Promise((r) => setTimeout(r, 0));
-    expect(group.value).toEqual(['a']);
+  it('keeps the signal from the checkboxes to itself', async () => {
+    const { root } = await renderGroup();
+    const atAncestor = vi.fn();
+    (root.parentElement as HTMLElement).addEventListener('lk-reset', atAncestor);
+    (boxes(root)[0] as Box).dispatchEvent(new CustomEvent('lk-reset', { bubbles: true }));
+    expect(atAncestor).not.toHaveBeenCalled();
   });
 });

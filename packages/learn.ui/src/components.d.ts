@@ -416,7 +416,7 @@ export namespace Components {
          */
         "name": string;
         /**
-          * Prevents changes. It stays focusable and is still submitted.
+          * Prevents changes. It stays focusable and is still submitted. ARIA has no read-only state for a single radio (only for a radiogroup), so assistive technology is told by `lk-radio-group`'s own `readonly`, which sets this on every radio.
           * @default false
          */
         "readonly": boolean;
@@ -491,6 +491,11 @@ export namespace Components {
           * @default ''
          */
         "name": string;
+        /**
+          * Prevents changes to the selection: the radios stay focusable and the value is still submitted. Announced as read-only by assistive technology.
+          * @default false
+         */
+        "readonly": boolean;
         /**
           * Requires an option to be selected before the form can be submitted.
           * @default false
@@ -1349,7 +1354,7 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
-          * Prevents changes. It stays focusable and is still submitted.
+          * Prevents changes. It stays focusable and is still submitted. ARIA has no read-only state for a single radio (only for a radiogroup), so assistive technology is told by `lk-radio-group`'s own `readonly`, which sets this on every radio.
           * @default false
          */
         "readonly"?: boolean;
@@ -1420,6 +1425,11 @@ declare namespace LocalJSX {
           * @default ''
          */
         "name"?: string;
+        /**
+          * Prevents changes to the selection: the radios stay focusable and the value is still submitted. Announced as read-only by assistive technology.
+          * @default false
+         */
+        "readonly"?: boolean;
         /**
           * Requires an option to be selected before the form can be submitted.
           * @default false
@@ -1721,6 +1731,7 @@ declare namespace LocalJSX {
         "value": string;
         "disabled": boolean;
         "required": boolean;
+        "readonly": boolean;
         "invalid": boolean;
         "direction": 'vertical' | 'horizontal';
     }

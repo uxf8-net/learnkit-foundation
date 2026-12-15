@@ -22,15 +22,19 @@
     "build-storybook": "stencil build && storybook build",
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
+    "test:e2e": "playwright test",
     "lint": "biome check src",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit && tsc --noEmit -p e2e"
   },
   "devDependencies": {
+    "@axe-core/playwright": "catalog:",
+    "@playwright/test": "catalog:",
     "@stencil/core": "catalog:",
     "@stencil/sass": "catalog:",
     "@stencil/vitest": "catalog:",
     "@storybook/addon-docs": "catalog:",
     "@storybook/web-components-vite": "catalog:",
+    "@types/node": "catalog:",
     "@uxf8/tsconfig": "workspace:*",
     "lit": "catalog:",
     "sass": "catalog:",
