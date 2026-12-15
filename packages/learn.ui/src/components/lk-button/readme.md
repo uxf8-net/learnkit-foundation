@@ -20,11 +20,13 @@ Use `aria-label` on the host for icon-only buttons.
 | `type`     | `type`     | Behavior inside a form: `submit` submits it, `reset` resets it, `button` does nothing. | `"button" \| "reset" \| "submit"`     | `'button'`  |
 | `variant`  | `variant`  | Visual style. Use `primary` for the single main action in a view.                      | `"ghost" \| "primary" \| "secondary"` | `'primary'` |
 
+
 ## Slots
 
 | Slot | Description                      |
 | ---- | -------------------------------- |
 |      | Button label (text and/or icon). |
+
 
 ## Shadow Parts
 
@@ -32,6 +34,7 @@ Use `aria-label` on the host for icon-only buttons.
 | ---------- | ------------------------------------ |
 | `"button"` | The inner native `<button>` element. |
 
----
 
-_Built with [StencilJS](https://stenciljs.com/)_
+----------------------------------------------
+
+*Built with [StencilJS](https://stenciljs.com/)*
