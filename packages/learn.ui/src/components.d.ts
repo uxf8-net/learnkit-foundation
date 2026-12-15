@@ -54,6 +54,24 @@ export namespace Components {
         "variant": 'elevated' | 'outlined';
     }
     /**
+     * Centers page content with a maximum width and responsive side padding.
+     * The maximum width is one of the container tokens (`--lk-container-<size>`) and includes the
+     * side padding. The padding grows with the viewport using the 4px spacing scale. Purely a layout
+     * helper with no semantics of its own.
+     */
+    interface LkContainer {
+        /**
+          * Removes the maximum width so the container always fills its parent. Padding is kept.
+          * @default false
+         */
+        "fluid": boolean;
+        /**
+          * Maximum width, one of the container tokens.
+          * @default 'lg'
+         */
+        "size": 'sm' | 'md' | 'lg' | 'xl';
+    }
+    /**
      * A heading whose semantic level and visual size are independent.
      * `level` decides the element (`h1`–`h6`) and therefore the document outline for assistive
      * technology; `size` only decides how large it looks. Choose the level to match the page
@@ -81,6 +99,38 @@ export namespace Components {
           * @default 'body'
          */
         "variant": 'body' | 'lead' | 'small';
+    }
+    /**
+     * Lays out its children in a row or a column with a consistent gap.
+     * Purely a layout helper with no semantics of its own. The gap is one step of the spacing scale:
+     * `gap="4"` is `--lk-space-4`. Children keep their own semantics and tab order.
+     */
+    interface LkStack {
+        /**
+          * Alignment across the stack direction.
+          * @default 'stretch'
+         */
+        "align": 'stretch' | 'start' | 'center' | 'end';
+        /**
+          * `vertical` stacks children in a column, `horizontal` places them in a row.
+          * @default 'vertical'
+         */
+        "direction": 'vertical' | 'horizontal';
+        /**
+          * Space between children: a step of the 4px spacing scale (`--lk-space-<gap>`).
+          * @default 4
+         */
+        "gap": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 16;
+        /**
+          * Distribution along the stack direction.
+          * @default 'start'
+         */
+        "justify": 'start' | 'center' | 'end' | 'between';
+        /**
+          * Lets children wrap onto further lines when they don't fit.
+          * @default false
+         */
+        "wrap": boolean;
     }
 }
 declare global {
@@ -110,6 +160,18 @@ declare global {
         new (): HTMLLkCardElement;
     };
     /**
+     * Centers page content with a maximum width and responsive side padding.
+     * The maximum width is one of the container tokens (`--lk-container-<size>`) and includes the
+     * side padding. The padding grows with the viewport using the 4px spacing scale. Purely a layout
+     * helper with no semantics of its own.
+     */
+    interface HTMLLkContainerElement extends Components.LkContainer, HTMLStencilElement {
+    }
+    var HTMLLkContainerElement: {
+        prototype: HTMLLkContainerElement;
+        new (): HTMLLkContainerElement;
+    };
+    /**
      * A heading whose semantic level and visual size are independent.
      * `level` decides the element (`h1`–`h6`) and therefore the document outline for assistive
      * technology; `size` only decides how large it looks. Choose the level to match the page
@@ -132,11 +194,24 @@ declare global {
         prototype: HTMLLkParagraphElement;
         new (): HTMLLkParagraphElement;
     };
+    /**
+     * Lays out its children in a row or a column with a consistent gap.
+     * Purely a layout helper with no semantics of its own. The gap is one step of the spacing scale:
+     * `gap="4"` is `--lk-space-4`. Children keep their own semantics and tab order.
+     */
+    interface HTMLLkStackElement extends Components.LkStack, HTMLStencilElement {
+    }
+    var HTMLLkStackElement: {
+        prototype: HTMLLkStackElement;
+        new (): HTMLLkStackElement;
+    };
     interface HTMLElementTagNameMap {
         "lk-button": HTMLLkButtonElement;
         "lk-card": HTMLLkCardElement;
+        "lk-container": HTMLLkContainerElement;
         "lk-heading": HTMLLkHeadingElement;
         "lk-paragraph": HTMLLkParagraphElement;
+        "lk-stack": HTMLLkStackElement;
     }
 }
 declare namespace LocalJSX {
@@ -196,6 +271,24 @@ declare namespace LocalJSX {
         "variant"?: 'elevated' | 'outlined';
     }
     /**
+     * Centers page content with a maximum width and responsive side padding.
+     * The maximum width is one of the container tokens (`--lk-container-<size>`) and includes the
+     * side padding. The padding grows with the viewport using the 4px spacing scale. Purely a layout
+     * helper with no semantics of its own.
+     */
+    interface LkContainer {
+        /**
+          * Removes the maximum width so the container always fills its parent. Padding is kept.
+          * @default false
+         */
+        "fluid"?: boolean;
+        /**
+          * Maximum width, one of the container tokens.
+          * @default 'lg'
+         */
+        "size"?: 'sm' | 'md' | 'lg' | 'xl';
+    }
+    /**
      * A heading whose semantic level and visual size are independent.
      * `level` decides the element (`h1`–`h6`) and therefore the document outline for assistive
      * technology; `size` only decides how large it looks. Choose the level to match the page
@@ -224,6 +317,38 @@ declare namespace LocalJSX {
          */
         "variant"?: 'body' | 'lead' | 'small';
     }
+    /**
+     * Lays out its children in a row or a column with a consistent gap.
+     * Purely a layout helper with no semantics of its own. The gap is one step of the spacing scale:
+     * `gap="4"` is `--lk-space-4`. Children keep their own semantics and tab order.
+     */
+    interface LkStack {
+        /**
+          * Alignment across the stack direction.
+          * @default 'stretch'
+         */
+        "align"?: 'stretch' | 'start' | 'center' | 'end';
+        /**
+          * `vertical` stacks children in a column, `horizontal` places them in a row.
+          * @default 'vertical'
+         */
+        "direction"?: 'vertical' | 'horizontal';
+        /**
+          * Space between children: a step of the 4px spacing scale (`--lk-space-<gap>`).
+          * @default 4
+         */
+        "gap"?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 16;
+        /**
+          * Distribution along the stack direction.
+          * @default 'start'
+         */
+        "justify"?: 'start' | 'center' | 'end' | 'between';
+        /**
+          * Lets children wrap onto further lines when they don't fit.
+          * @default false
+         */
+        "wrap"?: boolean;
+    }
 
     interface LkButtonAttributes {
         "variant": 'primary' | 'secondary' | 'ghost';
@@ -235,6 +360,10 @@ declare namespace LocalJSX {
         "variant": 'elevated' | 'outlined';
         "padding": 'none' | 'sm' | 'md' | 'lg';
     }
+    interface LkContainerAttributes {
+        "size": 'sm' | 'md' | 'lg' | 'xl';
+        "fluid": boolean;
+    }
     interface LkHeadingAttributes {
         "level": Level;
         "size": Size;
@@ -242,12 +371,21 @@ declare namespace LocalJSX {
     interface LkParagraphAttributes {
         "variant": 'body' | 'lead' | 'small';
     }
+    interface LkStackAttributes {
+        "direction": 'vertical' | 'horizontal';
+        "gap": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 16;
+        "align": 'stretch' | 'start' | 'center' | 'end';
+        "justify": 'start' | 'center' | 'end' | 'between';
+        "wrap": boolean;
+    }
 
     interface IntrinsicElements {
         "lk-button": Omit<LkButton, keyof LkButtonAttributes> & { [K in keyof LkButton & keyof LkButtonAttributes]?: LkButton[K] } & { [K in keyof LkButton & keyof LkButtonAttributes as `attr:${K}`]?: LkButtonAttributes[K] } & { [K in keyof LkButton & keyof LkButtonAttributes as `prop:${K}`]?: LkButton[K] };
         "lk-card": Omit<LkCard, keyof LkCardAttributes> & { [K in keyof LkCard & keyof LkCardAttributes]?: LkCard[K] } & { [K in keyof LkCard & keyof LkCardAttributes as `attr:${K}`]?: LkCardAttributes[K] } & { [K in keyof LkCard & keyof LkCardAttributes as `prop:${K}`]?: LkCard[K] };
+        "lk-container": Omit<LkContainer, keyof LkContainerAttributes> & { [K in keyof LkContainer & keyof LkContainerAttributes]?: LkContainer[K] } & { [K in keyof LkContainer & keyof LkContainerAttributes as `attr:${K}`]?: LkContainerAttributes[K] } & { [K in keyof LkContainer & keyof LkContainerAttributes as `prop:${K}`]?: LkContainer[K] };
         "lk-heading": Omit<LkHeading, keyof LkHeadingAttributes> & { [K in keyof LkHeading & keyof LkHeadingAttributes]?: LkHeading[K] } & { [K in keyof LkHeading & keyof LkHeadingAttributes as `attr:${K}`]?: LkHeadingAttributes[K] } & { [K in keyof LkHeading & keyof LkHeadingAttributes as `prop:${K}`]?: LkHeading[K] };
         "lk-paragraph": Omit<LkParagraph, keyof LkParagraphAttributes> & { [K in keyof LkParagraph & keyof LkParagraphAttributes]?: LkParagraph[K] } & { [K in keyof LkParagraph & keyof LkParagraphAttributes as `attr:${K}`]?: LkParagraphAttributes[K] } & { [K in keyof LkParagraph & keyof LkParagraphAttributes as `prop:${K}`]?: LkParagraph[K] };
+        "lk-stack": Omit<LkStack, keyof LkStackAttributes> & { [K in keyof LkStack & keyof LkStackAttributes]?: LkStack[K] } & { [K in keyof LkStack & keyof LkStackAttributes as `attr:${K}`]?: LkStackAttributes[K] } & { [K in keyof LkStack & keyof LkStackAttributes as `prop:${K}`]?: LkStack[K] };
     }
 }
 export { LocalJSX as JSX };
@@ -270,6 +408,13 @@ declare module "@stencil/core" {
              */
             "lk-card": LocalJSX.IntrinsicElements["lk-card"] & JSXBase.HTMLAttributes<HTMLLkCardElement>;
             /**
+             * Centers page content with a maximum width and responsive side padding.
+             * The maximum width is one of the container tokens (`--lk-container-<size>`) and includes the
+             * side padding. The padding grows with the viewport using the 4px spacing scale. Purely a layout
+             * helper with no semantics of its own.
+             */
+            "lk-container": LocalJSX.IntrinsicElements["lk-container"] & JSXBase.HTMLAttributes<HTMLLkContainerElement>;
+            /**
              * A heading whose semantic level and visual size are independent.
              * `level` decides the element (`h1`–`h6`) and therefore the document outline for assistive
              * technology; `size` only decides how large it looks. Choose the level to match the page
@@ -282,6 +427,12 @@ declare module "@stencil/core" {
              * one has no trailing margin. Override the line length with `--lk-paragraph-measure`.
              */
             "lk-paragraph": LocalJSX.IntrinsicElements["lk-paragraph"] & JSXBase.HTMLAttributes<HTMLLkParagraphElement>;
+            /**
+             * Lays out its children in a row or a column with a consistent gap.
+             * Purely a layout helper with no semantics of its own. The gap is one step of the spacing scale:
+             * `gap="4"` is `--lk-space-4`. Children keep their own semantics and tab order.
+             */
+            "lk-stack": LocalJSX.IntrinsicElements["lk-stack"] & JSXBase.HTMLAttributes<HTMLLkStackElement>;
         }
     }
 }

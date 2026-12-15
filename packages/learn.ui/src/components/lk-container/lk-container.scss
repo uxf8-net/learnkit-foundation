@@ -1,0 +1,31 @@
+// Side padding steps up with the viewport; breakpoints come from the layout tokens.
+@use "../../styles/tokens/layout";
+
+:host {
+  --lk-container-padding: var(--lk-space-4);
+
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--lk-container-lg);
+  margin-inline: auto;
+  padding-inline: var(--lk-container-padding);
+
+  @include layout.up(md) {
+    --lk-container-padding: var(--lk-space-6);
+  }
+
+  @include layout.up(lg) {
+    --lk-container-padding: var(--lk-space-8);
+  }
+}
+
+@each $size in "sm", "md", "lg", "xl" {
+  :host([size="#{$size}"]) {
+    max-inline-size: var(--lk-container-#{$size});
+  }
+}
+
+:host([fluid]) {
+  max-inline-size: none;
+}
