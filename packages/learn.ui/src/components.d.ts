@@ -72,6 +72,52 @@ export namespace Components {
         "size": 'sm' | 'md' | 'lg' | 'xl';
     }
     /**
+     * A 12-column grid. Place `lk-grid-item` elements inside it and give them column spans.
+     * Purely a layout helper with no semantics of its own. The gap is one step of the spacing scale:
+     * `gap="4"` is `--lk-space-4`. Grids can be nested by putting an `lk-grid` inside an `lk-grid-item`.
+     */
+    interface LkGrid {
+        /**
+          * Vertical alignment of items within their row.
+          * @default 'stretch'
+         */
+        "align": 'stretch' | 'start' | 'center' | 'end';
+        /**
+          * Space between rows and columns: a step of the 4px spacing scale (`--lk-space-<gap>`).
+          * @default 4
+         */
+        "gap": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 16;
+    }
+    /**
+     * A cell of an `lk-grid` that spans a number of the grid's 12 columns.
+     * Spans are mobile first: `span` applies at every width, and `sm`, `md`, `lg` and `xl` override it
+     * from that breakpoint upwards (see the `--lk-breakpoint-*` tokens). With no props the item is
+     * full width. Purely a layout helper with no semantics of its own.
+     */
+    interface LkGridItem {
+        /**
+          * Columns to span from the `lg` breakpoint upwards.
+         */
+        "lg"?: Span;
+        /**
+          * Columns to span from the `md` breakpoint upwards.
+         */
+        "md"?: Span;
+        /**
+          * Columns to span from the `sm` breakpoint upwards.
+         */
+        "sm"?: Span;
+        /**
+          * Columns to span at every width, 1 to 12.
+          * @default 12
+         */
+        "span": Span;
+        /**
+          * Columns to span from the `xl` breakpoint upwards.
+         */
+        "xl"?: Span;
+    }
+    /**
      * A heading whose semantic level and visual size are independent.
      * `level` decides the element (`h1`–`h6`) and therefore the document outline for assistive
      * technology; `size` only decides how large it looks. Choose the level to match the page
@@ -172,6 +218,29 @@ declare global {
         new (): HTMLLkContainerElement;
     };
     /**
+     * A 12-column grid. Place `lk-grid-item` elements inside it and give them column spans.
+     * Purely a layout helper with no semantics of its own. The gap is one step of the spacing scale:
+     * `gap="4"` is `--lk-space-4`. Grids can be nested by putting an `lk-grid` inside an `lk-grid-item`.
+     */
+    interface HTMLLkGridElement extends Components.LkGrid, HTMLStencilElement {
+    }
+    var HTMLLkGridElement: {
+        prototype: HTMLLkGridElement;
+        new (): HTMLLkGridElement;
+    };
+    /**
+     * A cell of an `lk-grid` that spans a number of the grid's 12 columns.
+     * Spans are mobile first: `span` applies at every width, and `sm`, `md`, `lg` and `xl` override it
+     * from that breakpoint upwards (see the `--lk-breakpoint-*` tokens). With no props the item is
+     * full width. Purely a layout helper with no semantics of its own.
+     */
+    interface HTMLLkGridItemElement extends Components.LkGridItem, HTMLStencilElement {
+    }
+    var HTMLLkGridItemElement: {
+        prototype: HTMLLkGridItemElement;
+        new (): HTMLLkGridItemElement;
+    };
+    /**
      * A heading whose semantic level and visual size are independent.
      * `level` decides the element (`h1`–`h6`) and therefore the document outline for assistive
      * technology; `size` only decides how large it looks. Choose the level to match the page
@@ -209,6 +278,8 @@ declare global {
         "lk-button": HTMLLkButtonElement;
         "lk-card": HTMLLkCardElement;
         "lk-container": HTMLLkContainerElement;
+        "lk-grid": HTMLLkGridElement;
+        "lk-grid-item": HTMLLkGridItemElement;
         "lk-heading": HTMLLkHeadingElement;
         "lk-paragraph": HTMLLkParagraphElement;
         "lk-stack": HTMLLkStackElement;
@@ -289,6 +360,52 @@ declare namespace LocalJSX {
         "size"?: 'sm' | 'md' | 'lg' | 'xl';
     }
     /**
+     * A 12-column grid. Place `lk-grid-item` elements inside it and give them column spans.
+     * Purely a layout helper with no semantics of its own. The gap is one step of the spacing scale:
+     * `gap="4"` is `--lk-space-4`. Grids can be nested by putting an `lk-grid` inside an `lk-grid-item`.
+     */
+    interface LkGrid {
+        /**
+          * Vertical alignment of items within their row.
+          * @default 'stretch'
+         */
+        "align"?: 'stretch' | 'start' | 'center' | 'end';
+        /**
+          * Space between rows and columns: a step of the 4px spacing scale (`--lk-space-<gap>`).
+          * @default 4
+         */
+        "gap"?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 16;
+    }
+    /**
+     * A cell of an `lk-grid` that spans a number of the grid's 12 columns.
+     * Spans are mobile first: `span` applies at every width, and `sm`, `md`, `lg` and `xl` override it
+     * from that breakpoint upwards (see the `--lk-breakpoint-*` tokens). With no props the item is
+     * full width. Purely a layout helper with no semantics of its own.
+     */
+    interface LkGridItem {
+        /**
+          * Columns to span from the `lg` breakpoint upwards.
+         */
+        "lg"?: Span;
+        /**
+          * Columns to span from the `md` breakpoint upwards.
+         */
+        "md"?: Span;
+        /**
+          * Columns to span from the `sm` breakpoint upwards.
+         */
+        "sm"?: Span;
+        /**
+          * Columns to span at every width, 1 to 12.
+          * @default 12
+         */
+        "span"?: Span;
+        /**
+          * Columns to span from the `xl` breakpoint upwards.
+         */
+        "xl"?: Span;
+    }
+    /**
      * A heading whose semantic level and visual size are independent.
      * `level` decides the element (`h1`–`h6`) and therefore the document outline for assistive
      * technology; `size` only decides how large it looks. Choose the level to match the page
@@ -364,6 +481,17 @@ declare namespace LocalJSX {
         "size": 'sm' | 'md' | 'lg' | 'xl';
         "fluid": boolean;
     }
+    interface LkGridAttributes {
+        "gap": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 16;
+        "align": 'stretch' | 'start' | 'center' | 'end';
+    }
+    interface LkGridItemAttributes {
+        "span": Span;
+        "sm": Span;
+        "md": Span;
+        "lg": Span;
+        "xl": Span;
+    }
     interface LkHeadingAttributes {
         "level": Level;
         "size": Size;
@@ -383,6 +511,8 @@ declare namespace LocalJSX {
         "lk-button": Omit<LkButton, keyof LkButtonAttributes> & { [K in keyof LkButton & keyof LkButtonAttributes]?: LkButton[K] } & { [K in keyof LkButton & keyof LkButtonAttributes as `attr:${K}`]?: LkButtonAttributes[K] } & { [K in keyof LkButton & keyof LkButtonAttributes as `prop:${K}`]?: LkButton[K] };
         "lk-card": Omit<LkCard, keyof LkCardAttributes> & { [K in keyof LkCard & keyof LkCardAttributes]?: LkCard[K] } & { [K in keyof LkCard & keyof LkCardAttributes as `attr:${K}`]?: LkCardAttributes[K] } & { [K in keyof LkCard & keyof LkCardAttributes as `prop:${K}`]?: LkCard[K] };
         "lk-container": Omit<LkContainer, keyof LkContainerAttributes> & { [K in keyof LkContainer & keyof LkContainerAttributes]?: LkContainer[K] } & { [K in keyof LkContainer & keyof LkContainerAttributes as `attr:${K}`]?: LkContainerAttributes[K] } & { [K in keyof LkContainer & keyof LkContainerAttributes as `prop:${K}`]?: LkContainer[K] };
+        "lk-grid": Omit<LkGrid, keyof LkGridAttributes> & { [K in keyof LkGrid & keyof LkGridAttributes]?: LkGrid[K] } & { [K in keyof LkGrid & keyof LkGridAttributes as `attr:${K}`]?: LkGridAttributes[K] } & { [K in keyof LkGrid & keyof LkGridAttributes as `prop:${K}`]?: LkGrid[K] };
+        "lk-grid-item": Omit<LkGridItem, keyof LkGridItemAttributes> & { [K in keyof LkGridItem & keyof LkGridItemAttributes]?: LkGridItem[K] } & { [K in keyof LkGridItem & keyof LkGridItemAttributes as `attr:${K}`]?: LkGridItemAttributes[K] } & { [K in keyof LkGridItem & keyof LkGridItemAttributes as `prop:${K}`]?: LkGridItem[K] };
         "lk-heading": Omit<LkHeading, keyof LkHeadingAttributes> & { [K in keyof LkHeading & keyof LkHeadingAttributes]?: LkHeading[K] } & { [K in keyof LkHeading & keyof LkHeadingAttributes as `attr:${K}`]?: LkHeadingAttributes[K] } & { [K in keyof LkHeading & keyof LkHeadingAttributes as `prop:${K}`]?: LkHeading[K] };
         "lk-paragraph": Omit<LkParagraph, keyof LkParagraphAttributes> & { [K in keyof LkParagraph & keyof LkParagraphAttributes]?: LkParagraph[K] } & { [K in keyof LkParagraph & keyof LkParagraphAttributes as `attr:${K}`]?: LkParagraphAttributes[K] } & { [K in keyof LkParagraph & keyof LkParagraphAttributes as `prop:${K}`]?: LkParagraph[K] };
         "lk-stack": Omit<LkStack, keyof LkStackAttributes> & { [K in keyof LkStack & keyof LkStackAttributes]?: LkStack[K] } & { [K in keyof LkStack & keyof LkStackAttributes as `attr:${K}`]?: LkStackAttributes[K] } & { [K in keyof LkStack & keyof LkStackAttributes as `prop:${K}`]?: LkStack[K] };
@@ -414,6 +544,19 @@ declare module "@stencil/core" {
              * helper with no semantics of its own.
              */
             "lk-container": LocalJSX.IntrinsicElements["lk-container"] & JSXBase.HTMLAttributes<HTMLLkContainerElement>;
+            /**
+             * A 12-column grid. Place `lk-grid-item` elements inside it and give them column spans.
+             * Purely a layout helper with no semantics of its own. The gap is one step of the spacing scale:
+             * `gap="4"` is `--lk-space-4`. Grids can be nested by putting an `lk-grid` inside an `lk-grid-item`.
+             */
+            "lk-grid": LocalJSX.IntrinsicElements["lk-grid"] & JSXBase.HTMLAttributes<HTMLLkGridElement>;
+            /**
+             * A cell of an `lk-grid` that spans a number of the grid's 12 columns.
+             * Spans are mobile first: `span` applies at every width, and `sm`, `md`, `lg` and `xl` override it
+             * from that breakpoint upwards (see the `--lk-breakpoint-*` tokens). With no props the item is
+             * full width. Purely a layout helper with no semantics of its own.
+             */
+            "lk-grid-item": LocalJSX.IntrinsicElements["lk-grid-item"] & JSXBase.HTMLAttributes<HTMLLkGridItemElement>;
             /**
              * A heading whose semantic level and visual size are independent.
              * `level` decides the element (`h1`–`h6`) and therefore the document outline for assistive

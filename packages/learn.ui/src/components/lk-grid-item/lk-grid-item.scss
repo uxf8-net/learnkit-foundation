@@ -1,0 +1,27 @@
+@use "sass:map";
+@use "../../styles/tokens/layout";
+
+:host {
+  display: block;
+  // Lets the cell shrink below its content width instead of stretching the grid.
+  min-inline-size: 0;
+  grid-column: span 12;
+}
+
+@mixin spans($attribute) {
+  @for $n from 1 through 12 {
+    :host([#{$attribute}="#{$n}"]) {
+      grid-column: span $n;
+    }
+  }
+}
+
+// Mobile first: the base span, then each breakpoint overrides it from that width upwards.
+// Breakpoints are declared in ascending order, so a larger one wins over a smaller one.
+@include spans("span");
+
+@each $breakpoint in map.keys(layout.$breakpoints) {
+  @include layout.up($breakpoint) {
+    @include spans($breakpoint);
+  }
+}

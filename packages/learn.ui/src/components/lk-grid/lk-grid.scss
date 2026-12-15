@@ -1,0 +1,28 @@
+// Gap steps come from the spacing tokens, so they can't drift from --lk-space-*.
+@use "../../styles/tokens/spacing";
+
+:host {
+  display: grid;
+  // minmax(0, 1fr) lets columns shrink below their content width instead of overflowing.
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: stretch;
+  gap: var(--lk-space-4);
+}
+
+@each $step in spacing.$steps {
+  :host([gap="#{$step}"]) {
+    gap: var(--lk-space-#{$step});
+  }
+}
+
+:host([align="start"]) {
+  align-items: start;
+}
+
+:host([align="center"]) {
+  align-items: center;
+}
+
+:host([align="end"]) {
+  align-items: end;
+}
