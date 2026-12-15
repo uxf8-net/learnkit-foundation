@@ -18,23 +18,23 @@ from the host with the new value as `detail`, when the field loses focus after b
 
 ## Properties
 
-| Property       | Attribute      | Description                                                                          | Type                   | Default      |
-| -------------- | -------------- | ------------------------------------------------------------------------------------ | ---------------------- | ------------ |
-| `autocomplete` | `autocomplete` | Browser autofill hint.                                                               | `string \| undefined`  | `undefined`  |
-| `disabled`     | `disabled`     | Disables the field: not focusable, not editable, and not submitted.                  | `boolean`              | `false`      |
-| `error`        | `error`        | Error message. Setting it marks the field invalid and shows the message.             | `string`               | `''`         |
-| `hint`         | `hint`         | Helper text shown below the field.                                                   | `string`               | `''`         |
-| `invalid`      | `invalid`      | Marks the field invalid without a message, e.g. when the message is shown elsewhere. | `boolean`              | `false`      |
-| `label`        | `label`        | Visible label. Also the accessible name, so it should always be set.                 | `string`               | `''`         |
-| `maxlength`    | `maxlength`    | Maximum number of characters.                                                        | `number \| undefined`  | `undefined`  |
-| `minlength`    | `minlength`    | Minimum number of characters.                                                        | `number \| undefined`  | `undefined`  |
-| `name`         | `name`         | Name under which the value is submitted with the form.                               | `string`               | `''`         |
-| `placeholder`  | `placeholder`  | Hint shown while the field is empty. Doesn't replace the label.                      | `string`               | `''`         |
-| `readonly`     | `readonly`     | Makes the value read-only. It stays focusable and is still submitted.                | `boolean`              | `false`      |
-| `required`     | `required`     | Requires a value before the form can be submitted. Adds an indicator to the label.   | `boolean`              | `false`      |
-| `resize`       | `resize`       | Whether the user can resize the field: `vertical` or `none`.                         | `"none" \| "vertical"` | `'vertical'` |
-| `rows`         | `rows`         | Number of visible text lines.                                                        | `number`               | `3`          |
-| `value`        | `value`        | Current value.                                                                       | `string`               | `''`         |
+| Property       | Attribute      | Description                                                                                                                                                                                   | Type                   | Default      |
+| -------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- | ------------ |
+| `autocomplete` | `autocomplete` | Browser autofill hint.                                                                                                                                                                        | `string \| undefined`  | `undefined`  |
+| `disabled`     | `disabled`     | Disables the field: not focusable, not editable, and not submitted.                                                                                                                           | `boolean`              | `false`      |
+| `error`        | `error`        | Error message. Setting it marks the field invalid and shows the message.                                                                                                                      | `string`               | `''`         |
+| `hint`         | `hint`         | Helper text shown below the field.                                                                                                                                                            | `string`               | `''`         |
+| `invalid`      | `invalid`      | Marks the field invalid without a message, e.g. when the message is shown elsewhere.                                                                                                          | `boolean`              | `false`      |
+| `label`        | `label`        | Visible label. Also the accessible name, so it should always be set.                                                                                                                          | `string`               | `''`         |
+| `maxlength`    | `maxlength`    | Maximum number of characters.                                                                                                                                                                 | `number \| undefined`  | `undefined`  |
+| `minlength`    | `minlength`    | Minimum number of characters.                                                                                                                                                                 | `number \| undefined`  | `undefined`  |
+| `name`         | `name`         | Name under which the value is submitted with the form. Reflected, because the browser reads the `name` attribute of a form-associated element, so setting the property from code must set it. | `string`               | `''`         |
+| `placeholder`  | `placeholder`  | Hint shown while the field is empty. Doesn't replace the label.                                                                                                                               | `string`               | `''`         |
+| `readonly`     | `readonly`     | Makes the value read-only. It stays focusable and is still submitted.                                                                                                                         | `boolean`              | `false`      |
+| `required`     | `required`     | Requires a value before the form can be submitted. Adds an indicator to the label.                                                                                                            | `boolean`              | `false`      |
+| `resize`       | `resize`       | Whether the user can resize the field: `vertical` or `none`.                                                                                                                                  | `"none" \| "vertical"` | `'vertical'` |
+| `rows`         | `rows`         | Number of visible text lines.                                                                                                                                                                 | `number`               | `3`          |
+| `value`        | `value`        | Current value.                                                                                                                                                                                | `string`               | `''`         |
 
 
 ## Shadow Parts

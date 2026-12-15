@@ -39,8 +39,11 @@ export class LkInput {
   /** Error message. Setting it marks the field invalid and shows the message. */
   @Prop() error = '';
 
-  /** Name under which the value is submitted with the form. */
-  @Prop() name = '';
+  /**
+   * Name under which the value is submitted with the form. Reflected, because the browser reads the
+   * `name` attribute of a form-associated element, so setting the property from code must set it.
+   */
+  @Prop({ reflect: true }) name = '';
 
   /** Current value. */
   @Prop({ mutable: true }) value = '';
@@ -106,6 +109,13 @@ export class LkInput {
     // Programmatic changes: bring the control up to date now, rather than at the next render, so
     // that validity is correct if the form is submitted right away.
     if (this.control && this.control.value !== value) this.control.value = value;
+    syncValidity(this.internals, this.control, this.error);
+  }
+
+  @Watch('required')
+  requiredChanged() {
+    // `required` can change from code (a checkbox group does this): validity must follow at once.
+    if (this.control) this.control.required = this.required;
     syncValidity(this.internals, this.control, this.error);
   }
 

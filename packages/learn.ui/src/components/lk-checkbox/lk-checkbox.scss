@@ -1,0 +1,132 @@
+$box-size: 1.25rem;
+
+:host {
+  display: block;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lk-space-1);
+  font-family: var(--lk-font-sans);
+}
+
+.option {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  align-self: flex-start;
+  gap: var(--lk-space-2);
+  min-block-size: 1.5rem;
+  cursor: pointer;
+
+  &.is-disabled {
+    cursor: not-allowed;
+  }
+}
+
+// The native checkbox stays in the layout (and the accessibility tree) but is invisible; the box
+// below is what the user sees. It covers the box so clicks, taps and focus go to the real control.
+.native {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: $box-size;
+  block-size: $box-size;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.box {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: $box-size;
+  block-size: $box-size;
+  border: var(--lk-border-width-thin) solid var(--lk-color-border-strong);
+  border-radius: var(--lk-radius-sm);
+  background: var(--lk-color-surface);
+  color: var(--lk-color-on-action);
+  transition:
+    background-color var(--lk-duration-fast) var(--lk-ease-standard),
+    border-color var(--lk-duration-fast) var(--lk-ease-standard);
+
+  &.is-invalid {
+    border-color: var(--lk-color-error);
+  }
+}
+
+.icon {
+  inline-size: 100%;
+  block-size: 100%;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tick,
+.dash {
+  display: none;
+}
+
+.text {
+  color: var(--lk-color-text);
+  font-size: var(--lk-text-md);
+  line-height: var(--lk-leading-normal);
+}
+
+.native:checked + .box,
+.native:indeterminate + .box {
+  border-color: var(--lk-color-action);
+  background: var(--lk-color-action);
+}
+
+.native:checked + .box .tick {
+  display: block;
+}
+
+// A mixed state wins over checked.
+.native:indeterminate + .box .tick {
+  display: none;
+}
+
+.native:indeterminate + .box .dash {
+  display: block;
+}
+
+.native:focus-visible + .box {
+  outline: var(--lk-focus-ring-width) solid var(--lk-color-border-focus);
+  outline-offset: var(--lk-focus-ring-offset);
+}
+
+.native:disabled + .box,
+.native:disabled ~ .text {
+  opacity: 0.5;
+}
+
+.required-mark {
+  color: var(--lk-color-error);
+}
+
+// Aligns hint and error with the label text, not the box.
+.hint,
+.error {
+  padding-inline-start: calc(#{$box-size} + var(--lk-space-2));
+  font-size: var(--lk-text-sm);
+}
+
+.hint {
+  color: var(--lk-color-text-muted);
+}
+
+.error {
+  color: var(--lk-color-error);
+
+  &:empty {
+    display: none;
+  }
+}
