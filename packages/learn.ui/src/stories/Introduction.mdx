@@ -6,3 +6,35 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 Framework-agnostic Stencil web components for LearnKit. Design tokens are exposed as
 `--lk-*` CSS custom properties.
+
+## Using the tokens
+
+The tokens ship as a standalone stylesheet, usable with or without the components:
+
+```html
+<link rel="stylesheet" href="node_modules/@uxf8/learn.ui/dist/tokens.css" />
+```
+
+or, with a bundler:
+
+```js
+import '@uxf8/learn.ui/dist/tokens.css';
+```
+
+```css
+.card {
+  padding: var(--lk-space-4);
+  border-radius: var(--lk-radius-lg);
+  background: var(--lk-color-surface);
+  color: var(--lk-color-text);
+}
+```
+
+The components read the tokens from the document, so load `tokens.css` (or `learn-ui.css`, which
+currently contains the same tokens) once per page.
+
+### Themes
+
+The light theme is the default. The dark theme applies automatically when the OS prefers dark,
+unless the page sets `data-theme="light"`. Set `data-theme="dark"` on any element (the page or a
+subtree) to force it. Use the toolbar above to switch themes in Storybook.

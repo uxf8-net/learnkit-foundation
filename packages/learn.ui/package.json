@@ -14,7 +14,8 @@
   "collection:main": "./dist/collection/index.js",
   "unpkg": "./dist/learn-ui/learn-ui.esm.js",
   "scripts": {
-    "build": "stencil build",
+    "build": "stencil build && pnpm run build:tokens",
+    "build:tokens": "sass --no-source-map --style=compressed src/global/tokens.scss dist/tokens.css",
     "build:docs": "stencil build --docs",
     "start": "stencil build --dev --watch --serve",
     "storybook": "stencil build && storybook dev -p 6006",
