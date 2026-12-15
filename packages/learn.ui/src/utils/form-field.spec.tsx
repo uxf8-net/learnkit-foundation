@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { defined, describedBy, syncValidity, uniqueId } from './form-field';
+import { defined, describedBy, dispatchChange, syncValidity, uniqueId } from './form-field';
 
 describe('uniqueId', () => {
   it('returns a different id on every call, with the prefix', () => {
@@ -75,5 +75,18 @@ describe('syncValidity', () => {
       'Taken',
     );
     expect(i.setValidity).toHaveBeenCalledWith({ customError: true }, 'Taken', expect.anything());
+  });
+});
+
+describe('dispatchChange', () => {
+  it('dispatches a bubbling, composed change event carrying the value', () => {
+    const host = { dispatchEvent: vi.fn() } as unknown as HTMLElement;
+    dispatchChange(host, 'abc');
+    const event = (host.dispatchEvent as ReturnType<typeof vi.fn>).mock
+      .calls[0]?.[0] as CustomEvent<string>;
+    expect(event.type).toBe('change');
+    expect(event.detail).toBe('abc');
+    expect(event.bubbles).toBe(true);
+    expect(event.composed).toBe(true);
   });
 });
