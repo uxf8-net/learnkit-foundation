@@ -1,0 +1,16 @@
+@use "sass:map";
+@use "color";
+@use "typography";
+@use "spacing";
+@use "motion";
+
+$all: ();
+@each $group in (color.$tokens, typography.$tokens, spacing.$tokens, motion.$tokens) {
+  $all: map.merge($all, $group);
+}
+
+@mixin emit($prefix: "lk") {
+  @each $name, $value in $all {
+    --#{$prefix}-#{$name}: #{$value};
+  }
+}
