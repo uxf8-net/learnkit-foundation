@@ -1,6 +1,6 @@
 import { h, render } from '@stencil/vitest';
 import { describe, expect, it } from 'vitest';
-import './lk-container.tsx';
+import '../lk-container.tsx';
 
 describe('lk-container', () => {
   it('renders its content through a slot', async () => {

@@ -1,7 +1,7 @@
 import { h, render } from '@stencil/vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import '../lk-radio/lk-radio.tsx';
-import './lk-radio-group.tsx';
+import '../../lk-radio/lk-radio.tsx';
+import '../lk-radio-group.tsx';
 
 // The test DOM has no ElementInternals; stand in for it (the radios need it).
 const internals = { setFormValue: vi.fn(), setValidity: vi.fn(), form: null };

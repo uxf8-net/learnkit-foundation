@@ -1,6 +1,6 @@
 import { h, render } from '@stencil/vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import './lk-select.tsx';
+import '../lk-select.tsx';
 
 // The test DOM has no ElementInternals; stand in for it so form participation can be observed.
 const internals = { setFormValue: vi.fn(), setValidity: vi.fn(), form: null };

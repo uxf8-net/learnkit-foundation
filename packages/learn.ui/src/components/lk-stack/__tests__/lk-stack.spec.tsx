@@ -1,6 +1,6 @@
 import { h, render } from '@stencil/vitest';
 import { describe, expect, it } from 'vitest';
-import './lk-stack.tsx';
+import '../lk-stack.tsx';
 
 describe('lk-stack', () => {
   it('renders its children through a slot', async () => {

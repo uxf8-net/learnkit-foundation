@@ -1,6 +1,6 @@
 import { h, render } from '@stencil/vitest';
 import { describe, expect, it } from 'vitest';
-import './lk-heading.tsx';
+import '../lk-heading.tsx';
 
 const inner = (root: HTMLElement) => root.shadowRoot?.querySelector('.heading') as HTMLElement;
 

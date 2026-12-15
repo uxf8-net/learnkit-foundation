@@ -4,8 +4,9 @@ const port = 6100;
 const { CI, E2E_ALL_BROWSERS } = process.env;
 
 // End-to-end tests against the built Storybook (`pnpm build-storybook`). Chromium only by default,
-// to keep CI fast. Set E2E_ALL_BROWSERS=1 to also run Firefox and WebKit (Safari's engine), e.g.
+// to keep runs fast. Set E2E_ALL_BROWSERS=1 to also run Firefox and WebKit (Safari's engine), e.g.
 // before a release: `E2E_ALL_BROWSERS=1 pnpm test:e2e` (after `playwright install firefox webkit`).
+// In GitHub the suite runs from the manually triggered `e2e` workflow, not from CI.
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,

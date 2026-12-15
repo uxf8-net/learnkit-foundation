@@ -1,6 +1,6 @@
 import { h, render } from '@stencil/vitest';
 import { describe, expect, it, vi } from 'vitest';
-import './lk-button.tsx';
+import '../lk-button.tsx';
 
 describe('lk-button', () => {
   it('renders a native button with the slotted label', async () => {

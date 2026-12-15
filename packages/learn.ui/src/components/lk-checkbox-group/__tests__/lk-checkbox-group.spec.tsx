@@ -1,7 +1,7 @@
 import { h, render } from '@stencil/vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import '../lk-checkbox/lk-checkbox.tsx';
-import './lk-checkbox-group.tsx';
+import '../../lk-checkbox/lk-checkbox.tsx';
+import '../lk-checkbox-group.tsx';
 
 // The test DOM has no ElementInternals; stand in for it (the checkboxes need it).
 const internals = { setFormValue: vi.fn(), setValidity: vi.fn(), form: null };
