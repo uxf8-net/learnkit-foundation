@@ -503,6 +503,72 @@ export namespace Components {
         "value": string;
     }
     /**
+     * A drop-down for choosing one option from a list, with a label, an optional hint and an error
+     * message.
+     * Author the options as `<option>` (and `<optgroup>`) children, as for a native select. The
+     * component renders a native `<select>` in its shadow root, so the platform's keyboard handling,
+     * type-ahead, accessibility semantics and mobile pickers all apply. It keeps its options up to date
+     * when the children change.
+     * Form-associated like `lk-input`: the selected value is submitted with the surrounding `<form>`,
+     * `required` takes part in constraint validation, and it follows `form.reset()` and
+     * `<fieldset disabled>`. Provide a `label` so the field has an accessible name. Only single
+     * selection is supported.
+     * Events: the native `input` event bubbles out as usual; `change` is re-dispatched from the host
+     * with the selected value as `detail`.
+     */
+    interface LkSelect {
+        /**
+          * Disables the field: not focusable, not changeable, and not submitted.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Error message. Setting it marks the field invalid and shows the message.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Helper text shown below the field.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * Marks the field invalid without a message, e.g. when the message is shown elsewhere.
+          * @default false
+         */
+        "invalid": boolean;
+        /**
+          * Visible label. Also the accessible name, so it should always be set.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Name under which the value is submitted with the form. Reflected, because the browser reads the `name` attribute of a form-associated element, so setting the property from code must set it.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Text shown while nothing is selected. If there is no option with an empty value, a placeholder option is added in front (blank if this is empty), so a required select blocks the form until the user chooses.
+          * @default ''
+         */
+        "placeholder": string;
+        /**
+          * Prevents changes. It stays focusable and is still submitted.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Requires a selection before the form can be submitted. Adds an indicator to the label.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Value of the selected option, or an empty string when none is selected. A value that matches no option is kept and shows as blank, rather than being cleared: options often load after the value is set.
+          * @default ''
+         */
+        "value": string;
+    }
+    /**
      * Lays out its children in a row or a column with a consistent gap.
      * Purely a layout helper with no semantics of its own. The gap is one step of the spacing scale:
      * `gap="4"` is `--lk-space-4`. Children keep their own semantics and tab order.
@@ -790,6 +856,26 @@ declare global {
         new (): HTMLLkRadioGroupElement;
     };
     /**
+     * A drop-down for choosing one option from a list, with a label, an optional hint and an error
+     * message.
+     * Author the options as `<option>` (and `<optgroup>`) children, as for a native select. The
+     * component renders a native `<select>` in its shadow root, so the platform's keyboard handling,
+     * type-ahead, accessibility semantics and mobile pickers all apply. It keeps its options up to date
+     * when the children change.
+     * Form-associated like `lk-input`: the selected value is submitted with the surrounding `<form>`,
+     * `required` takes part in constraint validation, and it follows `form.reset()` and
+     * `<fieldset disabled>`. Provide a `label` so the field has an accessible name. Only single
+     * selection is supported.
+     * Events: the native `input` event bubbles out as usual; `change` is re-dispatched from the host
+     * with the selected value as `detail`.
+     */
+    interface HTMLLkSelectElement extends Components.LkSelect, HTMLStencilElement {
+    }
+    var HTMLLkSelectElement: {
+        prototype: HTMLLkSelectElement;
+        new (): HTMLLkSelectElement;
+    };
+    /**
      * Lays out its children in a row or a column with a consistent gap.
      * Purely a layout helper with no semantics of its own. The gap is one step of the spacing scale:
      * `gap="4"` is `--lk-space-4`. Children keep their own semantics and tab order.
@@ -827,6 +913,7 @@ declare global {
         "lk-paragraph": HTMLLkParagraphElement;
         "lk-radio": HTMLLkRadioElement;
         "lk-radio-group": HTMLLkRadioGroupElement;
+        "lk-select": HTMLLkSelectElement;
         "lk-stack": HTMLLkStackElement;
         "lk-textarea": HTMLLkTextareaElement;
     }
@@ -1345,6 +1432,76 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
+     * A drop-down for choosing one option from a list, with a label, an optional hint and an error
+     * message.
+     * Author the options as `<option>` (and `<optgroup>`) children, as for a native select. The
+     * component renders a native `<select>` in its shadow root, so the platform's keyboard handling,
+     * type-ahead, accessibility semantics and mobile pickers all apply. It keeps its options up to date
+     * when the children change.
+     * Form-associated like `lk-input`: the selected value is submitted with the surrounding `<form>`,
+     * `required` takes part in constraint validation, and it follows `form.reset()` and
+     * `<fieldset disabled>`. Provide a `label` so the field has an accessible name. Only single
+     * selection is supported.
+     * Events: the native `input` event bubbles out as usual; `change` is re-dispatched from the host
+     * with the selected value as `detail`.
+     */
+    interface LkSelect {
+        /**
+          * Disables the field: not focusable, not changeable, and not submitted.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Error message. Setting it marks the field invalid and shows the message.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Helper text shown below the field.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * Marks the field invalid without a message, e.g. when the message is shown elsewhere.
+          * @default false
+         */
+        "invalid"?: boolean;
+        /**
+          * Visible label. Also the accessible name, so it should always be set.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Name under which the value is submitted with the form. Reflected, because the browser reads the `name` attribute of a form-associated element, so setting the property from code must set it.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Text shown while nothing is selected. If there is no option with an empty value, a placeholder option is added in front (blank if this is empty), so a required select blocks the form until the user chooses.
+          * @default ''
+         */
+        "placeholder"?: string;
+        /**
+          * Prevents changes. It stays focusable and is still submitted.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Requires a selection before the form can be submitted. Adds an indicator to the label.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Value of the selected option, or an empty string when none is selected. A value that matches no option is kept and shows as blank, rather than being cleared: options often load after the value is set.
+          * @default ''
+         */
+        "value"?: string;
+    }
+    /**
      * Lays out its children in a row or a column with a consistent gap.
      * Purely a layout helper with no semantics of its own. The gap is one step of the spacing scale:
      * `gap="4"` is `--lk-space-4`. Children keep their own semantics and tab order.
@@ -1567,6 +1724,18 @@ declare namespace LocalJSX {
         "invalid": boolean;
         "direction": 'vertical' | 'horizontal';
     }
+    interface LkSelectAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "value": string;
+        "placeholder": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+    }
     interface LkStackAttributes {
         "direction": 'vertical' | 'horizontal';
         "gap": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 16;
@@ -1605,6 +1774,7 @@ declare namespace LocalJSX {
         "lk-paragraph": Omit<LkParagraph, keyof LkParagraphAttributes> & { [K in keyof LkParagraph & keyof LkParagraphAttributes]?: LkParagraph[K] } & { [K in keyof LkParagraph & keyof LkParagraphAttributes as `attr:${K}`]?: LkParagraphAttributes[K] } & { [K in keyof LkParagraph & keyof LkParagraphAttributes as `prop:${K}`]?: LkParagraph[K] };
         "lk-radio": Omit<LkRadio, keyof LkRadioAttributes> & { [K in keyof LkRadio & keyof LkRadioAttributes]?: LkRadio[K] } & { [K in keyof LkRadio & keyof LkRadioAttributes as `attr:${K}`]?: LkRadioAttributes[K] } & { [K in keyof LkRadio & keyof LkRadioAttributes as `prop:${K}`]?: LkRadio[K] };
         "lk-radio-group": Omit<LkRadioGroup, keyof LkRadioGroupAttributes> & { [K in keyof LkRadioGroup & keyof LkRadioGroupAttributes]?: LkRadioGroup[K] } & { [K in keyof LkRadioGroup & keyof LkRadioGroupAttributes as `attr:${K}`]?: LkRadioGroupAttributes[K] } & { [K in keyof LkRadioGroup & keyof LkRadioGroupAttributes as `prop:${K}`]?: LkRadioGroup[K] };
+        "lk-select": Omit<LkSelect, keyof LkSelectAttributes> & { [K in keyof LkSelect & keyof LkSelectAttributes]?: LkSelect[K] } & { [K in keyof LkSelect & keyof LkSelectAttributes as `attr:${K}`]?: LkSelectAttributes[K] } & { [K in keyof LkSelect & keyof LkSelectAttributes as `prop:${K}`]?: LkSelect[K] };
         "lk-stack": Omit<LkStack, keyof LkStackAttributes> & { [K in keyof LkStack & keyof LkStackAttributes]?: LkStack[K] } & { [K in keyof LkStack & keyof LkStackAttributes as `attr:${K}`]?: LkStackAttributes[K] } & { [K in keyof LkStack & keyof LkStackAttributes as `prop:${K}`]?: LkStack[K] };
         "lk-textarea": Omit<LkTextarea, keyof LkTextareaAttributes> & { [K in keyof LkTextarea & keyof LkTextareaAttributes]?: LkTextarea[K] } & { [K in keyof LkTextarea & keyof LkTextareaAttributes as `attr:${K}`]?: LkTextareaAttributes[K] } & { [K in keyof LkTextarea & keyof LkTextareaAttributes as `prop:${K}`]?: LkTextarea[K] };
     }
@@ -1724,6 +1894,21 @@ declare module "@stencil/core" {
              * selected value as `detail`. Listen on the group, not on its radios.
              */
             "lk-radio-group": LocalJSX.IntrinsicElements["lk-radio-group"] & JSXBase.HTMLAttributes<HTMLLkRadioGroupElement>;
+            /**
+             * A drop-down for choosing one option from a list, with a label, an optional hint and an error
+             * message.
+             * Author the options as `<option>` (and `<optgroup>`) children, as for a native select. The
+             * component renders a native `<select>` in its shadow root, so the platform's keyboard handling,
+             * type-ahead, accessibility semantics and mobile pickers all apply. It keeps its options up to date
+             * when the children change.
+             * Form-associated like `lk-input`: the selected value is submitted with the surrounding `<form>`,
+             * `required` takes part in constraint validation, and it follows `form.reset()` and
+             * `<fieldset disabled>`. Provide a `label` so the field has an accessible name. Only single
+             * selection is supported.
+             * Events: the native `input` event bubbles out as usual; `change` is re-dispatched from the host
+             * with the selected value as `detail`.
+             */
+            "lk-select": LocalJSX.IntrinsicElements["lk-select"] & JSXBase.HTMLAttributes<HTMLLkSelectElement>;
             /**
              * Lays out its children in a row or a column with a consistent gap.
              * Purely a layout helper with no semantics of its own. The gap is one step of the spacing scale:
