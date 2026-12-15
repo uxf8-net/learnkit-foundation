@@ -373,6 +373,136 @@ export namespace Components {
         "variant": 'body' | 'lead' | 'small';
     }
     /**
+     * One option of a single-choice question. Use it inside `lk-radio-group`.
+     * Form-associated: while selected, `value` is submitted under `name` with the surrounding `<form>`;
+     * it follows `form.reset()` and `<fieldset disabled>`. The label is the `label` prop, or the slotted
+     * content for rich labels.
+     * The browser only groups native radios that share a tree, and each `lk-radio` has its own shadow
+     * root, so `lk-radio-group` provides what the browser would otherwise: one selected option at a
+     * time, arrow-key navigation, and a single tab stop. On its own an `lk-radio` can be selected but
+     * not deselected, and does not exclude other radios.
+     * Events: the native `input` event bubbles out as usual; `change` is re-dispatched from the host
+     * with `true` as `detail` when the user selects it (inside a group, the group's `change` replaces it).
+     */
+    interface LkRadio {
+        /**
+          * Whether this option is selected.
+          * @default false
+         */
+        "checked": boolean;
+        /**
+          * Disables the option: not focusable, not selectable, and not submitted.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Helper text shown below this option.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * Marks the option invalid. Set by `lk-radio-group` when the group has an error.
+          * @default false
+         */
+        "invalid": boolean;
+        /**
+          * Visible label. Slotted content is shown after it.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Name under which `value` is submitted with the form, while selected. Reflected, because the browser reads the `name` attribute of a form-associated element, so setting the property from code (as `lk-radio-group` does) must set it.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Prevents changes. It stays focusable and is still submitted.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Requires an option to be selected before the form can be submitted. Set by `lk-radio-group`.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Moves keyboard focus to the option.
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * Whether the option is in the tab order. `lk-radio-group` sets it so that only one radio of a group is a tab stop (the selected one) and the arrow keys move between the others.
+          * @default true
+         */
+        "tabbable": boolean;
+        /**
+          * Value submitted with the form while selected. Identifies the option in a group.
+          * @default 'on'
+         */
+        "value": string;
+    }
+    /**
+     * A group of `lk-radio` options of which exactly one can be selected, under a shared label, hint
+     * and error message.
+     * Renders a native `fieldset` with a `legend` and `role="radiogroup"`. Native radios only group
+     * within one tree, and each `lk-radio` has its own shadow root, so the group provides the radio
+     * behavior itself: one selected option at a time, a single tab stop (the selected option, or the
+     * first one while none is selected), and arrow keys that move the selection between the options and
+     * wrap around, skipping disabled ones.
+     * The group is not form-associated itself: the selected radio submits its `value` under the group's
+     * `name`. `disabled`, `name`, `required` and the invalid state are applied to the radios by the
+     * group, which undoes only what it applied.
+     * Events: inside a group, the radios' own `change` events don't reach anything (the group stops
+     * them while they travel down to the radio). Instead the group emits a single `change`, with the
+     * selected value as `detail`. Listen on the group, not on its radios.
+     */
+    interface LkRadioGroup {
+        /**
+          * Lay the options out in a column or a wrapping row.
+          * @default 'vertical'
+         */
+        "direction": 'vertical' | 'horizontal';
+        /**
+          * Disables every radio in the group.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Error message. Setting it marks the radios invalid and shows the message.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Helper text shown below the options.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * Marks the radios invalid without a message, e.g. when the message is shown elsewhere.
+          * @default false
+         */
+        "invalid": boolean;
+        /**
+          * Visible label of the group (the fieldset legend).
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Name applied to every radio that has none of its own.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Requires an option to be selected before the form can be submitted.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Value of the selected radio, or an empty string when none is selected.
+          * @default ''
+         */
+        "value": string;
+    }
+    /**
      * Lays out its children in a row or a column with a consistent gap.
      * Purely a layout helper with no semantics of its own. The gap is one step of the spacing scale:
      * `gap="4"` is `--lk-space-4`. Children keep their own semantics and tab order.
@@ -621,6 +751,45 @@ declare global {
         new (): HTMLLkParagraphElement;
     };
     /**
+     * One option of a single-choice question. Use it inside `lk-radio-group`.
+     * Form-associated: while selected, `value` is submitted under `name` with the surrounding `<form>`;
+     * it follows `form.reset()` and `<fieldset disabled>`. The label is the `label` prop, or the slotted
+     * content for rich labels.
+     * The browser only groups native radios that share a tree, and each `lk-radio` has its own shadow
+     * root, so `lk-radio-group` provides what the browser would otherwise: one selected option at a
+     * time, arrow-key navigation, and a single tab stop. On its own an `lk-radio` can be selected but
+     * not deselected, and does not exclude other radios.
+     * Events: the native `input` event bubbles out as usual; `change` is re-dispatched from the host
+     * with `true` as `detail` when the user selects it (inside a group, the group's `change` replaces it).
+     */
+    interface HTMLLkRadioElement extends Components.LkRadio, HTMLStencilElement {
+    }
+    var HTMLLkRadioElement: {
+        prototype: HTMLLkRadioElement;
+        new (): HTMLLkRadioElement;
+    };
+    /**
+     * A group of `lk-radio` options of which exactly one can be selected, under a shared label, hint
+     * and error message.
+     * Renders a native `fieldset` with a `legend` and `role="radiogroup"`. Native radios only group
+     * within one tree, and each `lk-radio` has its own shadow root, so the group provides the radio
+     * behavior itself: one selected option at a time, a single tab stop (the selected option, or the
+     * first one while none is selected), and arrow keys that move the selection between the options and
+     * wrap around, skipping disabled ones.
+     * The group is not form-associated itself: the selected radio submits its `value` under the group's
+     * `name`. `disabled`, `name`, `required` and the invalid state are applied to the radios by the
+     * group, which undoes only what it applied.
+     * Events: inside a group, the radios' own `change` events don't reach anything (the group stops
+     * them while they travel down to the radio). Instead the group emits a single `change`, with the
+     * selected value as `detail`. Listen on the group, not on its radios.
+     */
+    interface HTMLLkRadioGroupElement extends Components.LkRadioGroup, HTMLStencilElement {
+    }
+    var HTMLLkRadioGroupElement: {
+        prototype: HTMLLkRadioGroupElement;
+        new (): HTMLLkRadioGroupElement;
+    };
+    /**
      * Lays out its children in a row or a column with a consistent gap.
      * Purely a layout helper with no semantics of its own. The gap is one step of the spacing scale:
      * `gap="4"` is `--lk-space-4`. Children keep their own semantics and tab order.
@@ -656,6 +825,8 @@ declare global {
         "lk-heading": HTMLLkHeadingElement;
         "lk-input": HTMLLkInputElement;
         "lk-paragraph": HTMLLkParagraphElement;
+        "lk-radio": HTMLLkRadioElement;
+        "lk-radio-group": HTMLLkRadioGroupElement;
         "lk-stack": HTMLLkStackElement;
         "lk-textarea": HTMLLkTextareaElement;
     }
@@ -1044,6 +1215,136 @@ declare namespace LocalJSX {
         "variant"?: 'body' | 'lead' | 'small';
     }
     /**
+     * One option of a single-choice question. Use it inside `lk-radio-group`.
+     * Form-associated: while selected, `value` is submitted under `name` with the surrounding `<form>`;
+     * it follows `form.reset()` and `<fieldset disabled>`. The label is the `label` prop, or the slotted
+     * content for rich labels.
+     * The browser only groups native radios that share a tree, and each `lk-radio` has its own shadow
+     * root, so `lk-radio-group` provides what the browser would otherwise: one selected option at a
+     * time, arrow-key navigation, and a single tab stop. On its own an `lk-radio` can be selected but
+     * not deselected, and does not exclude other radios.
+     * Events: the native `input` event bubbles out as usual; `change` is re-dispatched from the host
+     * with `true` as `detail` when the user selects it (inside a group, the group's `change` replaces it).
+     */
+    interface LkRadio {
+        /**
+          * Whether this option is selected.
+          * @default false
+         */
+        "checked"?: boolean;
+        /**
+          * Disables the option: not focusable, not selectable, and not submitted.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Helper text shown below this option.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * Marks the option invalid. Set by `lk-radio-group` when the group has an error.
+          * @default false
+         */
+        "invalid"?: boolean;
+        /**
+          * Visible label. Slotted content is shown after it.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Name under which `value` is submitted with the form, while selected. Reflected, because the browser reads the `name` attribute of a form-associated element, so setting the property from code (as `lk-radio-group` does) must set it.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Prevents changes. It stays focusable and is still submitted.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Requires an option to be selected before the form can be submitted. Set by `lk-radio-group`.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Whether the option is in the tab order. `lk-radio-group` sets it so that only one radio of a group is a tab stop (the selected one) and the arrow keys move between the others.
+          * @default true
+         */
+        "tabbable"?: boolean;
+        /**
+          * Value submitted with the form while selected. Identifies the option in a group.
+          * @default 'on'
+         */
+        "value"?: string;
+    }
+    /**
+     * A group of `lk-radio` options of which exactly one can be selected, under a shared label, hint
+     * and error message.
+     * Renders a native `fieldset` with a `legend` and `role="radiogroup"`. Native radios only group
+     * within one tree, and each `lk-radio` has its own shadow root, so the group provides the radio
+     * behavior itself: one selected option at a time, a single tab stop (the selected option, or the
+     * first one while none is selected), and arrow keys that move the selection between the options and
+     * wrap around, skipping disabled ones.
+     * The group is not form-associated itself: the selected radio submits its `value` under the group's
+     * `name`. `disabled`, `name`, `required` and the invalid state are applied to the radios by the
+     * group, which undoes only what it applied.
+     * Events: inside a group, the radios' own `change` events don't reach anything (the group stops
+     * them while they travel down to the radio). Instead the group emits a single `change`, with the
+     * selected value as `detail`. Listen on the group, not on its radios.
+     */
+    interface LkRadioGroup {
+        /**
+          * Lay the options out in a column or a wrapping row.
+          * @default 'vertical'
+         */
+        "direction"?: 'vertical' | 'horizontal';
+        /**
+          * Disables every radio in the group.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Error message. Setting it marks the radios invalid and shows the message.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * Helper text shown below the options.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * Marks the radios invalid without a message, e.g. when the message is shown elsewhere.
+          * @default false
+         */
+        "invalid"?: boolean;
+        /**
+          * Visible label of the group (the fieldset legend).
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Name applied to every radio that has none of its own.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Requires an option to be selected before the form can be submitted.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Value of the selected radio, or an empty string when none is selected.
+          * @default ''
+         */
+        "value"?: string;
+    }
+    /**
      * Lays out its children in a row or a column with a consistent gap.
      * Purely a layout helper with no semantics of its own. The gap is one step of the spacing scale:
      * `gap="4"` is `--lk-space-4`. Children keep their own semantics and tab order.
@@ -1243,6 +1544,29 @@ declare namespace LocalJSX {
     interface LkParagraphAttributes {
         "variant": 'body' | 'lead' | 'small';
     }
+    interface LkRadioAttributes {
+        "label": string;
+        "hint": string;
+        "name": string;
+        "value": string;
+        "checked": boolean;
+        "disabled": boolean;
+        "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "tabbable": boolean;
+    }
+    interface LkRadioGroupAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "value": string;
+        "disabled": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "direction": 'vertical' | 'horizontal';
+    }
     interface LkStackAttributes {
         "direction": 'vertical' | 'horizontal';
         "gap": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 16;
@@ -1279,6 +1603,8 @@ declare namespace LocalJSX {
         "lk-heading": Omit<LkHeading, keyof LkHeadingAttributes> & { [K in keyof LkHeading & keyof LkHeadingAttributes]?: LkHeading[K] } & { [K in keyof LkHeading & keyof LkHeadingAttributes as `attr:${K}`]?: LkHeadingAttributes[K] } & { [K in keyof LkHeading & keyof LkHeadingAttributes as `prop:${K}`]?: LkHeading[K] };
         "lk-input": Omit<LkInput, keyof LkInputAttributes> & { [K in keyof LkInput & keyof LkInputAttributes]?: LkInput[K] } & { [K in keyof LkInput & keyof LkInputAttributes as `attr:${K}`]?: LkInputAttributes[K] } & { [K in keyof LkInput & keyof LkInputAttributes as `prop:${K}`]?: LkInput[K] };
         "lk-paragraph": Omit<LkParagraph, keyof LkParagraphAttributes> & { [K in keyof LkParagraph & keyof LkParagraphAttributes]?: LkParagraph[K] } & { [K in keyof LkParagraph & keyof LkParagraphAttributes as `attr:${K}`]?: LkParagraphAttributes[K] } & { [K in keyof LkParagraph & keyof LkParagraphAttributes as `prop:${K}`]?: LkParagraph[K] };
+        "lk-radio": Omit<LkRadio, keyof LkRadioAttributes> & { [K in keyof LkRadio & keyof LkRadioAttributes]?: LkRadio[K] } & { [K in keyof LkRadio & keyof LkRadioAttributes as `attr:${K}`]?: LkRadioAttributes[K] } & { [K in keyof LkRadio & keyof LkRadioAttributes as `prop:${K}`]?: LkRadio[K] };
+        "lk-radio-group": Omit<LkRadioGroup, keyof LkRadioGroupAttributes> & { [K in keyof LkRadioGroup & keyof LkRadioGroupAttributes]?: LkRadioGroup[K] } & { [K in keyof LkRadioGroup & keyof LkRadioGroupAttributes as `attr:${K}`]?: LkRadioGroupAttributes[K] } & { [K in keyof LkRadioGroup & keyof LkRadioGroupAttributes as `prop:${K}`]?: LkRadioGroup[K] };
         "lk-stack": Omit<LkStack, keyof LkStackAttributes> & { [K in keyof LkStack & keyof LkStackAttributes]?: LkStack[K] } & { [K in keyof LkStack & keyof LkStackAttributes as `attr:${K}`]?: LkStackAttributes[K] } & { [K in keyof LkStack & keyof LkStackAttributes as `prop:${K}`]?: LkStack[K] };
         "lk-textarea": Omit<LkTextarea, keyof LkTextareaAttributes> & { [K in keyof LkTextarea & keyof LkTextareaAttributes]?: LkTextarea[K] } & { [K in keyof LkTextarea & keyof LkTextareaAttributes as `attr:${K}`]?: LkTextareaAttributes[K] } & { [K in keyof LkTextarea & keyof LkTextareaAttributes as `prop:${K}`]?: LkTextarea[K] };
     }
@@ -1369,6 +1695,35 @@ declare module "@stencil/core" {
              * one has no trailing margin. Override the line length with `--lk-paragraph-measure`.
              */
             "lk-paragraph": LocalJSX.IntrinsicElements["lk-paragraph"] & JSXBase.HTMLAttributes<HTMLLkParagraphElement>;
+            /**
+             * One option of a single-choice question. Use it inside `lk-radio-group`.
+             * Form-associated: while selected, `value` is submitted under `name` with the surrounding `<form>`;
+             * it follows `form.reset()` and `<fieldset disabled>`. The label is the `label` prop, or the slotted
+             * content for rich labels.
+             * The browser only groups native radios that share a tree, and each `lk-radio` has its own shadow
+             * root, so `lk-radio-group` provides what the browser would otherwise: one selected option at a
+             * time, arrow-key navigation, and a single tab stop. On its own an `lk-radio` can be selected but
+             * not deselected, and does not exclude other radios.
+             * Events: the native `input` event bubbles out as usual; `change` is re-dispatched from the host
+             * with `true` as `detail` when the user selects it (inside a group, the group's `change` replaces it).
+             */
+            "lk-radio": LocalJSX.IntrinsicElements["lk-radio"] & JSXBase.HTMLAttributes<HTMLLkRadioElement>;
+            /**
+             * A group of `lk-radio` options of which exactly one can be selected, under a shared label, hint
+             * and error message.
+             * Renders a native `fieldset` with a `legend` and `role="radiogroup"`. Native radios only group
+             * within one tree, and each `lk-radio` has its own shadow root, so the group provides the radio
+             * behavior itself: one selected option at a time, a single tab stop (the selected option, or the
+             * first one while none is selected), and arrow keys that move the selection between the options and
+             * wrap around, skipping disabled ones.
+             * The group is not form-associated itself: the selected radio submits its `value` under the group's
+             * `name`. `disabled`, `name`, `required` and the invalid state are applied to the radios by the
+             * group, which undoes only what it applied.
+             * Events: inside a group, the radios' own `change` events don't reach anything (the group stops
+             * them while they travel down to the radio). Instead the group emits a single `change`, with the
+             * selected value as `detail`. Listen on the group, not on its radios.
+             */
+            "lk-radio-group": LocalJSX.IntrinsicElements["lk-radio-group"] & JSXBase.HTMLAttributes<HTMLLkRadioGroupElement>;
             /**
              * Lays out its children in a row or a column with a consistent gap.
              * Purely a layout helper with no semantics of its own. The gap is one step of the spacing scale:
