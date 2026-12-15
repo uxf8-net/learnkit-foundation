@@ -1,0 +1,81 @@
+// Shared styles of the form controls: label, control, hint and error message.
+// Include once in a control's stylesheet: `@use "../../styles/form-field"; @include form-field.styles;`
+// The control element must have the class `control`.
+
+@mixin styles {
+  :host {
+    display: block;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--lk-space-1);
+    font-family: var(--lk-font-sans);
+  }
+
+  .label {
+    color: var(--lk-color-text);
+    font-size: var(--lk-text-sm);
+    font-weight: var(--lk-weight-medium);
+    line-height: var(--lk-leading-tight);
+  }
+
+  .required-mark {
+    color: var(--lk-color-error);
+  }
+
+  .control {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: 2.5rem;
+    padding-inline: var(--lk-space-3);
+    border: var(--lk-border-width-thin) solid var(--lk-color-border-strong);
+    border-radius: var(--lk-radius-md);
+    background: var(--lk-color-surface);
+    color: var(--lk-color-text);
+    font-family: inherit;
+    font-size: var(--lk-text-md);
+    line-height: var(--lk-leading-normal);
+    transition: border-color var(--lk-duration-fast) var(--lk-ease-standard);
+
+    &::placeholder {
+      color: var(--lk-color-text-muted);
+    }
+
+    &:focus-visible {
+      border-color: var(--lk-color-border-focus);
+      outline: var(--lk-focus-ring-width) solid var(--lk-color-border-focus);
+      outline-offset: 0;
+    }
+
+    &[readonly] {
+      background: var(--lk-color-surface-subtle);
+    }
+
+    &:disabled {
+      background: var(--lk-color-surface-subtle);
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &.is-invalid {
+      border-color: var(--lk-color-error);
+    }
+  }
+
+  .hint {
+    color: var(--lk-color-text-muted);
+    font-size: var(--lk-text-sm);
+  }
+
+  .error {
+    color: var(--lk-color-error);
+    font-size: var(--lk-text-sm);
+
+    // Takes no space (and no flex gap) while there is no message.
+    &:empty {
+      display: none;
+    }
+  }
+}

@@ -135,6 +135,105 @@ export namespace Components {
         "size"?: Size;
     }
     /**
+     * A single-line text field with a label, an optional hint and an error message.
+     * Form-associated: the value is submitted with the surrounding `<form>`, the field takes part in
+     * constraint validation (`required`, `type`, `pattern`, ...), and it follows `form.reset()` and
+     * `<fieldset disabled>`. Provide a `label` so the field has an accessible name.
+     * Events: the native `input` event bubbles out of the field as usual; `change` is re-dispatched
+     * from the host (the native one doesn't cross the shadow boundary) with the new value as `detail`.
+     */
+    interface LkInput {
+        /**
+          * Browser autofill hint, e.g. `email` or `current-password`.
+         */
+        "autocomplete"?: string;
+        /**
+          * Disables the field: not focusable, not editable, and not submitted.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Error message. Setting it marks the field invalid and shows the message.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Helper text shown below the field.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * Marks the field invalid without a message, e.g. when the message is shown elsewhere.
+          * @default false
+         */
+        "invalid": boolean;
+        /**
+          * Visible label. Also the accessible name, so it should always be set.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Maximum value (`number`).
+         */
+        "max"?: string;
+        /**
+          * Maximum number of characters.
+         */
+        "maxlength"?: number;
+        /**
+          * Minimum value (`number`).
+         */
+        "min"?: string;
+        /**
+          * Minimum number of characters.
+         */
+        "minlength"?: number;
+        /**
+          * Name under which the value is submitted with the form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Regular expression the value must match.
+         */
+        "pattern"?: string;
+        /**
+          * Hint shown while the field is empty. Doesn't replace the label.
+          * @default ''
+         */
+        "placeholder": string;
+        /**
+          * Makes the value read-only. It stays focusable and is still submitted.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Requires a value before the form can be submitted. Adds an indicator to the label.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Step between valid values (`number`), or `any`.
+         */
+        "step"?: string;
+        /**
+          * Kind of text this field accepts. Changes the keyboard and the built-in validation.
+          * @default 'text'
+         */
+        "type": | 'text'
+    | 'email'
+    | 'number'
+    | 'password'
+    | 'search'
+    | 'tel'
+    | 'url';
+        /**
+          * Current value.
+          * @default ''
+         */
+        "value": string;
+    }
+    /**
      * A paragraph of text with a consistent line length and vertical rhythm.
      * Renders a native `<p>`. Consecutive paragraphs are separated by one spacing step, and the last
      * one has no trailing margin. Override the line length with `--lk-paragraph-measure`.
@@ -253,6 +352,20 @@ declare global {
         new (): HTMLLkHeadingElement;
     };
     /**
+     * A single-line text field with a label, an optional hint and an error message.
+     * Form-associated: the value is submitted with the surrounding `<form>`, the field takes part in
+     * constraint validation (`required`, `type`, `pattern`, ...), and it follows `form.reset()` and
+     * `<fieldset disabled>`. Provide a `label` so the field has an accessible name.
+     * Events: the native `input` event bubbles out of the field as usual; `change` is re-dispatched
+     * from the host (the native one doesn't cross the shadow boundary) with the new value as `detail`.
+     */
+    interface HTMLLkInputElement extends Components.LkInput, HTMLStencilElement {
+    }
+    var HTMLLkInputElement: {
+        prototype: HTMLLkInputElement;
+        new (): HTMLLkInputElement;
+    };
+    /**
      * A paragraph of text with a consistent line length and vertical rhythm.
      * Renders a native `<p>`. Consecutive paragraphs are separated by one spacing step, and the last
      * one has no trailing margin. Override the line length with `--lk-paragraph-measure`.
@@ -281,6 +394,7 @@ declare global {
         "lk-grid": HTMLLkGridElement;
         "lk-grid-item": HTMLLkGridItemElement;
         "lk-heading": HTMLLkHeadingElement;
+        "lk-input": HTMLLkInputElement;
         "lk-paragraph": HTMLLkParagraphElement;
         "lk-stack": HTMLLkStackElement;
     }
@@ -423,6 +537,109 @@ declare namespace LocalJSX {
         "size"?: Size;
     }
     /**
+     * A single-line text field with a label, an optional hint and an error message.
+     * Form-associated: the value is submitted with the surrounding `<form>`, the field takes part in
+     * constraint validation (`required`, `type`, `pattern`, ...), and it follows `form.reset()` and
+     * `<fieldset disabled>`. Provide a `label` so the field has an accessible name.
+     * Events: the native `input` event bubbles out of the field as usual; `change` is re-dispatched
+     * from the host (the native one doesn't cross the shadow boundary) with the new value as `detail`.
+     */
+    interface LkInput {
+        /**
+          * Browser autofill hint, e.g. `email` or `current-password`.
+         */
+        "autocomplete"?: string;
+        /**
+          * Disables the field: not focusable, not editable, and not submitted.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Error message. Setting it marks the field invalid and shows the message.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Helper text shown below the field.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * Marks the field invalid without a message, e.g. when the message is shown elsewhere.
+          * @default false
+         */
+        "invalid"?: boolean;
+        /**
+          * Visible label. Also the accessible name, so it should always be set.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Maximum value (`number`).
+         */
+        "max"?: string;
+        /**
+          * Maximum number of characters.
+         */
+        "maxlength"?: number;
+        /**
+          * Minimum value (`number`).
+         */
+        "min"?: string;
+        /**
+          * Minimum number of characters.
+         */
+        "minlength"?: number;
+        /**
+          * Name under which the value is submitted with the form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Regular expression the value must match.
+         */
+        "pattern"?: string;
+        /**
+          * Hint shown while the field is empty. Doesn't replace the label.
+          * @default ''
+         */
+        "placeholder"?: string;
+        /**
+          * Makes the value read-only. It stays focusable and is still submitted.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Requires a value before the form can be submitted. Adds an indicator to the label.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Step between valid values (`number`), or `any`.
+         */
+        "step"?: string;
+        /**
+          * Kind of text this field accepts. Changes the keyboard and the built-in validation.
+          * @default 'text'
+         */
+        "type"?: | 'text'
+    | 'email'
+    | 'number'
+    | 'password'
+    | 'search'
+    | 'tel'
+    | 'url';
+        /**
+          * Current value.
+          * @default ''
+         */
+        "value"?: string;
+    }
+    /**
      * A paragraph of text with a consistent line length and vertical rhythm.
      * Renders a native `<p>`. Consecutive paragraphs are separated by one spacing step, and the last
      * one has no trailing margin. Override the line length with `--lk-paragraph-measure`.
@@ -496,6 +713,32 @@ declare namespace LocalJSX {
         "level": Level;
         "size": Size;
     }
+    interface LkInputAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "value": string;
+        "type": | 'text'
+    | 'email'
+    | 'number'
+    | 'password'
+    | 'search'
+    | 'tel'
+    | 'url';
+        "placeholder": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "autocomplete": string;
+        "min": string;
+        "max": string;
+        "step": string;
+        "minlength": number;
+        "maxlength": number;
+        "pattern": string;
+    }
     interface LkParagraphAttributes {
         "variant": 'body' | 'lead' | 'small';
     }
@@ -514,6 +757,7 @@ declare namespace LocalJSX {
         "lk-grid": Omit<LkGrid, keyof LkGridAttributes> & { [K in keyof LkGrid & keyof LkGridAttributes]?: LkGrid[K] } & { [K in keyof LkGrid & keyof LkGridAttributes as `attr:${K}`]?: LkGridAttributes[K] } & { [K in keyof LkGrid & keyof LkGridAttributes as `prop:${K}`]?: LkGrid[K] };
         "lk-grid-item": Omit<LkGridItem, keyof LkGridItemAttributes> & { [K in keyof LkGridItem & keyof LkGridItemAttributes]?: LkGridItem[K] } & { [K in keyof LkGridItem & keyof LkGridItemAttributes as `attr:${K}`]?: LkGridItemAttributes[K] } & { [K in keyof LkGridItem & keyof LkGridItemAttributes as `prop:${K}`]?: LkGridItem[K] };
         "lk-heading": Omit<LkHeading, keyof LkHeadingAttributes> & { [K in keyof LkHeading & keyof LkHeadingAttributes]?: LkHeading[K] } & { [K in keyof LkHeading & keyof LkHeadingAttributes as `attr:${K}`]?: LkHeadingAttributes[K] } & { [K in keyof LkHeading & keyof LkHeadingAttributes as `prop:${K}`]?: LkHeading[K] };
+        "lk-input": Omit<LkInput, keyof LkInputAttributes> & { [K in keyof LkInput & keyof LkInputAttributes]?: LkInput[K] } & { [K in keyof LkInput & keyof LkInputAttributes as `attr:${K}`]?: LkInputAttributes[K] } & { [K in keyof LkInput & keyof LkInputAttributes as `prop:${K}`]?: LkInput[K] };
         "lk-paragraph": Omit<LkParagraph, keyof LkParagraphAttributes> & { [K in keyof LkParagraph & keyof LkParagraphAttributes]?: LkParagraph[K] } & { [K in keyof LkParagraph & keyof LkParagraphAttributes as `attr:${K}`]?: LkParagraphAttributes[K] } & { [K in keyof LkParagraph & keyof LkParagraphAttributes as `prop:${K}`]?: LkParagraph[K] };
         "lk-stack": Omit<LkStack, keyof LkStackAttributes> & { [K in keyof LkStack & keyof LkStackAttributes]?: LkStack[K] } & { [K in keyof LkStack & keyof LkStackAttributes as `attr:${K}`]?: LkStackAttributes[K] } & { [K in keyof LkStack & keyof LkStackAttributes as `prop:${K}`]?: LkStack[K] };
     }
@@ -564,6 +808,15 @@ declare module "@stencil/core" {
              * structure, then adjust `size` if the design calls for a different look.
              */
             "lk-heading": LocalJSX.IntrinsicElements["lk-heading"] & JSXBase.HTMLAttributes<HTMLLkHeadingElement>;
+            /**
+             * A single-line text field with a label, an optional hint and an error message.
+             * Form-associated: the value is submitted with the surrounding `<form>`, the field takes part in
+             * constraint validation (`required`, `type`, `pattern`, ...), and it follows `form.reset()` and
+             * `<fieldset disabled>`. Provide a `label` so the field has an accessible name.
+             * Events: the native `input` event bubbles out of the field as usual; `change` is re-dispatched
+             * from the host (the native one doesn't cross the shadow boundary) with the new value as `detail`.
+             */
+            "lk-input": LocalJSX.IntrinsicElements["lk-input"] & JSXBase.HTMLAttributes<HTMLLkInputElement>;
             /**
              * A paragraph of text with a consistent line length and vertical rhythm.
              * Renders a native `<p>`. Consecutive paragraphs are separated by one spacing step, and the last

@@ -29,6 +29,18 @@ describe('lk-button', () => {
     expect(root.shadowRoot?.querySelector('button')?.hasAttribute('disabled')).toBe(true);
   });
 
+  it('is disabled while an ancestor fieldset disables it', async () => {
+    const { root, waitForChanges } = await render(<lk-button>Go</lk-button>);
+    const callback = (root as unknown as { formDisabledCallback: (d: boolean) => void })
+      .formDisabledCallback;
+    callback.call(root, true);
+    await waitForChanges();
+    expect(root.shadowRoot?.querySelector('button')?.hasAttribute('disabled')).toBe(true);
+    callback.call(root, false);
+    await waitForChanges();
+    expect(root.shadowRoot?.querySelector('button')?.hasAttribute('disabled')).toBe(false);
+  });
+
   it('emits click when enabled', async () => {
     const onClick = vi.fn();
     const { root } = await render(<lk-button onClick={onClick}>Go</lk-button>);

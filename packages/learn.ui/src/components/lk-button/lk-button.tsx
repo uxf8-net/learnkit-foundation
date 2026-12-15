@@ -1,4 +1,4 @@
-import { AttachInternals, Component, Element, Host, h, Prop } from '@stencil/core';
+import { AttachInternals, Component, Element, Host, h, Prop, State } from '@stencil/core';
 
 /**
  * A button for triggering actions or submitting forms.
@@ -32,10 +32,18 @@ export class LkButton {
   /** Behavior inside a form: `submit` submits it, `reset` resets it, `button` does nothing. */
   @Prop() type: 'button' | 'submit' | 'reset' = 'button';
 
+  /** True while an ancestor `<fieldset disabled>` disables the button. */
+  @State() formDisabled = false;
+
+  /** Form lifecycle: an ancestor `<fieldset disabled>` toggles the disabled state. */
+  formDisabledCallback(disabled: boolean) {
+    this.formDisabled = disabled;
+  }
+
   private handleClick = (ev: MouseEvent) => {
     // Mouse and keyboard activation are already blocked by `pointer-events: none`
     // and the disabled inner button; this guards programmatic `host.click()`.
-    if (this.disabled) {
+    if (this.disabled || this.formDisabled) {
       ev.preventDefault();
       return;
     }
@@ -46,9 +54,10 @@ export class LkButton {
   };
 
   render() {
+    const disabled = this.disabled || this.formDisabled;
     return (
       <Host onClick={this.handleClick}>
-        <button part="button" type="button" class="button" disabled={this.disabled}>
+        <button part="button" type="button" class="button" disabled={disabled}>
           <slot />
         </button>
       </Host>
