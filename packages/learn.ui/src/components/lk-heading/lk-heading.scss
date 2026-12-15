@@ -1,0 +1,32 @@
+:host {
+  display: block;
+  margin-block-end: var(--lk-space-3);
+}
+
+:host(:last-child) {
+  margin-block-end: 0;
+}
+
+.heading {
+  margin: 0;
+  color: var(--lk-color-text);
+  font-family: var(--lk-font-sans);
+  font-weight: var(--lk-weight-bold);
+  line-height: var(--lk-leading-tight);
+  letter-spacing: var(--lk-tracking-tight);
+}
+
+$sizes: "xs", "sm", "md", "lg", "xl", "2xl", "3xl";
+
+@each $size in $sizes {
+  .size-#{$size} {
+    font-size: var(--lk-text-#{$size});
+  }
+}
+
+// Small headings read better without the tightened tracking used for large ones.
+.size-xs,
+.size-sm,
+.size-md {
+  letter-spacing: var(--lk-tracking-normal);
+}
