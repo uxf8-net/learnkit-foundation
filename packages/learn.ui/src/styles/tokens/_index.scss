@@ -3,10 +3,19 @@
 @use "typography";
 @use "spacing";
 @use "motion";
+@use "shape";
 
 $all: ();
-@each $group in (color.$tokens, typography.$tokens, spacing.$tokens, motion.$tokens) {
+@each $group in (color.$tokens, typography.$tokens, spacing.$tokens, motion.$tokens, shape.$tokens)
+{
   $all: map.merge($all, $group);
+}
+
+// Semantic color roles for the dark theme. Overrides the light values only.
+@mixin emit-dark($prefix: "lk") {
+  @each $name, $value in color.$dark {
+    --#{$prefix}-#{$name}: #{$value};
+  }
 }
 
 @mixin emit($prefix: "lk") {

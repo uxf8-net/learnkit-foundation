@@ -17,7 +17,7 @@ const demo = (label: string, value: string, transition: string) => html`
     <code style="margin-inline:var(--lk-space-3)">--${label}</code>
     <code style="color:var(--lk-color-text-muted)">${value}</code>
     <div style="width:320px;margin-top:var(--lk-space-2);background:var(--lk-color-surface-subtle);border-radius:4px">
-      <div class="box" style="width:32px;height:32px;border-radius:4px;background:var(--lk-color-primary-500);transition:${transition}"></div>
+      <div class="box" style="width:32px;height:32px;border-radius:4px;background:var(--lk-color-action);transition:${transition}"></div>
     </div>
   </div>
   <style>

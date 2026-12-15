@@ -3,19 +3,17 @@
 
   display: block;
   box-sizing: border-box;
-  border-radius: 0.5rem;
+  border-radius: var(--lk-radius-lg);
   background: var(--lk-color-surface);
   color: var(--lk-color-text);
   font-family: var(--lk-font-sans);
   font-size: var(--lk-text-md);
   line-height: var(--lk-leading-normal);
-  box-shadow:
-    0 1px 3px rgb(20 23 28 / 12%),
-    0 1px 2px rgb(20 23 28 / 8%);
+  box-shadow: var(--lk-shadow-sm);
 }
 
 :host([variant="outlined"]) {
-  border: 1px solid var(--lk-color-border);
+  border: var(--lk-border-width-thin) solid var(--lk-color-border);
   box-shadow: none;
 }
 
@@ -38,10 +36,10 @@
 }
 
 .header {
-  border-block-end: 1px solid var(--lk-color-border);
+  border-block-end: var(--lk-border-width-thin) solid var(--lk-color-border);
   font-weight: var(--lk-weight-bold);
 }
 
 .footer {
-  border-block-start: 1px solid var(--lk-color-border);
+  border-block-start: var(--lk-border-width-thin) solid var(--lk-color-border);
 }

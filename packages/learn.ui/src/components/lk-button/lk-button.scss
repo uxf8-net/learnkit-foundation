@@ -10,7 +10,7 @@
 .button {
   --lk-button-bg: var(--lk-color-action);
   --lk-button-bg-hover: var(--lk-color-action-hover);
-  --lk-button-fg: var(--lk-color-text-inverse);
+  --lk-button-fg: var(--lk-color-on-action);
   --lk-button-border: transparent;
 
   display: inline-flex;
@@ -20,8 +20,8 @@
   box-sizing: border-box;
   min-height: var(--lk-button-height, 2.5rem);
   padding-inline: var(--lk-button-padding-inline, var(--lk-space-4));
-  border: 1px solid var(--lk-button-border);
-  border-radius: 0.375rem;
+  border: var(--lk-border-width-thin) solid var(--lk-button-border);
+  border-radius: var(--lk-radius-md);
   background: var(--lk-button-bg);
   color: var(--lk-button-fg);
   font-family: var(--lk-font-sans);
@@ -34,8 +34,8 @@
     border-color var(--lk-duration-fast) var(--lk-ease-standard);
 
   &:focus-visible {
-    outline: 2px solid var(--lk-color-focus-ring);
-    outline-offset: 2px;
+    outline: var(--lk-focus-ring-width) solid var(--lk-color-border-focus);
+    outline-offset: var(--lk-focus-ring-offset);
   }
 
   &:disabled {
@@ -51,14 +51,14 @@
 // Variants
 :host([variant="secondary"]) .button {
   --lk-button-bg: var(--lk-color-surface);
-  --lk-button-bg-hover: var(--lk-color-primary-50);
+  --lk-button-bg-hover: var(--lk-color-action-subtle);
   --lk-button-fg: var(--lk-color-action);
   --lk-button-border: var(--lk-color-action);
 }
 
 :host([variant="ghost"]) .button {
   --lk-button-bg: transparent;
-  --lk-button-bg-hover: var(--lk-color-primary-50);
+  --lk-button-bg-hover: var(--lk-color-action-subtle);
   --lk-button-fg: var(--lk-color-action);
 }
 

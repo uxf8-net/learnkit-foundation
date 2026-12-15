@@ -1,66 +1,158 @@
 @use "sass:map";
 
-// Color tokens. Raw palette values; semantic aliases map onto them.
-// Emitted as --lk-color-<name>.
+// Color tokens, in two tiers.
+//
+// 1. Primitives: raw scales, emitted as --lk-color-<hue>-<step>. Components never use these directly.
+// 2. Semantic roles: emitted as --lk-color-<role> and consumed by components. The dark theme overrides
+//    semantic roles only, by pointing them at different primitives.
+//
+// Contrast of every text/background pair is verified in color.contrast.spec.ts.
 
-$palette: (
-  "primary-50": #eef4ff,
-  "primary-100": #d9e5ff,
-  "primary-200": #bcd2ff,
-  "primary-300": #8eb5ff,
-  "primary-400": #598cff,
-  "primary-500": #3366f5,
-  "primary-600": #1f4ad8,
-  "primary-700": #1a3baf,
-  "primary-800": #1b358c,
-  "primary-900": #1c316f,
-  "neutral-0": #ffffff,
-  "neutral-50": #f7f8fa,
-  "neutral-100": #eef0f3,
-  "neutral-200": #dde1e7,
-  "neutral-300": #c3c9d2,
-  "neutral-400": #9099a6,
-  "neutral-500": #6b7482,
-  "neutral-600": #515967,
-  "neutral-700": #3d4450,
-  "neutral-800": #272c35,
-  "neutral-900": #14171c,
-  "success-50": #ecfdf3,
-  "success-500": #16a34a,
-  "success-700": #11722f,
-  "warning-50": #fffbeb,
-  "warning-500": #f59e0b,
-  "warning-700": #92580a,
-  "error-50": #fef2f2,
-  "error-500": #dc2626,
-  "error-700": #a11a1a,
+$hues: (
+  "primary": (
+    50: #eef4ff,
+    100: #d9e5ff,
+    200: #bcd2ff,
+    300: #8eb5ff,
+    400: #598cff,
+    500: #3366f5,
+    600: #1f4ad8,
+    700: #1a3baf,
+    800: #1b358c,
+    900: #1c316f,
+  ),
+  "neutral": (
+    0: #ffffff,
+    50: #f7f8fa,
+    100: #eef0f3,
+    200: #dde1e7,
+    300: #c3c9d2,
+    400: #9099a6,
+    500: #6b7482,
+    600: #515967,
+    700: #3d4450,
+    800: #272c35,
+    900: #14171c,
+  ),
+  "success": (
+    50: #f0fdf4,
+    100: #dcfce7,
+    200: #bbf7d0,
+    300: #86efac,
+    400: #4ade80,
+    500: #22c55e,
+    600: #16a34a,
+    700: #15803d,
+    800: #166534,
+    900: #14532d,
+  ),
+  "warning": (
+    50: #fffbeb,
+    100: #fef3c7,
+    200: #fde68a,
+    300: #fcd34d,
+    400: #fbbf24,
+    500: #f59e0b,
+    600: #d97706,
+    700: #b45309,
+    800: #92400e,
+    900: #78350f,
+  ),
+  "error": (
+    50: #fef2f2,
+    100: #fee2e2,
+    200: #fecaca,
+    300: #fca5a5,
+    400: #f87171,
+    500: #ef4444,
+    600: #dc2626,
+    700: #b91c1c,
+    800: #991b1b,
+    900: #7f1d1d,
+  ),
+  "info": (
+    50: #f0f9ff,
+    100: #e0f2fe,
+    200: #bae6fd,
+    300: #7dd3fc,
+    400: #38bdf8,
+    500: #0ea5e9,
+    600: #0284c7,
+    700: #0369a1,
+    800: #075985,
+    900: #0c4a6e,
+  ),
 );
 
-// Semantic aliases reference palette custom properties.
-$semantic: (
-  "text": var(--lk-color-neutral-900),
-  "text-muted": var(--lk-color-neutral-600),
-  "text-inverse": var(--lk-color-neutral-0),
-  "surface": var(--lk-color-neutral-0),
-  "surface-subtle": var(--lk-color-neutral-50),
-  "border": var(--lk-color-neutral-200),
-  "focus-ring": var(--lk-color-primary-500),
-  "action": var(--lk-color-primary-600),
-  "action-hover": var(--lk-color-primary-700),
-  "success": var(--lk-color-success-700),
-  "success-surface": var(--lk-color-success-50),
-  "warning": var(--lk-color-warning-700),
-  "warning-surface": var(--lk-color-warning-50),
-  "error": var(--lk-color-error-700),
-  "error-surface": var(--lk-color-error-50),
+$palette: ();
+@each $hue, $steps in $hues {
+  @each $step, $value in $steps {
+    $palette: map.merge(
+      $palette,
+      (
+        "color-#{$hue}-#{$step}": $value,
+      )
+    );
+  }
+}
+
+// Reference to a primitive, as a custom property.
+@function p($hue, $step) {
+  @return var(--lk-color-#{$hue}-#{$step});
+}
+
+// Semantic roles per theme. Status roles (success/warning/error/info) share one shape:
+//   <s>          solid color: text/icons on surfaces, and background of solid chips
+//   on-<s>       text on the solid color
+//   <s>-surface  subtle background; <s> is the text color on it
+$statuses: "success", "warning", "error", "info";
+
+$light: (
+  "color-text": p("neutral", 900),
+  "color-text-muted": p("neutral", 600),
+  "color-surface": p("neutral", 0),
+  "color-surface-subtle": p("neutral", 50),
+  "color-border": p("neutral", 200),
+  "color-border-strong": p("neutral", 500),
+  "color-border-focus": p("primary", 500),
+  "color-action": p("primary", 600),
+  "color-action-hover": p("primary", 700),
+  "color-action-subtle": p("primary", 50),
+  "color-on-action": p("neutral", 0),
 );
 
-$tokens: ();
-@each $name, $value in map.merge($palette, $semantic) {
-  $tokens: map.merge(
-    $tokens,
+$dark: (
+  "color-text": p("neutral", 50),
+  "color-text-muted": p("neutral", 300),
+  "color-surface": p("neutral", 900),
+  "color-surface-subtle": p("neutral", 800),
+  "color-border": p("neutral", 700),
+  "color-border-strong": p("neutral", 400),
+  "color-border-focus": p("primary", 300),
+  "color-action": p("primary", 300),
+  "color-action-hover": p("primary", 200),
+  "color-action-subtle": p("neutral", 800),
+  "color-on-action": p("neutral", 900),
+);
+
+@each $s in $statuses {
+  $light: map.merge(
+    $light,
     (
-      "color-#{$name}": $value,
+      "color-#{$s}": p($s, 700),
+      "color-on-#{$s}": p("neutral", 0),
+      "color-#{$s}-surface": p($s, 50),
+    )
+  );
+  $dark: map.merge(
+    $dark,
+    (
+      "color-#{$s}": p($s, 300),
+      "color-on-#{$s}": p("neutral", 900),
+      "color-#{$s}-surface": p($s, 900),
     )
   );
 }
+
+// Light theme is the default: primitives plus light semantic roles.
+$tokens: map.merge($palette, $light);
