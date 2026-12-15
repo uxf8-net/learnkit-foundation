@@ -1,0 +1,48 @@
+// Gap steps come from the spacing tokens, so they can't drift from --lk-space-*.
+@use "../../styles/tokens/spacing";
+
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: var(--lk-space-4);
+}
+
+:host([direction="horizontal"]) {
+  flex-direction: row;
+}
+
+@each $step in spacing.$steps {
+  :host([gap="#{$step}"]) {
+    gap: var(--lk-space-#{$step});
+  }
+}
+
+:host([align="start"]) {
+  align-items: flex-start;
+}
+
+:host([align="center"]) {
+  align-items: center;
+}
+
+:host([align="end"]) {
+  align-items: flex-end;
+}
+
+:host([justify="center"]) {
+  justify-content: center;
+}
+
+:host([justify="end"]) {
+  justify-content: flex-end;
+}
+
+:host([justify="between"]) {
+  justify-content: space-between;
+}
+
+:host([wrap]) {
+  flex-wrap: wrap;
+}
