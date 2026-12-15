@@ -199,3 +199,21 @@ describe('lk-textarea: value and form participation', () => {
     );
   });
 });
+
+describe('lk-textarea: settings changed from code', () => {
+  it('reflects name as an attribute, which is what the form reads', async () => {
+    const { root } = await render(<lk-textarea label="Notes" />);
+    (root as unknown as { name: string }).name = 'notes';
+    await new Promise((r) => setTimeout(r, 0));
+    expect(root.getAttribute('name')).toBe('notes');
+  });
+
+  it('updates validity synchronously when required changes', async () => {
+    const { root } = await render(<lk-textarea label="Notes" />);
+    internals.setValidity.mockClear();
+    (root as unknown as { required: boolean }).required = true;
+    // (The control's own `required` is checked in a real browser: the test DOM's textarea doesn't
+    // reflect that property.)
+    expect(internals.setValidity).toHaveBeenCalled();
+  });
+});

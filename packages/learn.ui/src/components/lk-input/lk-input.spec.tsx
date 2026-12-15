@@ -224,3 +224,20 @@ describe('lk-input: value and form participation', () => {
     );
   });
 });
+
+describe('lk-input: settings changed from code', () => {
+  it('reflects name as an attribute, which is what the form reads', async () => {
+    const { root } = await render(<lk-input label="Name" />);
+    (root as unknown as { name: string }).name = 'student';
+    await new Promise((r) => setTimeout(r, 0));
+    expect(root.getAttribute('name')).toBe('student');
+  });
+
+  it('updates validity synchronously when required changes', async () => {
+    const { root } = await render(<lk-input label="Name" />);
+    internals.setValidity.mockClear();
+    (root as unknown as { required: boolean }).required = true;
+    expect(internals.setValidity).toHaveBeenCalled();
+    expect(control(root).hasAttribute('required')).toBe(true);
+  });
+});

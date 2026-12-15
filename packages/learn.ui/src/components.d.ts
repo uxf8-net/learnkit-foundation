@@ -54,6 +54,133 @@ export namespace Components {
         "variant": 'elevated' | 'outlined';
     }
     /**
+     * A checkbox with a label, an optional hint and an error message, and an indeterminate state.
+     * Form-associated: when checked, `value` is submitted under `name` with the surrounding `<form>`;
+     * `required` blocks submission until it is checked; it follows `form.reset()` and
+     * `<fieldset disabled>`. The label is the `label` prop, or the slotted content for rich labels.
+     * Several checkboxes can be wrapped in `lk-checkbox-group`.
+     * Events: the native `input` event bubbles out as usual; `change` is re-dispatched from the host
+     * with the new `checked` state (a boolean) as `detail`.
+     */
+    interface LkCheckbox {
+        /**
+          * Whether the checkbox is checked.
+          * @default false
+         */
+        "checked": boolean;
+        /**
+          * Disables the checkbox: not focusable, not changeable, and not submitted.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Error message. Setting it marks the checkbox invalid and shows the message.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Helper text shown below the checkbox.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * Shows a mixed state, e.g. for a "select all" checkbox when only some options are checked. Purely visual: it is cleared when the user toggles the checkbox, and `checked` decides what is submitted.
+          * @default false
+         */
+        "indeterminate": boolean;
+        /**
+          * Marks the checkbox invalid without a message, e.g. when the message is shown elsewhere.
+          * @default false
+         */
+        "invalid": boolean;
+        /**
+          * Visible label. Slotted content is shown after it.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Name under which `value` is submitted with the form, while checked. Reflected, because the browser reads the `name` attribute of a form-associated element, so setting the property from code (as `lk-checkbox-group` does) must set it.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Prevents changes. It stays focusable and is still submitted.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Requires the checkbox to be checked before the form can be submitted.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Value submitted with the form while checked. Also identifies the option in a group.
+          * @default 'on'
+         */
+        "value": string;
+    }
+    /**
+     * Groups related `lk-checkbox` elements under a shared label, hint and error message, and
+     * manages them as one value.
+     * Renders a native `fieldset` with a `legend`, so assistive technology announces the group and its
+     * label. The group is not form-associated itself: each checked checkbox submits its own `value`
+     * under the group's `name` (read it with `FormData.getAll`). Checkboxes stay separate tab stops, as
+     * is usual for checkbox groups.
+     * Because a `<fieldset disabled>` inside the shadow root can't reach checkboxes in the light DOM,
+     * the group applies `disabled`, `name`, `required` and the invalid state to its checkboxes itself,
+     * and undoes only what it applied, so a checkbox's own settings are kept.
+     * Events: inside a group, the checkboxes' own `change` events don't reach anything (the group stops
+     * them while they travel down to the checkbox). Instead the group emits a single `change`, with
+     * the array of checked values as `detail`. Listen on the group, not on its checkboxes.
+     */
+    interface LkCheckboxGroup {
+        /**
+          * Lay the checkboxes out in a column or a wrapping row.
+          * @default 'vertical'
+         */
+        "direction": 'vertical' | 'horizontal';
+        /**
+          * Disables every checkbox in the group.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Error message. Setting it marks the checkboxes invalid and shows the message.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Helper text shown below the checkboxes.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * Marks the checkboxes invalid without a message, e.g. when the message is shown elsewhere.
+          * @default false
+         */
+        "invalid": boolean;
+        /**
+          * Visible label of the group (the fieldset legend).
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Name applied to every checkbox that has none of its own.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Requires at least one checkbox to be checked before the form can be submitted.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Values of the checked checkboxes. Set it to check checkboxes by value.
+          * @default []
+         */
+        "value": string[];
+    }
+    /**
      * Centers page content with a maximum width and responsive side padding.
      * The maximum width is one of the container tokens (`--lk-container-<size>`) and includes the
      * side padding. The padding grows with the viewport using the 4px spacing scale. Purely a layout
@@ -189,7 +316,7 @@ export namespace Components {
          */
         "minlength"?: number;
         /**
-          * Name under which the value is submitted with the form.
+          * Name under which the value is submitted with the form. Reflected, because the browser reads the `name` attribute of a form-associated element, so setting the property from code must set it.
           * @default ''
          */
         "name": string;
@@ -324,7 +451,7 @@ export namespace Components {
          */
         "minlength"?: number;
         /**
-          * Name under which the value is submitted with the form.
+          * Name under which the value is submitted with the form. Reflected, because the browser reads the `name` attribute of a form-associated element, so setting the property from code must set it.
           * @default ''
          */
         "name": string;
@@ -385,6 +512,41 @@ declare global {
     var HTMLLkCardElement: {
         prototype: HTMLLkCardElement;
         new (): HTMLLkCardElement;
+    };
+    /**
+     * A checkbox with a label, an optional hint and an error message, and an indeterminate state.
+     * Form-associated: when checked, `value` is submitted under `name` with the surrounding `<form>`;
+     * `required` blocks submission until it is checked; it follows `form.reset()` and
+     * `<fieldset disabled>`. The label is the `label` prop, or the slotted content for rich labels.
+     * Several checkboxes can be wrapped in `lk-checkbox-group`.
+     * Events: the native `input` event bubbles out as usual; `change` is re-dispatched from the host
+     * with the new `checked` state (a boolean) as `detail`.
+     */
+    interface HTMLLkCheckboxElement extends Components.LkCheckbox, HTMLStencilElement {
+    }
+    var HTMLLkCheckboxElement: {
+        prototype: HTMLLkCheckboxElement;
+        new (): HTMLLkCheckboxElement;
+    };
+    /**
+     * Groups related `lk-checkbox` elements under a shared label, hint and error message, and
+     * manages them as one value.
+     * Renders a native `fieldset` with a `legend`, so assistive technology announces the group and its
+     * label. The group is not form-associated itself: each checked checkbox submits its own `value`
+     * under the group's `name` (read it with `FormData.getAll`). Checkboxes stay separate tab stops, as
+     * is usual for checkbox groups.
+     * Because a `<fieldset disabled>` inside the shadow root can't reach checkboxes in the light DOM,
+     * the group applies `disabled`, `name`, `required` and the invalid state to its checkboxes itself,
+     * and undoes only what it applied, so a checkbox's own settings are kept.
+     * Events: inside a group, the checkboxes' own `change` events don't reach anything (the group stops
+     * them while they travel down to the checkbox). Instead the group emits a single `change`, with
+     * the array of checked values as `detail`. Listen on the group, not on its checkboxes.
+     */
+    interface HTMLLkCheckboxGroupElement extends Components.LkCheckboxGroup, HTMLStencilElement {
+    }
+    var HTMLLkCheckboxGroupElement: {
+        prototype: HTMLLkCheckboxGroupElement;
+        new (): HTMLLkCheckboxGroupElement;
     };
     /**
      * Centers page content with a maximum width and responsive side padding.
@@ -486,6 +648,8 @@ declare global {
     interface HTMLElementTagNameMap {
         "lk-button": HTMLLkButtonElement;
         "lk-card": HTMLLkCardElement;
+        "lk-checkbox": HTMLLkCheckboxElement;
+        "lk-checkbox-group": HTMLLkCheckboxGroupElement;
         "lk-container": HTMLLkContainerElement;
         "lk-grid": HTMLLkGridElement;
         "lk-grid-item": HTMLLkGridItemElement;
@@ -551,6 +715,137 @@ declare namespace LocalJSX {
           * @default 'elevated'
          */
         "variant"?: 'elevated' | 'outlined';
+    }
+    /**
+     * A checkbox with a label, an optional hint and an error message, and an indeterminate state.
+     * Form-associated: when checked, `value` is submitted under `name` with the surrounding `<form>`;
+     * `required` blocks submission until it is checked; it follows `form.reset()` and
+     * `<fieldset disabled>`. The label is the `label` prop, or the slotted content for rich labels.
+     * Several checkboxes can be wrapped in `lk-checkbox-group`.
+     * Events: the native `input` event bubbles out as usual; `change` is re-dispatched from the host
+     * with the new `checked` state (a boolean) as `detail`.
+     */
+    interface LkCheckbox {
+        /**
+          * Whether the checkbox is checked.
+          * @default false
+         */
+        "checked"?: boolean;
+        /**
+          * Disables the checkbox: not focusable, not changeable, and not submitted.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Error message. Setting it marks the checkbox invalid and shows the message.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Helper text shown below the checkbox.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * Shows a mixed state, e.g. for a "select all" checkbox when only some options are checked. Purely visual: it is cleared when the user toggles the checkbox, and `checked` decides what is submitted.
+          * @default false
+         */
+        "indeterminate"?: boolean;
+        /**
+          * Marks the checkbox invalid without a message, e.g. when the message is shown elsewhere.
+          * @default false
+         */
+        "invalid"?: boolean;
+        /**
+          * Visible label. Slotted content is shown after it.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Name under which `value` is submitted with the form, while checked. Reflected, because the browser reads the `name` attribute of a form-associated element, so setting the property from code (as `lk-checkbox-group` does) must set it.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Prevents changes. It stays focusable and is still submitted.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Requires the checkbox to be checked before the form can be submitted.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Value submitted with the form while checked. Also identifies the option in a group.
+          * @default 'on'
+         */
+        "value"?: string;
+    }
+    /**
+     * Groups related `lk-checkbox` elements under a shared label, hint and error message, and
+     * manages them as one value.
+     * Renders a native `fieldset` with a `legend`, so assistive technology announces the group and its
+     * label. The group is not form-associated itself: each checked checkbox submits its own `value`
+     * under the group's `name` (read it with `FormData.getAll`). Checkboxes stay separate tab stops, as
+     * is usual for checkbox groups.
+     * Because a `<fieldset disabled>` inside the shadow root can't reach checkboxes in the light DOM,
+     * the group applies `disabled`, `name`, `required` and the invalid state to its checkboxes itself,
+     * and undoes only what it applied, so a checkbox's own settings are kept.
+     * Events: inside a group, the checkboxes' own `change` events don't reach anything (the group stops
+     * them while they travel down to the checkbox). Instead the group emits a single `change`, with
+     * the array of checked values as `detail`. Listen on the group, not on its checkboxes.
+     */
+    interface LkCheckboxGroup {
+        /**
+          * Lay the checkboxes out in a column or a wrapping row.
+          * @default 'vertical'
+         */
+        "direction"?: 'vertical' | 'horizontal';
+        /**
+          * Disables every checkbox in the group.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Error message. Setting it marks the checkboxes invalid and shows the message.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * Helper text shown below the checkboxes.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * Marks the checkboxes invalid without a message, e.g. when the message is shown elsewhere.
+          * @default false
+         */
+        "invalid"?: boolean;
+        /**
+          * Visible label of the group (the fieldset legend).
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Name applied to every checkbox that has none of its own.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Requires at least one checkbox to be checked before the form can be submitted.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Values of the checked checkboxes. Set it to check checkboxes by value.
+          * @default []
+         */
+        "value"?: string[];
     }
     /**
      * Centers page content with a maximum width and responsive side padding.
@@ -692,7 +987,7 @@ declare namespace LocalJSX {
          */
         "minlength"?: number;
         /**
-          * Name under which the value is submitted with the form.
+          * Name under which the value is submitted with the form. Reflected, because the browser reads the `name` attribute of a form-associated element, so setting the property from code must set it.
           * @default ''
          */
         "name"?: string;
@@ -831,7 +1126,7 @@ declare namespace LocalJSX {
          */
         "minlength"?: number;
         /**
-          * Name under which the value is submitted with the form.
+          * Name under which the value is submitted with the form. Reflected, because the browser reads the `name` attribute of a form-associated element, so setting the property from code must set it.
           * @default ''
          */
         "name"?: string;
@@ -876,6 +1171,29 @@ declare namespace LocalJSX {
     interface LkCardAttributes {
         "variant": 'elevated' | 'outlined';
         "padding": 'none' | 'sm' | 'md' | 'lg';
+    }
+    interface LkCheckboxAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "value": string;
+        "checked": boolean;
+        "indeterminate": boolean;
+        "disabled": boolean;
+        "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+    }
+    interface LkCheckboxGroupAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "disabled": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "direction": 'vertical' | 'horizontal';
     }
     interface LkContainerAttributes {
         "size": 'sm' | 'md' | 'lg' | 'xl';
@@ -953,6 +1271,8 @@ declare namespace LocalJSX {
     interface IntrinsicElements {
         "lk-button": Omit<LkButton, keyof LkButtonAttributes> & { [K in keyof LkButton & keyof LkButtonAttributes]?: LkButton[K] } & { [K in keyof LkButton & keyof LkButtonAttributes as `attr:${K}`]?: LkButtonAttributes[K] } & { [K in keyof LkButton & keyof LkButtonAttributes as `prop:${K}`]?: LkButton[K] };
         "lk-card": Omit<LkCard, keyof LkCardAttributes> & { [K in keyof LkCard & keyof LkCardAttributes]?: LkCard[K] } & { [K in keyof LkCard & keyof LkCardAttributes as `attr:${K}`]?: LkCardAttributes[K] } & { [K in keyof LkCard & keyof LkCardAttributes as `prop:${K}`]?: LkCard[K] };
+        "lk-checkbox": Omit<LkCheckbox, keyof LkCheckboxAttributes> & { [K in keyof LkCheckbox & keyof LkCheckboxAttributes]?: LkCheckbox[K] } & { [K in keyof LkCheckbox & keyof LkCheckboxAttributes as `attr:${K}`]?: LkCheckboxAttributes[K] } & { [K in keyof LkCheckbox & keyof LkCheckboxAttributes as `prop:${K}`]?: LkCheckbox[K] };
+        "lk-checkbox-group": Omit<LkCheckboxGroup, keyof LkCheckboxGroupAttributes> & { [K in keyof LkCheckboxGroup & keyof LkCheckboxGroupAttributes]?: LkCheckboxGroup[K] } & { [K in keyof LkCheckboxGroup & keyof LkCheckboxGroupAttributes as `attr:${K}`]?: LkCheckboxGroupAttributes[K] } & { [K in keyof LkCheckboxGroup & keyof LkCheckboxGroupAttributes as `prop:${K}`]?: LkCheckboxGroup[K] };
         "lk-container": Omit<LkContainer, keyof LkContainerAttributes> & { [K in keyof LkContainer & keyof LkContainerAttributes]?: LkContainer[K] } & { [K in keyof LkContainer & keyof LkContainerAttributes as `attr:${K}`]?: LkContainerAttributes[K] } & { [K in keyof LkContainer & keyof LkContainerAttributes as `prop:${K}`]?: LkContainer[K] };
         "lk-grid": Omit<LkGrid, keyof LkGridAttributes> & { [K in keyof LkGrid & keyof LkGridAttributes]?: LkGrid[K] } & { [K in keyof LkGrid & keyof LkGridAttributes as `attr:${K}`]?: LkGridAttributes[K] } & { [K in keyof LkGrid & keyof LkGridAttributes as `prop:${K}`]?: LkGrid[K] };
         "lk-grid-item": Omit<LkGridItem, keyof LkGridItemAttributes> & { [K in keyof LkGridItem & keyof LkGridItemAttributes]?: LkGridItem[K] } & { [K in keyof LkGridItem & keyof LkGridItemAttributes as `attr:${K}`]?: LkGridItemAttributes[K] } & { [K in keyof LkGridItem & keyof LkGridItemAttributes as `prop:${K}`]?: LkGridItem[K] };
@@ -982,6 +1302,31 @@ declare module "@stencil/core" {
              * attaching click handlers to the card itself.
              */
             "lk-card": LocalJSX.IntrinsicElements["lk-card"] & JSXBase.HTMLAttributes<HTMLLkCardElement>;
+            /**
+             * A checkbox with a label, an optional hint and an error message, and an indeterminate state.
+             * Form-associated: when checked, `value` is submitted under `name` with the surrounding `<form>`;
+             * `required` blocks submission until it is checked; it follows `form.reset()` and
+             * `<fieldset disabled>`. The label is the `label` prop, or the slotted content for rich labels.
+             * Several checkboxes can be wrapped in `lk-checkbox-group`.
+             * Events: the native `input` event bubbles out as usual; `change` is re-dispatched from the host
+             * with the new `checked` state (a boolean) as `detail`.
+             */
+            "lk-checkbox": LocalJSX.IntrinsicElements["lk-checkbox"] & JSXBase.HTMLAttributes<HTMLLkCheckboxElement>;
+            /**
+             * Groups related `lk-checkbox` elements under a shared label, hint and error message, and
+             * manages them as one value.
+             * Renders a native `fieldset` with a `legend`, so assistive technology announces the group and its
+             * label. The group is not form-associated itself: each checked checkbox submits its own `value`
+             * under the group's `name` (read it with `FormData.getAll`). Checkboxes stay separate tab stops, as
+             * is usual for checkbox groups.
+             * Because a `<fieldset disabled>` inside the shadow root can't reach checkboxes in the light DOM,
+             * the group applies `disabled`, `name`, `required` and the invalid state to its checkboxes itself,
+             * and undoes only what it applied, so a checkbox's own settings are kept.
+             * Events: inside a group, the checkboxes' own `change` events don't reach anything (the group stops
+             * them while they travel down to the checkbox). Instead the group emits a single `change`, with
+             * the array of checked values as `detail`. Listen on the group, not on its checkboxes.
+             */
+            "lk-checkbox-group": LocalJSX.IntrinsicElements["lk-checkbox-group"] & JSXBase.HTMLAttributes<HTMLLkCheckboxGroupElement>;
             /**
              * Centers page content with a maximum width and responsive side padding.
              * The maximum width is one of the container tokens (`--lk-container-<size>`) and includes the

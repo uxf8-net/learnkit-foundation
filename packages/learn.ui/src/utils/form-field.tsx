@@ -20,13 +20,14 @@ export function describedBy(ids: Array<string | false | undefined>): string | un
 }
 
 /**
- * Re-dispatches `change` from the host of a form control, with the new value as `detail`.
+ * Re-dispatches `change` from the host of a form control, with the new value as `detail`
+ * (a string for text fields, a boolean for a checkbox, an array for a group).
  *
  * Needed because the native `change` event doesn't cross the shadow boundary. Dispatched manually
  * rather than with `@Event`: Stencil warns about `@Event` names that collide with native events,
  * and the standard name is what consumers (and frameworks' `onChange`) expect from a form field.
  */
-export function dispatchChange(host: HTMLElement, value: string): void {
+export function dispatchChange<T>(host: HTMLElement, value: T): void {
   host.dispatchEvent(new CustomEvent('change', { detail: value, bubbles: true, composed: true }));
 }
 
