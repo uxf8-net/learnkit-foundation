@@ -1,0 +1,33 @@
+@use "sass:map";
+@use "../tokens/layout";
+@use "spacing";
+@use "display";
+@use "flex";
+@use "text";
+@use "visually-hidden";
+
+// Global utility classes, all prefixed `lk-`.
+//
+// Every group is generated once without a breakpoint and then once per breakpoint, mobile first
+// (`lk-d-md-flex` applies from `md` upwards). The breakpoints are read from the layout tokens, so
+// utilities and components can never disagree about them.
+
+@mixin groups($infix) {
+  @include spacing.utilities($infix);
+  @include display.utilities($infix);
+  @include flex.utilities($infix);
+  @include text.utilities($infix);
+}
+
+@mixin styles {
+  @include groups("");
+
+  // Ascending order, so a larger breakpoint overrides a smaller one.
+  @each $breakpoint in map.keys(layout.$breakpoints) {
+    @include layout.up($breakpoint) {
+      @include groups("-#{$breakpoint}");
+    }
+  }
+
+  @include visually-hidden.utilities;
+}

@@ -1,0 +1,41 @@
+@use "sass:map";
+@use "../tokens/spacing";
+
+// Margin and padding: lk-<m|p><side>[-<breakpoint>]-<step>, e.g. lk-mt-4, lk-px-md-6, lk-mx-auto.
+// <step> is a step of the spacing scale (--lk-space-<step>). Logical properties, so they follow the
+// writing direction. Sides: (none) all, t block-start, b block-end, s inline-start, e inline-end,
+// x both inline sides, y both block sides.
+
+$properties: (
+  "m": margin,
+  "p": padding,
+);
+
+$sides: (
+  "": "",
+  "t": "-block-start",
+  "b": "-block-end",
+  "s": "-inline-start",
+  "e": "-inline-end",
+  "x": "-inline",
+  "y": "-block",
+);
+
+@mixin utilities($infix) {
+  @each $abbr, $property in $properties {
+    @each $side, $suffix in $sides {
+      @each $step in spacing.$steps {
+        .lk-#{$abbr}#{$side}#{$infix}-#{$step} {
+          #{$property}#{$suffix}: var(--lk-space-#{$step});
+        }
+      }
+    }
+  }
+
+  // Only margins can be auto (centering, pushing apart).
+  @each $side, $suffix in $sides {
+    .lk-m#{$side}#{$infix}-auto {
+      margin#{$suffix}: auto;
+    }
+  }
+}

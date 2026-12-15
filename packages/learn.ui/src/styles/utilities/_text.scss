@@ -1,0 +1,12 @@
+// Text alignment: lk-text[-<breakpoint>]-<start|center|end>. Logical values, so they follow the
+// writing direction.
+
+$alignments: start, center, end;
+
+@mixin utilities($infix) {
+  @each $value in $alignments {
+    .lk-text#{$infix}-#{$value} {
+      text-align: $value;
+    }
+  }
+}
