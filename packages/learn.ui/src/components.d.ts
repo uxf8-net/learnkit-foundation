@@ -5,18 +5,119 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from '@stencil/core/internal';
-export namespace Components {}
+export namespace Components {
+  /**
+   * A button for triggering actions or submitting forms.
+   * Renders a native `<button>` inside its shadow root, so it is keyboard
+   * accessible (Enter / Space) and exposed to assistive technology as a button.
+   * Use `aria-label` on the host for icon-only buttons.
+   */
+  interface LkButton {
+    /**
+     * Disables the button. It cannot be focused or activated.
+     * @default false
+     */
+    disabled: boolean;
+    /**
+     * Size of the button.
+     * @default 'md'
+     */
+    size: 'sm' | 'md' | 'lg';
+    /**
+     * Behavior inside a form: `submit` submits it, `reset` resets it, `button` does nothing.
+     * @default 'button'
+     */
+    type: 'button' | 'submit' | 'reset';
+    /**
+     * Visual style. Use `primary` for the single main action in a view.
+     * @default 'primary'
+     */
+    variant: 'primary' | 'secondary' | 'ghost';
+  }
+}
 declare global {
-  interface HTMLElementTagNameMap {}
+  /**
+   * A button for triggering actions or submitting forms.
+   * Renders a native `<button>` inside its shadow root, so it is keyboard
+   * accessible (Enter / Space) and exposed to assistive technology as a button.
+   * Use `aria-label` on the host for icon-only buttons.
+   */
+  interface HTMLLkButtonElement extends Components.LkButton, HTMLStencilElement {}
+  var HTMLLkButtonElement: {
+    prototype: HTMLLkButtonElement;
+    new (): HTMLLkButtonElement;
+  };
+  interface HTMLElementTagNameMap {
+    'lk-button': HTMLLkButtonElement;
+  }
 }
 declare namespace LocalJSX {
-  type IntrinsicElements = {};
+  /**
+   * A button for triggering actions or submitting forms.
+   * Renders a native `<button>` inside its shadow root, so it is keyboard
+   * accessible (Enter / Space) and exposed to assistive technology as a button.
+   * Use `aria-label` on the host for icon-only buttons.
+   */
+  interface LkButton {
+    /**
+     * Disables the button. It cannot be focused or activated.
+     * @default false
+     */
+    disabled?: boolean;
+    /**
+     * The `id` of a `<form>` element to associate this element with.
+     */
+    form?: string;
+    /**
+     * The name of the element, used when submitting an HTML form.
+     */
+    name?: string;
+    /**
+     * Size of the button.
+     * @default 'md'
+     */
+    size?: 'sm' | 'md' | 'lg';
+    /**
+     * Behavior inside a form: `submit` submits it, `reset` resets it, `button` does nothing.
+     * @default 'button'
+     */
+    type?: 'button' | 'submit' | 'reset';
+    /**
+     * Visual style. Use `primary` for the single main action in a view.
+     * @default 'primary'
+     */
+    variant?: 'primary' | 'secondary' | 'ghost';
+  }
+
+  interface LkButtonAttributes {
+    variant: 'primary' | 'secondary' | 'ghost';
+    size: 'sm' | 'md' | 'lg';
+    disabled: boolean;
+    type: 'button' | 'submit' | 'reset';
+  }
+
+  interface IntrinsicElements {
+    'lk-button': Omit<LkButton, keyof LkButtonAttributes> & {
+      [K in keyof LkButton & keyof LkButtonAttributes]?: LkButton[K];
+    } & {
+      [K in keyof LkButton & keyof LkButtonAttributes as `attr:${K}`]?: LkButtonAttributes[K];
+    } & { [K in keyof LkButton & keyof LkButtonAttributes as `prop:${K}`]?: LkButton[K] };
+  }
 }
 
 export { LocalJSX as JSX };
 
 declare module '@stencil/core' {
   export namespace JSX {
-    interface IntrinsicElements {}
+    interface IntrinsicElements {
+      /**
+       * A button for triggering actions or submitting forms.
+       * Renders a native `<button>` inside its shadow root, so it is keyboard
+       * accessible (Enter / Space) and exposed to assistive technology as a button.
+       * Use `aria-label` on the host for icon-only buttons.
+       */
+      'lk-button': LocalJSX.IntrinsicElements['lk-button'] &
+        JSXBase.HTMLAttributes<HTMLLkButtonElement>;
+    }
   }
 }
