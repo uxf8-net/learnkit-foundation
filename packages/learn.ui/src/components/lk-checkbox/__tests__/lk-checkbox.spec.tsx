@@ -20,6 +20,7 @@ afterEach(() => {
 
 type Host = {
   checked: boolean;
+  required: boolean;
   indeterminate: boolean;
   formDisabledCallback: (d: boolean) => void;
   formResetCallback: () => void;
@@ -263,5 +264,29 @@ describe('lk-checkbox: reset signal', () => {
     host(root).checked = false;
     host(root).formResetCallback();
     expect(checkedAtSignal).toBe(true);
+  });
+});
+
+describe('lk-checkbox: without ElementInternals', () => {
+  // Browsers without form-associated custom elements give a component no internals. It must degrade
+  // to a plain control: still usable, just not part of the surrounding form.
+  beforeEach(() => {
+    proto.attachInternals = () => undefined;
+  });
+
+  it('still toggles, emits change, resets and restores', async () => {
+    const { root, waitForChanges } = await render(<lk-checkbox label="Option" checked />);
+    const onChange = vi.fn();
+    root.addEventListener('change', onChange);
+    toggle(root, false);
+    await waitForChanges();
+    expect(host(root).checked).toBe(false);
+    expect(onChange).toHaveBeenCalledTimes(1);
+    host(root).required = true;
+    host(root).checked = true;
+    host(root).formResetCallback();
+    expect(host(root).checked).toBe(true);
+    host(root).formStateRestoreCallback(null);
+    expect(host(root).checked).toBe(false);
   });
 });

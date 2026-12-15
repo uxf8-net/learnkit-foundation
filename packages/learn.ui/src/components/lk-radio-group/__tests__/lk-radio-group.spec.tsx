@@ -394,3 +394,77 @@ describe('lk-radio-group: form reset', () => {
     expect(atAncestor).not.toHaveBeenCalled();
   });
 });
+
+describe('lk-radio-group: events from other elements', () => {
+  const renderWithOther = () =>
+    render(
+      <lk-radio-group label="Q" value="a">
+        <lk-radio value="a" label="A" />
+        <button type="button">Other</button>
+      </lk-radio-group>,
+    );
+
+  it('leaves a change event from another element alone', async () => {
+    const { root } = await renderWithOther();
+    const atAncestor = vi.fn();
+    (root.parentElement as HTMLElement).addEventListener('change', atAncestor);
+    root
+      .querySelector('button')
+      ?.dispatchEvent(new CustomEvent('change', { detail: 'x', bubbles: true, composed: true }));
+    expect((root as Group).value).toBe('a');
+    expect(atAncestor).toHaveBeenCalledTimes(1);
+  });
+
+  it('leaves the arrow keys alone when they are pressed on another element', async () => {
+    const { root } = await renderWithOther();
+    const ev = new KeyboardEvent('keydown', {
+      key: 'ArrowDown',
+      bubbles: true,
+      composed: true,
+      cancelable: true,
+    });
+    root.querySelector('button')?.dispatchEvent(ev);
+    expect(ev.defaultPrevented).toBe(false);
+    expect((root as Group).value).toBe('a');
+  });
+
+  it('leaves a reset signal from another element alone', async () => {
+    const { root } = await renderWithOther();
+    const atAncestor = vi.fn();
+    (root.parentElement as HTMLElement).addEventListener('lk-reset', atAncestor);
+    root.querySelector('button')?.dispatchEvent(new CustomEvent('lk-reset', { bubbles: true }));
+    expect(atAncestor).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('lk-radio-group: right-to-left', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  const inDirection = (direction: 'rtl' | 'ltr') =>
+    vi.stubGlobal('getComputedStyle', () => ({ direction }));
+
+  it('mirrors the horizontal arrow keys, as native radios do', async () => {
+    const { root } = await renderGroup({ value: 'third' });
+    inDirection('rtl');
+    press(radios(root)[1] as Radio, 'ArrowRight'); // right is "previous" when reading right to left
+    expect((root as Group).value).toBe('half');
+    press(radios(root)[0] as Radio, 'ArrowLeft'); // and left is "next"
+    expect((root as Group).value).toBe('third');
+  });
+
+  it('does not mirror the vertical arrow keys', async () => {
+    const { root } = await renderGroup({ value: 'half' });
+    inDirection('rtl');
+    press(radios(root)[0] as Radio, 'ArrowDown');
+    expect((root as Group).value).toBe('third');
+  });
+
+  it('keeps the usual direction in a left-to-right layout', async () => {
+    const { root } = await renderGroup({ value: 'half' });
+    inDirection('ltr');
+    press(radios(root)[0] as Radio, 'ArrowRight');
+    expect((root as Group).value).toBe('third');
+  });
+});

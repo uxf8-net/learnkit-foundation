@@ -360,3 +360,109 @@ describe('lk-select: value and form participation', () => {
     );
   });
 });
+
+describe('lk-select: without ElementInternals', () => {
+  // Browsers without form-associated custom elements give a component no internals. It must degrade
+  // to a plain control: still usable, just not part of the surrounding form.
+  beforeEach(() => {
+    proto.attachInternals = () => undefined;
+  });
+
+  it('still takes a choice, emits change, resets and restores', async () => {
+    const { root, waitForChanges } = await renderSelect({ value: 'half' });
+    const onChange = vi.fn();
+    root.addEventListener('change', onChange);
+    choose(root, 'third');
+    await waitForChanges();
+    expect(host(root).value).toBe('third');
+    expect(onChange).toHaveBeenCalledTimes(1);
+    host(root).required = true;
+    host(root).formResetCallback();
+    expect(host(root).value).toBe('half');
+    host(root).formStateRestoreCallback('quarter');
+    expect(host(root).value).toBe('quarter');
+  });
+
+  it('ignores a restored state that is not a string', async () => {
+    const { root } = await renderSelect({ value: 'half' });
+    host(root).formStateRestoreCallback(null);
+    expect(host(root).value).toBe('half');
+  });
+});
+
+describe('lk-select: following its option children', () => {
+  // The test DOM has no MutationObserver; a stand-in lets the test trigger the callback.
+  class FakeObserver {
+    static instances: FakeObserver[] = [];
+    observed: Array<{ target: unknown; options: unknown }> = [];
+    disconnected = false;
+    constructor(readonly callback: () => void) {
+      FakeObserver.instances.push(this);
+    }
+    observe(target: unknown, options: unknown) {
+      this.observed.push({ target, options });
+    }
+    disconnect() {
+      this.disconnected = true;
+    }
+  }
+
+  /** The observer the component created last. */
+  const latest = () => FakeObserver.instances[FakeObserver.instances.length - 1] as FakeObserver;
+
+  beforeEach(() => {
+    FakeObserver.instances = [];
+    vi.stubGlobal('MutationObserver', FakeObserver);
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('watches its children, their text and the attributes that matter', async () => {
+    const { root } = await renderSelect();
+    const observer = latest();
+    expect(observer.observed[0]?.target).toBe(root);
+    expect(observer.observed[0]?.options).toMatchObject({
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ['value', 'label', 'disabled', 'selected'],
+    });
+  });
+
+  it('shows an option added later, and a changed label', async () => {
+    const { root, waitForChanges } = await renderSelect();
+    const observer = latest();
+    const added = document.createElement('option');
+    added.setAttribute('value', 'fifth');
+    added.textContent = '1/5';
+    root.appendChild(added);
+    observer.callback();
+    await waitForChanges();
+    expect(options(root).map((o) => o.getAttribute('value'))).toContain('fifth');
+
+    added.textContent = 'a fifth';
+    observer.callback();
+    await waitForChanges();
+    expect(options(root).find((o) => o.getAttribute('value') === 'fifth')?.textContent).toBe(
+      'a fifth',
+    );
+  });
+
+  it('does nothing when the options did not change', async () => {
+    const { root, waitForChanges } = await renderSelect();
+    const before = options(root).length;
+    latest().callback();
+    await waitForChanges();
+    expect(options(root)).toHaveLength(before);
+  });
+
+  it('stops watching when it is removed from the page', async () => {
+    const { root } = await renderSelect();
+    const observer = latest();
+    root.remove();
+    expect(observer.disconnected).toBe(true);
+  });
+});
