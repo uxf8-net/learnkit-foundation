@@ -1,5 +1,6 @@
 import { Component, Element, Host, h, Listen, Prop, Watch } from '@stencil/core';
-import { describedBy, dispatchChange, uniqueId } from '../../utils/form-field';
+import { FormResetListener, GroupFrame, GroupSync } from '../../utils/choice-group';
+import { dispatchChange, uniqueId } from '../../utils/form-field';
 
 type Checkbox = HTMLLkCheckboxElement;
 
@@ -58,11 +59,10 @@ export class LkCheckboxGroup {
   /** Lay the checkboxes out in a column or a wrapping row. */
   @Prop({ reflect: true }) direction: 'vertical' | 'horizontal' = 'vertical';
 
-  // What the group itself applied, so it can undo exactly that and nothing the author set.
-  private readonly disabledByGroup = new WeakSet<Checkbox>();
-  private readonly invalidByGroup = new WeakSet<Checkbox>();
-  private readonly requiredByGroup = new WeakSet<Checkbox>();
-  private readonly namedByGroup = new WeakSet<Checkbox>();
+  // Applies disabled/invalid/required/name to the checkboxes, undoing only what it applied.
+  private readonly sync = new GroupSync<Checkbox>();
+  // `form.reset()` unchecks the checkboxes without any change event, so the group re-reads them.
+  private readonly formReset = new FormResetListener(() => this.handleSlotChange());
 
   private readonly legendId = uniqueId('lk-checkbox-group-legend');
   private readonly hintId = uniqueId('lk-checkbox-group-hint');
@@ -100,17 +100,12 @@ export class LkCheckboxGroup {
     this.applyFlags();
   }
 
-  private form: HTMLFormElement | null = null;
-
   connectedCallback() {
-    // `form.reset()` unchecks the checkboxes without any change event, so the group re-reads them.
-    this.form = this.host.closest('form');
-    this.form?.addEventListener('reset', this.handleFormReset);
+    this.formReset.attach(this.host);
   }
 
   disconnectedCallback() {
-    this.form?.removeEventListener('reset', this.handleFormReset);
-    this.form = null;
+    this.formReset.detach();
   }
 
   componentWillLoad() {
@@ -140,52 +135,16 @@ export class LkCheckboxGroup {
     for (const box of this.checkboxes) box.checked = this.value.includes(this.boxValue(box));
   }
 
-  /** Sets a boolean property on the checkboxes, undoing only what the group set earlier. */
-  private applyFlag(
-    prop: 'disabled' | 'invalid' | 'required',
-    on: boolean,
-    tracked: WeakSet<Checkbox>,
-  ) {
-    for (const box of this.checkboxes) {
-      if (on) {
-        if (!box[prop]) {
-          box[prop] = true;
-          tracked.add(box);
-        }
-      } else if (tracked.has(box)) {
-        box[prop] = false;
-        tracked.delete(box);
-      }
-    }
-  }
-
   private applyFlags() {
-    this.applyFlag('disabled', this.disabled, this.disabledByGroup);
-    this.applyFlag('invalid', this.invalid || this.error !== '', this.invalidByGroup);
-    // "Required" means at least one: only while none is checked are the checkboxes required, so
-    // the browser's own validation blocks the submit and clears as soon as one is checked.
-    this.applyFlag(
-      'required',
-      this.required && this.checkedValues().length === 0,
-      this.requiredByGroup,
-    );
-    for (const box of this.checkboxes) {
-      // A checkbox that isn't upgraded yet has `name === undefined`, which counts as "no own name".
-      const ownName = box.name !== undefined && box.name !== '' && !this.namedByGroup.has(box);
-      if (this.name !== '' && !ownName) {
-        box.name = this.name;
-        this.namedByGroup.add(box);
-      } else if (this.name === '' && this.namedByGroup.has(box)) {
-        box.name = '';
-        this.namedByGroup.delete(box);
-      }
-    }
+    this.sync.apply(this.checkboxes, {
+      disabled: this.disabled,
+      invalid: this.invalid || this.error !== '',
+      // "Required" means at least one: only while none is checked are the checkboxes required, so
+      // the browser's own validation blocks the submit and clears as soon as one is checked.
+      required: this.required && this.checkedValues().length === 0,
+      name: this.name,
+    });
   }
-
-  // The checkboxes are reset after the `reset` event has been dispatched, so look at them after that.
-  private handleFormReset = () => {
-    setTimeout(() => this.handleSlotChange(), 0);
-  };
 
   private handleSlotChange = () => {
     this.value = this.checkedValues();
@@ -195,37 +154,16 @@ export class LkCheckboxGroup {
   render() {
     return (
       <Host>
-        <fieldset
-          class="group"
-          aria-describedby={describedBy([
-            this.hint !== '' && this.hintId,
-            this.error !== '' && this.errorId,
-          ])}
-        >
-          {this.label !== '' && (
-            <legend class="legend" id={this.legendId}>
-              {this.label}
-              {this.required && (
-                <span class="required-mark" aria-hidden="true">
-                  {' '}
-                  *
-                </span>
-              )}
-            </legend>
-          )}
-          <div class="options" part="options">
-            <slot onSlotchange={this.handleSlotChange} />
-          </div>
-          {this.hint !== '' && (
-            <div class="hint" id={this.hintId}>
-              {this.hint}
-            </div>
-          )}
-          {/* Always rendered so assistive technology announces the message when it appears. */}
-          <div class="error" id={this.errorId} aria-live="polite">
-            {this.error}
-          </div>
-        </fieldset>
+        <GroupFrame
+          label={this.label}
+          hint={this.hint}
+          error={this.error}
+          required={this.required}
+          legendId={this.legendId}
+          hintId={this.hintId}
+          errorId={this.errorId}
+          onSlotChange={this.handleSlotChange}
+        />
       </Host>
     );
   }

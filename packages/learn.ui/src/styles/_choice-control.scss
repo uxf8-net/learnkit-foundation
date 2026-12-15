@@ -1,0 +1,107 @@
+// Shared styles of the single choice controls (lk-checkbox, lk-radio): the label row, the visually
+// hidden native control, the box, focus ring, disabled state, hint and error.
+// Include once: `@use "../../styles/choice-control"; @include choice-control.styles($radius);`
+// Each control adds its own checked appearance after the include.
+//
+// Markup: `.field > label.option > input.native + .box + .text`, then `.hint` and `.error`.
+
+$box-size: 1.25rem;
+
+@mixin styles($radius) {
+  :host {
+    display: block;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--lk-space-1);
+    font-family: var(--lk-font-sans);
+  }
+
+  .option {
+    position: relative;
+    display: inline-flex;
+    align-items: flex-start;
+    align-self: flex-start;
+    gap: var(--lk-space-2);
+    min-block-size: 1.5rem;
+    cursor: pointer;
+
+    &.is-disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  // The native control stays in the layout (and the accessibility tree) but is invisible; the box
+  // is what the user sees. It covers the box so clicks, taps and focus go to the real control.
+  .native {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: $box-size;
+    block-size: $box-size;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  .box {
+    display: grid;
+    flex: none;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: $box-size;
+    block-size: $box-size;
+    border: var(--lk-border-width-thin) solid var(--lk-color-border-strong);
+    border-radius: $radius;
+    background: var(--lk-color-surface);
+    color: var(--lk-color-on-action);
+    transition:
+      background-color var(--lk-duration-fast) var(--lk-ease-standard),
+      border-color var(--lk-duration-fast) var(--lk-ease-standard);
+
+    &.is-invalid {
+      border-color: var(--lk-color-error);
+    }
+  }
+
+  .text {
+    color: var(--lk-color-text);
+    font-size: var(--lk-text-md);
+    line-height: var(--lk-leading-normal);
+  }
+
+  .native:focus-visible + .box {
+    outline: var(--lk-focus-ring-width) solid var(--lk-color-border-focus);
+    outline-offset: var(--lk-focus-ring-offset);
+  }
+
+  .native:disabled + .box,
+  .native:disabled ~ .text {
+    opacity: 0.5;
+  }
+
+  .required-mark {
+    color: var(--lk-color-error);
+  }
+
+  // Aligns hint and error with the label text, not the box.
+  .hint,
+  .error {
+    padding-inline-start: calc(#{$box-size} + var(--lk-space-2));
+    font-size: var(--lk-text-sm);
+  }
+
+  .hint {
+    color: var(--lk-color-text-muted);
+  }
+
+  .error {
+    color: var(--lk-color-error);
+
+    &:empty {
+      display: none;
+    }
+  }
+}

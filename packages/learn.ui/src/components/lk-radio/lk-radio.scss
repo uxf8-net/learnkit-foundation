@@ -1,0 +1,20 @@
+@use "../../styles/choice-control";
+
+@include choice-control.styles(var(--lk-radius-full));
+
+.dot {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: var(--lk-radius-full);
+  background: var(--lk-color-action);
+  transform: scale(0);
+  transition: transform var(--lk-duration-fast) var(--lk-ease-standard);
+}
+
+.native:checked + .box {
+  border-color: var(--lk-color-action);
+}
+
+.native:checked + .box .dot {
+  transform: scale(1);
+}

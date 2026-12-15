@@ -1,0 +1,56 @@
+// Shared styles of the groups of choice controls (lk-checkbox-group, lk-radio-group).
+// Include once in a group's stylesheet: `@use "../../styles/choice-group"; @include choice-group.styles;`
+
+@mixin styles {
+  :host {
+    display: block;
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--lk-space-2);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-family: var(--lk-font-sans);
+  }
+
+  .legend {
+    padding: 0;
+    color: var(--lk-color-text);
+    font-size: var(--lk-text-sm);
+    font-weight: var(--lk-weight-medium);
+    line-height: var(--lk-leading-tight);
+  }
+
+  .required-mark {
+    color: var(--lk-color-error);
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--lk-space-2);
+  }
+
+  :host([direction="horizontal"]) .options {
+    flex-flow: row wrap;
+    gap: var(--lk-space-2) var(--lk-space-6);
+  }
+
+  .hint {
+    color: var(--lk-color-text-muted);
+    font-size: var(--lk-text-sm);
+  }
+
+  .error {
+    color: var(--lk-color-error);
+    font-size: var(--lk-text-sm);
+
+    &:empty {
+      display: none;
+    }
+  }
+}
