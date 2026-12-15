@@ -34,10 +34,12 @@ describe('tokens.css source (src/global/tokens.scss)', () => {
     expect(css).toMatch(/prefers-reduced-motion:\s*reduce/);
   });
 
-  it('is exactly what the Stencil global style (global.scss) ships', () => {
-    // global.scss only re-exports tokens.scss, so tokens.css and learn-ui.css cannot drift.
-    expect(compile('global.scss').replace(/^\/\*!.*?\*\//, '')).toBe(
-      css.replace(/^\/\*!.*?\*\//, ''),
+  it('is the start of what the Stencil global style (learn-ui.css) ships, followed by the utilities', () => {
+    // global.scss re-exports tokens.scss and utilities.scss, so tokens.css and learn-ui.css cannot
+    // drift: learn-ui.css is the tokens followed by the utility classes, nothing else.
+    const header = /^\/\*!.*?\*\//;
+    expect(compile('global.scss').replace(header, '')).toBe(
+      css.replace(header, '') + compile('utilities.scss'),
     );
   });
 });

@@ -1,0 +1,19 @@
+// Hides content visually but keeps it available to assistive technology.
+//
+// lk-visually-hidden            always hidden (e.g. a label for an icon-only button)
+// lk-visually-hidden-focusable  hidden until it receives focus (e.g. a "skip to content" link)
+
+@mixin utilities {
+  .lk-visually-hidden,
+  .lk-visually-hidden-focusable:not(:focus, :focus-within) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+}

@@ -36,3 +36,26 @@ export function getTokens(prefix: string): Token[] {
 }
 
 export const cssVar = (token: Token): string => `var(--${token.name})`;
+
+/** Every `.lk-*` class selector in the loaded stylesheets (including inside media queries), once each. */
+export function getUtilityClasses(): string[] {
+  const found = new Set<string>();
+  const visit = (rules: CSSRuleList) => {
+    for (const rule of Array.from(rules)) {
+      if (rule instanceof CSSStyleRule) {
+        for (const match of rule.selectorText.matchAll(/\.(lk-[\w-]+)/g))
+          found.add(match[1] as string);
+      } else if ('cssRules' in rule) {
+        visit((rule as CSSGroupingRule).cssRules);
+      }
+    }
+  };
+  for (const sheet of Array.from(document.styleSheets)) {
+    try {
+      visit(sheet.cssRules);
+    } catch {
+      // Cross-origin stylesheets are not readable; the utilities are same-origin.
+    }
+  }
+  return [...found];
+}

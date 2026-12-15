@@ -1,0 +1,11 @@
+// Display: lk-d[-<breakpoint>]-<value>, e.g. lk-d-none, lk-d-md-flex.
+
+$values: none, block, inline, inline-block, flex, inline-flex, grid;
+
+@mixin utilities($infix) {
+  @each $value in $values {
+    .lk-d#{$infix}-#{$value} {
+      display: $value;
+    }
+  }
+}

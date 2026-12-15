@@ -1,0 +1,53 @@
+@use "../tokens/spacing";
+
+// Flexbox and gap, e.g. lk-flex-column, lk-justify-md-between, lk-items-center, lk-gap-4.
+// Combine with lk-d-flex (or lk-d-inline-flex).
+
+$directions: row, column, row-reverse, column-reverse;
+$wraps: wrap, nowrap;
+$justify: (
+  "start": flex-start,
+  "center": center,
+  "end": flex-end,
+  "between": space-between,
+  "around": space-around,
+);
+$items: (
+  "start": flex-start,
+  "center": center,
+  "end": flex-end,
+  "stretch": stretch,
+  "baseline": baseline,
+);
+
+@mixin utilities($infix) {
+  @each $value in $directions {
+    .lk-flex#{$infix}-#{$value} {
+      flex-direction: $value;
+    }
+  }
+
+  @each $value in $wraps {
+    .lk-flex#{$infix}-#{$value} {
+      flex-wrap: $value;
+    }
+  }
+
+  @each $name, $value in $justify {
+    .lk-justify#{$infix}-#{$name} {
+      justify-content: $value;
+    }
+  }
+
+  @each $name, $value in $items {
+    .lk-items#{$infix}-#{$name} {
+      align-items: $value;
+    }
+  }
+
+  @each $step in spacing.$steps {
+    .lk-gap#{$infix}-#{$step} {
+      gap: var(--lk-space-#{$step});
+    }
+  }
+}
