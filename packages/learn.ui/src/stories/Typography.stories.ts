@@ -13,9 +13,18 @@ const row = (label: string, value: string, sample: unknown) => html`
     ${sample}
   </div>`;
 
+const SAMPLE = 'The quick brown fox jumps over the lazy dog';
+const MATH_SAMPLE = '∫₀¹ x² dx = ⅓  ·  a² + b² = c²  ·  ∑ᵢ₌₁ⁿ i = n(n+1)/2';
+
 export const FontFamilies: Story = {
   render: () =>
-    html`${getTokens('font-').map((t) => row(t.name, t.value, html`<span style="font-family:var(--${t.name});font-size:var(--lk-text-lg)">The quick brown fox jumps over the lazy dog</span>`))}`,
+    html`${getTokens('font-').map((t) =>
+      row(
+        t.name,
+        t.value,
+        html`<span style="font-family:var(--${t.name});font-size:var(--lk-text-lg)">${t.name.endsWith('math') ? MATH_SAMPLE : SAMPLE}</span>`,
+      ),
+    )}`,
 };
 
 export const Sizes: Story = {
@@ -39,5 +48,16 @@ export const LineHeights: Story = {
             line height is easy to compare between tokens.
           </p>
         </div>`,
+    )}`,
+};
+
+export const LetterSpacing: Story = {
+  render: () =>
+    html`${getTokens('tracking-').map((t) =>
+      row(
+        t.name,
+        t.value,
+        html`<span style="font-family:var(--lk-font-sans);font-size:var(--lk-text-lg);letter-spacing:var(--${t.name})">Sphinx of black quartz, judge my vow</span>`,
+      ),
     )}`,
 };
