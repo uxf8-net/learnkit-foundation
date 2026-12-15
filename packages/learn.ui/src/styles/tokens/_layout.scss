@@ -1,0 +1,52 @@
+@use "sass:map";
+
+// Layout tokens, from a single source of truth.
+//
+// CSS custom properties cannot be used inside media queries, so breakpoints are also exposed
+// as Sass: use the `up` mixin in component styles (`@include layout.up(md) { ... }`) instead of
+// repeating the values. Utility classes and the grid must use these too.
+//
+// Emitted as --lk-breakpoint-* and --lk-container-*.
+
+$breakpoints: (
+  "sm": 40rem,
+  "md": 48rem,
+  "lg": 64rem,
+  "xl": 80rem,
+);
+
+// Maximum content widths for `lk-container`; one step per breakpoint.
+$containers: (
+  "sm": 40rem,
+  "md": 48rem,
+  "lg": 64rem,
+  "xl": 80rem,
+);
+
+// Styles from the given breakpoint upwards (mobile first).
+@mixin up($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error "Unknown breakpoint `#{$name}`. Use one of: #{map.keys($breakpoints)}";
+  }
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+$tokens: ();
+@each $name, $value in $breakpoints {
+  $tokens: map.merge(
+    $tokens,
+    (
+      "breakpoint-#{$name}": $value,
+    )
+  );
+}
+@each $name, $value in $containers {
+  $tokens: map.merge(
+    $tokens,
+    (
+      "container-#{$name}": $value,
+    )
+  );
+}

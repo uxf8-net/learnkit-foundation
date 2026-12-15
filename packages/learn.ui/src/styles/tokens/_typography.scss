@@ -1,6 +1,7 @@
 @use "sass:map";
 
-// Typography tokens. Emitted as --lk-font-*, --lk-text-*, --lk-weight-*, --lk-leading-*.
+// Typography tokens. Emitted as --lk-font-*, --lk-text-*, --lk-weight-*, --lk-leading-*,
+// --lk-tracking-*.
 
 $font-family: (
   "font-sans": (
@@ -23,6 +24,16 @@ $font-family: (
     Menlo,
     Consolas,
     monospace,
+  ),
+  // For mathematical notation: KaTeX's own fonts first, then system math fonts.
+  "font-math": (
+    "KaTeX_Main",
+    "Latin Modern Math",
+    "STIX Two Math",
+    "Cambria Math",
+    Georgia,
+    "Times New Roman",
+    serif,
   ),
 );
 
@@ -49,7 +60,14 @@ $line-height: (
   "leading-loose": 1.75,
 );
 
+// Letter spacing. Use `wide` for small uppercase labels.
+$letter-spacing: (
+  "tracking-tight": -0.01em,
+  "tracking-normal": 0,
+  "tracking-wide": 0.025em,
+);
+
 $tokens: ();
-@each $group in ($font-family, $size, $weight, $line-height) {
+@each $group in ($font-family, $size, $weight, $line-height, $letter-spacing) {
   $tokens: map.merge($tokens, $group);
 }
