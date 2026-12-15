@@ -3,9 +3,11 @@
 @use "typography";
 @use "spacing";
 @use "motion";
+@use "shape";
 
 $all: ();
-@each $group in (color.$tokens, typography.$tokens, spacing.$tokens, motion.$tokens) {
+@each $group in (color.$tokens, typography.$tokens, spacing.$tokens, motion.$tokens, shape.$tokens)
+{
   $all: map.merge($all, $group);
 }
 
