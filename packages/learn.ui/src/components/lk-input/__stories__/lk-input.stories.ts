@@ -107,3 +107,23 @@ export const InAForm: Story = {
     </form>`;
   },
 };
+
+export const Constraints: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Built-in browser validation, passed through to the field: `min`, `max` and `step` for numbers, `minlength`, `maxlength` and `pattern` for text, and `autocomplete` to help autofill. Submit the form to see the browser report a violation.',
+      },
+    },
+  },
+  render:
+    () => html`<form style="max-width:360px" @submit=${(ev: SubmitEvent) => ev.preventDefault()}>
+    <lk-stack gap="4">
+      <lk-input label="Age" type="number" min="0" max="120" step="5" value="25" hint="0 to 120, in steps of 5"></lk-input>
+      <lk-input label="Username" minlength="3" maxlength="12" pattern="[A-Za-z]+" hint="3 to 12 letters" autocomplete="username"></lk-input>
+      <lk-input label="Email" type="email" autocomplete="email"></lk-input>
+      <lk-button type="submit">Check</lk-button>
+    </lk-stack>
+  </form>`,
+};

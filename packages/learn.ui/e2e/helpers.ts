@@ -49,3 +49,19 @@ export function disableFormWithFieldset(page: Page) {
     fieldset.disabled = true;
   });
 }
+
+/** Opens a story only to load the library, then replaces its content with `markup` and waits until all `lk-*` elements have rendered. */
+export async function mount(page: Page, markup: string) {
+  await openStory(page, 'components-button--primary');
+  await page.evaluate((html) => {
+    // The Storybook decorator forces a theme on <html>; start from the page's own defaults.
+    document.documentElement.removeAttribute('data-theme');
+    (document.querySelector('#storybook-root') as HTMLElement).innerHTML = html;
+  }, markup);
+  await page.waitForFunction(() => {
+    const els = [...document.querySelectorAll('#storybook-root *')].filter((e) =>
+      e.tagName.startsWith('LK-'),
+    );
+    return els.length > 0 && els.every((e) => e.classList.contains('hydrated'));
+  });
+}

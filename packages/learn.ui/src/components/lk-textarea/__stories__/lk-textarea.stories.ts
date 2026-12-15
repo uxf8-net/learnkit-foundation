@@ -90,3 +90,16 @@ export const InAForm: Story = {
     </form>`;
   },
 };
+
+export const WithLimits: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '`minlength` and `maxlength` are passed through to the field, and `autocomplete` can be turned off for free-form answers.',
+      },
+    },
+  },
+  render: () =>
+    html`<lk-textarea style="max-width:480px" label="Your answer" minlength="20" maxlength="200" autocomplete="off" hint="Between 20 and 200 characters"></lk-textarea>`,
+};

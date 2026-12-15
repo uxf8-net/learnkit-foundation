@@ -58,6 +58,7 @@ describe('lk-input: rendering', () => {
         step="1"
         placeholder="Years"
         autocomplete="off"
+        minlength={1}
       />,
     );
     const c = control(root);
@@ -66,6 +67,7 @@ describe('lk-input: rendering', () => {
     expect(c.getAttribute('step')).toBe('1');
     expect(c.getAttribute('placeholder')).toBe('Years');
     expect(c.getAttribute('autocomplete')).toBe('off');
+    expect(c.getAttribute('minlength')).toBe('1');
 
     const { root: plain } = await render(<lk-input label="Name" />);
     for (const attr of [
@@ -75,6 +77,7 @@ describe('lk-input: rendering', () => {
       'placeholder',
       'autocomplete',
       'pattern',
+      'minlength',
       'maxlength',
     ]) {
       expect(control(plain).hasAttribute(attr), attr).toBe(false);

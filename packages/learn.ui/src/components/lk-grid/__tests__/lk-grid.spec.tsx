@@ -33,3 +33,15 @@ describe('lk-grid', () => {
     expect(root.getAttribute('gap')).toBe('0');
   });
 });
+
+describe('lk-grid: every value', () => {
+  it.each([0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16] as const)('reflects gap step %i', async (gap) => {
+    const { root } = await render(<lk-grid gap={gap}>Content</lk-grid>);
+    expect(root.getAttribute('gap')).toBe(String(gap));
+  });
+
+  it.each(['stretch', 'start', 'center', 'end'] as const)('reflects align %s', async (align) => {
+    const { root } = await render(<lk-grid align={align}>Content</lk-grid>);
+    expect(root.getAttribute('align')).toBe(align);
+  });
+});

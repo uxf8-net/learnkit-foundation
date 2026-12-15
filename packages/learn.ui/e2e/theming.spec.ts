@@ -1,28 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
-import { openStory } from './helpers';
+import { mount } from './helpers';
 
 // The theming contract, in a real browser. Components are themed only through the design tokens
 // (CSS custom properties) and `::part`: tokens set on any ancestor reach every component, a few
 // documented component properties fine-tune one component, every visible piece is a documented
 // part that can be restyled from outside, and states are reachable through the host's reflected
 // attributes. Forced colors, reduced motion and right-to-left must keep working.
-
-/** Replaces the content of a story with `markup` and waits until all `lk-*` elements have rendered. */
-async function mount(page: Page, markup: string) {
-  await openStory(page, 'components-button--primary');
-  await page.evaluate((html) => {
-    // The Storybook decorator forces a theme on <html>; start from the page's own defaults.
-    document.documentElement.removeAttribute('data-theme');
-    (document.querySelector('#storybook-root') as HTMLElement).innerHTML = html;
-  }, markup);
-  await page.waitForFunction(() => {
-    const els = [...document.querySelectorAll('#storybook-root *')].filter((e) =>
-      e.tagName.startsWith('LK-'),
-    );
-    return els.length > 0 && els.every((e) => e.classList.contains('hydrated'));
-  });
-}
 
 const style = (page: Page, selector: string, property: string) =>
   page

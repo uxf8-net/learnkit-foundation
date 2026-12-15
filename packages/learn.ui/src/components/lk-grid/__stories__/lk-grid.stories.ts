@@ -97,3 +97,18 @@ export const Nested: Story = {
       <lk-grid-item span="12" md="4">${cell('4')}</lk-grid-item>
     </lk-grid>`,
 };
+
+export const AllBreakpoints: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'An item takes a `span` for every width, and `sm`, `md`, `lg` and `xl` override it from that breakpoint up (mobile first). This one goes 12, 6, 4, 3 and 2 columns wide as the viewport grows.',
+      },
+    },
+  },
+  render: ({ gap, align }) => html`
+    <lk-grid gap=${gap} align=${align}>
+      ${Array.from({ length: 6 }, (_, i) => html`<lk-grid-item span="12" sm="6" md="4" lg="3" xl="2">${cell(`item ${i + 1}`)}</lk-grid-item>`)}
+    </lk-grid>`,
+};

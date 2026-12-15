@@ -45,3 +45,28 @@ describe('lk-stack', () => {
     expect(root.getAttribute('gap')).toBe('0');
   });
 });
+
+describe('lk-stack: every value', () => {
+  it.each([0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16] as const)('reflects gap step %i', async (gap) => {
+    const { root } = await render(<lk-stack gap={gap}>Content</lk-stack>);
+    expect(root.getAttribute('gap')).toBe(String(gap));
+  });
+
+  it.each(['vertical', 'horizontal'] as const)('reflects the %s direction', async (direction) => {
+    const { root } = await render(<lk-stack direction={direction}>Content</lk-stack>);
+    expect(root.getAttribute('direction')).toBe(direction);
+  });
+
+  it.each(['stretch', 'start', 'center', 'end'] as const)('reflects align %s', async (align) => {
+    const { root } = await render(<lk-stack align={align}>Content</lk-stack>);
+    expect(root.getAttribute('align')).toBe(align);
+  });
+
+  it.each(['start', 'center', 'end', 'between'] as const)(
+    'reflects justify %s',
+    async (justify) => {
+      const { root } = await render(<lk-stack justify={justify}>Content</lk-stack>);
+      expect(root.getAttribute('justify')).toBe(justify);
+    },
+  );
+});

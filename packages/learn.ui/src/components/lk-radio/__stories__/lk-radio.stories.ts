@@ -4,10 +4,14 @@ import { html } from 'lit';
 interface Args {
   label: string;
   hint: string;
+  name: string;
+  value: string;
   checked: boolean;
   disabled: boolean;
   readonly: boolean;
+  required: boolean;
   invalid: boolean;
+  tabbable: boolean;
 }
 
 const meta: Meta<Args> = {
@@ -24,17 +28,31 @@ const meta: Meta<Args> = {
   args: {
     label: '1/2',
     hint: '',
+    name: '',
+    value: 'half',
     checked: false,
     disabled: false,
     readonly: false,
+    required: false,
     invalid: false,
+    tabbable: true,
+  },
+  argTypes: {
+    required: { description: 'Set by `lk-radio-group`, which requires one option of the group.' },
+    tabbable: {
+      description: 'Set by `lk-radio-group`, so that only one radio of a group is a tab stop.',
+    },
   },
   render: (a) => html`<lk-radio
     label=${a.label}
     hint=${a.hint}
+    name=${a.name}
+    value=${a.value}
+    .tabbable=${a.tabbable}
     ?checked=${a.checked}
     ?disabled=${a.disabled}
     ?readonly=${a.readonly}
+    ?required=${a.required}
     ?invalid=${a.invalid}
   ></lk-radio>`,
 };
@@ -57,4 +75,38 @@ export const RichLabel: Story = {
     },
   },
   render: () => html`<lk-radio value="half"><strong>1/2</strong> (one half)</lk-radio>`,
+};
+export const Required: Story = {
+  args: { required: true },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '`required` makes the browser block a form submit until the radio is selected. Normally `lk-radio-group` sets it on all its radios while none is selected.',
+      },
+    },
+  },
+};
+
+export const FocusFromCode: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '`setFocus()` moves keyboard focus to the radio, for example to guide the user to the next question. `lk-radio-group` uses it to follow the arrow keys.',
+      },
+    },
+  },
+  render: () => {
+    const focus = (ev: Event) => {
+      const radio = (ev.currentTarget as HTMLElement).parentElement?.querySelector(
+        'lk-radio',
+      ) as HTMLElement & { setFocus: () => Promise<void> };
+      void radio.setFocus();
+    };
+    return html`<lk-stack gap="3" align="start">
+      <lk-radio label="1/2" value="half"></lk-radio>
+      <lk-button size="sm" variant="secondary" @click=${focus}>Move focus to the radio</lk-button>
+    </lk-stack>`;
+  },
 };

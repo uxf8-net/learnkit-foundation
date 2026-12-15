@@ -1,5 +1,5 @@
 import { h, render } from '@stencil/vitest';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import '../lk-button.tsx';
 
 describe('lk-button', () => {
@@ -46,5 +46,69 @@ describe('lk-button', () => {
     const { root } = await render(<lk-button onClick={onClick}>Go</lk-button>);
     root.click();
     expect(onClick).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('lk-button: every variant and size', () => {
+  it.each(['primary', 'secondary', 'ghost'] as const)(
+    'reflects the %s variant',
+    async (variant) => {
+      const { root } = await render(<lk-button variant={variant}>Go</lk-button>);
+      expect(root.getAttribute('variant')).toBe(variant);
+    },
+  );
+
+  it.each(['sm', 'md', 'lg'] as const)('reflects the %s size', async (size) => {
+    const { root } = await render(<lk-button size={size}>Go</lk-button>);
+    expect(root.getAttribute('size')).toBe(size);
+  });
+});
+
+describe('lk-button: type drives the surrounding form', () => {
+  // The test DOM has no ElementInternals; stand in for it with a form we can observe.
+  const form = { requestSubmit: vi.fn(), reset: vi.fn() };
+  const proto = HTMLElement.prototype as unknown as { attachInternals?: () => unknown };
+  let original: (() => unknown) | undefined;
+
+  beforeEach(() => {
+    form.requestSubmit.mockClear();
+    form.reset.mockClear();
+    original = proto.attachInternals;
+    proto.attachInternals = () => ({ form });
+  });
+
+  afterEach(() => {
+    proto.attachInternals = original as () => unknown;
+  });
+
+  it('submits the form for type="submit"', async () => {
+    const { root } = await render(<lk-button type="submit">Go</lk-button>);
+    root.click();
+    expect(form.requestSubmit).toHaveBeenCalledTimes(1);
+    expect(form.reset).not.toHaveBeenCalled();
+  });
+
+  it('resets the form for type="reset"', async () => {
+    const { root } = await render(<lk-button type="reset">Go</lk-button>);
+    root.click();
+    expect(form.reset).toHaveBeenCalledTimes(1);
+    expect(form.requestSubmit).not.toHaveBeenCalled();
+  });
+
+  it('does nothing to the form for type="button", the default', async () => {
+    const { root } = await render(<lk-button>Go</lk-button>);
+    root.click();
+    expect(form.requestSubmit).not.toHaveBeenCalled();
+    expect(form.reset).not.toHaveBeenCalled();
+  });
+
+  it('does nothing to the form while disabled', async () => {
+    const { root } = await render(
+      <lk-button type="submit" disabled>
+        Go
+      </lk-button>,
+    );
+    root.click();
+    expect(form.requestSubmit).not.toHaveBeenCalled();
   });
 });

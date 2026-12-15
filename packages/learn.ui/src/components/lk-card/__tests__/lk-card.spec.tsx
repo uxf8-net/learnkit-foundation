@@ -40,3 +40,15 @@ describe('lk-card', () => {
     expect(root.getAttribute('padding')).toBe('lg');
   });
 });
+
+describe('lk-card: every padding and variant', () => {
+  it.each(['none', 'sm', 'md', 'lg'] as const)('reflects the %s padding', async (padding) => {
+    const { root } = await render(<lk-card padding={padding}>Hello</lk-card>);
+    expect(root.getAttribute('padding')).toBe(padding);
+  });
+
+  it.each(['elevated', 'outlined'] as const)('reflects the %s variant', async (variant) => {
+    const { root } = await render(<lk-card variant={variant}>Hello</lk-card>);
+    expect(root.getAttribute('variant')).toBe(variant);
+  });
+});

@@ -108,3 +108,33 @@ export const SelectAll: Story = {
     </lk-stack>`;
   },
 };
+
+export const InAForm: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'While checked, `value` is submitted under `name` (a checkbox with no `value` submits "on", like a native one). `required` blocks the submit until it is checked, and `form.reset()` restores the initial state.',
+      },
+    },
+  },
+  render: () => {
+    const onSubmit = (ev: SubmitEvent) => {
+      ev.preventDefault();
+      const form = ev.currentTarget as HTMLFormElement;
+      const out = form.querySelector('output') as HTMLOutputElement;
+      out.textContent = JSON.stringify(Object.fromEntries(new FormData(form)));
+    };
+    return html`<form @submit=${onSubmit}>
+      <lk-stack gap="4">
+        <lk-checkbox name="terms" value="accepted" label="I accept the terms" required></lk-checkbox>
+        <lk-checkbox name="newsletter" label="Send me practice reminders"></lk-checkbox>
+        <lk-stack direction="horizontal" gap="2">
+          <lk-button type="submit">Submit</lk-button>
+          <lk-button type="reset" variant="secondary">Reset</lk-button>
+        </lk-stack>
+        <output style="font-family:var(--lk-font-mono);color:var(--lk-color-text)"></output>
+      </lk-stack>
+    </form>`;
+  },
+};
