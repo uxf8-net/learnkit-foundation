@@ -258,3 +258,33 @@ describe('lk-checkbox-group: form reset', () => {
     expect(atAncestor).not.toHaveBeenCalled();
   });
 });
+
+describe('lk-checkbox-group: events from other elements', () => {
+  const renderWithOther = () =>
+    render(
+      <lk-checkbox-group label="Topics">
+        <lk-checkbox value="a" label="A" />
+        <button type="button">Other</button>
+      </lk-checkbox-group>,
+    );
+
+  it('leaves a change event from another element alone', async () => {
+    const { root } = await renderWithOther();
+    const atAncestor = vi.fn();
+    (root.parentElement as HTMLElement).addEventListener('change', atAncestor);
+    root
+      .querySelector('button')
+      ?.dispatchEvent(new CustomEvent('change', { detail: 'x', bubbles: true, composed: true }));
+    expect((root as Group).value).toEqual([]);
+    // Not stopped: it is not a checkbox's event, so it is not the group's business.
+    expect(atAncestor).toHaveBeenCalledTimes(1);
+  });
+
+  it('leaves a reset signal from another element alone', async () => {
+    const { root } = await renderWithOther();
+    const atAncestor = vi.fn();
+    (root.parentElement as HTMLElement).addEventListener('lk-reset', atAncestor);
+    root.querySelector('button')?.dispatchEvent(new CustomEvent('lk-reset', { bubbles: true }));
+    expect(atAncestor).toHaveBeenCalledTimes(1);
+  });
+});

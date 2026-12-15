@@ -217,3 +217,44 @@ describe('lk-textarea: settings changed from code', () => {
     expect(internals.setValidity).toHaveBeenCalled();
   });
 });
+
+describe('lk-textarea: without ElementInternals', () => {
+  // Browsers without form-associated custom elements give a component no internals. It must degrade
+  // to a plain control: still usable, just not part of the surrounding form.
+  beforeEach(() => {
+    proto.attachInternals = () => undefined;
+  });
+
+  it('still takes input, emits change, restores and resets', async () => {
+    const { root, waitForChanges } = await render(<lk-textarea label="Notes" value="One" />);
+    const state = root as unknown as {
+      value: string;
+      required: boolean;
+      formResetCallback: () => void;
+      formStateRestoreCallback: (s: unknown) => void;
+    };
+    const onChange = vi.fn();
+    root.addEventListener('change', onChange);
+    control(root).value = 'Two';
+    control(root).dispatchEvent(new Event('input', { bubbles: true }));
+    control(root).dispatchEvent(new Event('change'));
+    await waitForChanges();
+    expect(state.value).toBe('Two');
+    expect(onChange).toHaveBeenCalledTimes(1);
+    state.required = true;
+    state.formResetCallback();
+    expect(state.value).toBe('One');
+    state.formStateRestoreCallback('Back');
+    expect(state.value).toBe('Back');
+  });
+
+  it('ignores a restored state that is not a string', async () => {
+    const { root } = await render(<lk-textarea label="Notes" value="One" />);
+    const state = root as unknown as {
+      value: string;
+      formStateRestoreCallback: (s: unknown) => void;
+    };
+    state.formStateRestoreCallback(null);
+    expect(state.value).toBe('One');
+  });
+});

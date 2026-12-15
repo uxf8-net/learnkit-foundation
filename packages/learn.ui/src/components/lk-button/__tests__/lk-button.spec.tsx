@@ -112,3 +112,32 @@ describe('lk-button: type drives the surrounding form', () => {
     expect(form.requestSubmit).not.toHaveBeenCalled();
   });
 });
+
+describe('lk-button: without ElementInternals', () => {
+  // A browser that lacks form-associated custom elements: the button still renders and is clickable.
+  const proto = HTMLElement.prototype as unknown as { attachInternals?: () => unknown };
+  let original: (() => unknown) | undefined;
+
+  beforeEach(() => {
+    original = proto.attachInternals;
+    proto.attachInternals = () => undefined;
+  });
+
+  afterEach(() => {
+    proto.attachInternals = original as () => unknown;
+  });
+
+  it.each(['button', 'submit', 'reset'] as const)(
+    'does not fail when type="%s" is clicked',
+    async (type) => {
+      const onClick = vi.fn();
+      const { root } = await render(
+        <lk-button type={type} onClick={onClick}>
+          Go
+        </lk-button>,
+      );
+      expect(() => root.click()).not.toThrow();
+      expect(onClick).toHaveBeenCalledTimes(1);
+    },
+  );
+});

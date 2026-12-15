@@ -244,3 +244,45 @@ describe('lk-input: settings changed from code', () => {
     expect(control(root).hasAttribute('required')).toBe(true);
   });
 });
+
+describe('lk-input: without ElementInternals', () => {
+  // Browsers without form-associated custom elements give a component no internals. It must degrade
+  // to a plain control: still usable, just not part of the surrounding form.
+  beforeEach(() => {
+    proto.attachInternals = () => undefined;
+  });
+
+  it('still takes input, emits change, restores and resets', async () => {
+    const { root, waitForChanges } = await render(<lk-input label="Name" value="Ada" />);
+    const state = root as unknown as {
+      value: string;
+      required: boolean;
+      formResetCallback: () => void;
+      formStateRestoreCallback: (s: unknown) => void;
+    };
+    const onChange = vi.fn();
+    root.addEventListener('change', onChange);
+    control(root).value = 'Grace';
+    control(root).dispatchEvent(new Event('input', { bubbles: true }));
+    control(root).dispatchEvent(new Event('change'));
+    await waitForChanges();
+    expect(state.value).toBe('Grace');
+    expect(onChange).toHaveBeenCalledTimes(1);
+    state.required = true;
+    state.formResetCallback();
+    expect(state.value).toBe('Ada');
+    state.formStateRestoreCallback('Back');
+    expect(state.value).toBe('Back');
+  });
+
+  it('ignores a restored state that is not a string', async () => {
+    const { root } = await render(<lk-input label="Name" value="Ada" />);
+    const state = root as unknown as {
+      value: string;
+      formStateRestoreCallback: (s: unknown) => void;
+    };
+    state.formStateRestoreCallback(null);
+    state.formStateRestoreCallback(new FormData());
+    expect(state.value).toBe('Ada');
+  });
+});

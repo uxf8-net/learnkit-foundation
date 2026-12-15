@@ -238,3 +238,26 @@ describe('lk-radio: reset signal', () => {
     expect(checkedAtSignal).toBe(true);
   });
 });
+
+describe('lk-radio: without ElementInternals', () => {
+  // Browsers without form-associated custom elements give a component no internals. It must degrade
+  // to a plain control: still usable, just not part of the surrounding form.
+  beforeEach(() => {
+    proto.attachInternals = () => undefined;
+  });
+
+  it('still selects, emits change, resets and restores', async () => {
+    const { root, waitForChanges } = await render(<lk-radio label="Option" />);
+    const onChange = vi.fn();
+    root.addEventListener('change', onChange);
+    select(root);
+    await waitForChanges();
+    expect(host(root).checked).toBe(true);
+    expect(onChange).toHaveBeenCalledTimes(1);
+    host(root).required = true;
+    host(root).formResetCallback();
+    expect(host(root).checked).toBe(false);
+    host(root).formStateRestoreCallback('on');
+    expect(host(root).checked).toBe(true);
+  });
+});

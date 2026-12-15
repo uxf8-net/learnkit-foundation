@@ -103,3 +103,15 @@ describe('flattenOptions and hasEmptyOption', () => {
     ).toBe(true);
   });
 });
+
+describe('parseOptions: edge cases', () => {
+  it('treats an element with no text content as an empty label', () => {
+    const noText = { ...el('option', { value: 'x' }), textContent: null } as unknown as Element;
+    expect(parseOptions([noText])[0]).toMatchObject({ value: 'x', label: '' });
+  });
+
+  it('gives an optgroup without a label an empty one', () => {
+    const [group] = parseOptions([el('optgroup', {}, '', [el('option', { value: 'a' }, 'A')])]);
+    expect(group).toMatchObject({ kind: 'group', label: '' });
+  });
+});
