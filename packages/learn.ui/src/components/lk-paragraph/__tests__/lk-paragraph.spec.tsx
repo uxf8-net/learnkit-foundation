@@ -1,6 +1,6 @@
 import { h, render } from '@stencil/vitest';
 import { describe, expect, it } from 'vitest';
-import './lk-paragraph.tsx';
+import '../lk-paragraph.tsx';
 
 describe('lk-paragraph', () => {
   it('renders a native paragraph with the slotted text', async () => {
