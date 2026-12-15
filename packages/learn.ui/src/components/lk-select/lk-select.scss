@@ -1,0 +1,57 @@
+@use "../../styles/form-field";
+
+@include form-field.styles;
+
+// The author's <option> children are read by the component and rendered in the select below.
+slot {
+  display: none;
+}
+
+.select {
+  position: relative;
+}
+
+.control {
+  // The browser's own arrow is replaced by `.chevron`, which follows the theme.
+  appearance: none;
+  padding-inline-end: calc(var(--lk-space-3) + 1.5rem);
+  text-overflow: ellipsis;
+  cursor: pointer;
+
+  // Shown while nothing is selected (the blank or placeholder option).
+  &.is-placeholder {
+    color: var(--lk-color-text-muted);
+  }
+
+  &.is-readonly {
+    background: var(--lk-color-surface-subtle);
+    cursor: default;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  // The drop-down list follows the theme; `color-scheme` already tints the native popup.
+  option,
+  optgroup {
+    background: var(--lk-color-surface);
+    color: var(--lk-color-text);
+  }
+}
+
+.chevron {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: var(--lk-space-3);
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-inline-end: 2px solid var(--lk-color-text);
+  border-block-end: 2px solid var(--lk-color-text);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.control:disabled ~ .chevron {
+  opacity: 0.5;
+}
