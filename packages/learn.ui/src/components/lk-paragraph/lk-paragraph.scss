@@ -1,0 +1,27 @@
+:host {
+  display: block;
+  margin-block-end: var(--lk-space-4);
+}
+
+:host(:last-child) {
+  margin-block-end: 0;
+}
+
+.paragraph {
+  // Comfortable reading width; override per instance or globally.
+  max-inline-size: var(--lk-paragraph-measure, 65ch);
+  margin: 0;
+  color: var(--lk-color-text);
+  font-family: var(--lk-font-sans);
+  font-size: var(--lk-text-md);
+  line-height: var(--lk-leading-normal);
+}
+
+:host([variant="lead"]) .paragraph {
+  font-size: var(--lk-text-lg);
+  line-height: var(--lk-leading-loose);
+}
+
+:host([variant="small"]) .paragraph {
+  font-size: var(--lk-text-sm);
+}

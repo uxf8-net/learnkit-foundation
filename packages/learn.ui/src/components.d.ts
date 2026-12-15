@@ -53,6 +53,35 @@ export namespace Components {
          */
         "variant": 'elevated' | 'outlined';
     }
+    /**
+     * A heading whose semantic level and visual size are independent.
+     * `level` decides the element (`h1`–`h6`) and therefore the document outline for assistive
+     * technology; `size` only decides how large it looks. Choose the level to match the page
+     * structure, then adjust `size` if the design calls for a different look.
+     */
+    interface LkHeading {
+        /**
+          * Semantic heading level, 1 to 6. Values outside that range are clamped; invalid values fall back to 2.
+          * @default 2
+         */
+        "level": Level;
+        /**
+          * Visual size. Defaults to a size matching `level` (1 is largest, 6 smallest).
+         */
+        "size"?: Size;
+    }
+    /**
+     * A paragraph of text with a consistent line length and vertical rhythm.
+     * Renders a native `<p>`. Consecutive paragraphs are separated by one spacing step, and the last
+     * one has no trailing margin. Override the line length with `--lk-paragraph-measure`.
+     */
+    interface LkParagraph {
+        /**
+          * `body` for running text, `lead` for an introductory paragraph, `small` for secondary text.
+          * @default 'body'
+         */
+        "variant": 'body' | 'lead' | 'small';
+    }
 }
 declare global {
     /**
@@ -80,9 +109,34 @@ declare global {
         prototype: HTMLLkCardElement;
         new (): HTMLLkCardElement;
     };
+    /**
+     * A heading whose semantic level and visual size are independent.
+     * `level` decides the element (`h1`–`h6`) and therefore the document outline for assistive
+     * technology; `size` only decides how large it looks. Choose the level to match the page
+     * structure, then adjust `size` if the design calls for a different look.
+     */
+    interface HTMLLkHeadingElement extends Components.LkHeading, HTMLStencilElement {
+    }
+    var HTMLLkHeadingElement: {
+        prototype: HTMLLkHeadingElement;
+        new (): HTMLLkHeadingElement;
+    };
+    /**
+     * A paragraph of text with a consistent line length and vertical rhythm.
+     * Renders a native `<p>`. Consecutive paragraphs are separated by one spacing step, and the last
+     * one has no trailing margin. Override the line length with `--lk-paragraph-measure`.
+     */
+    interface HTMLLkParagraphElement extends Components.LkParagraph, HTMLStencilElement {
+    }
+    var HTMLLkParagraphElement: {
+        prototype: HTMLLkParagraphElement;
+        new (): HTMLLkParagraphElement;
+    };
     interface HTMLElementTagNameMap {
         "lk-button": HTMLLkButtonElement;
         "lk-card": HTMLLkCardElement;
+        "lk-heading": HTMLLkHeadingElement;
+        "lk-paragraph": HTMLLkParagraphElement;
     }
 }
 declare namespace LocalJSX {
@@ -141,6 +195,35 @@ declare namespace LocalJSX {
          */
         "variant"?: 'elevated' | 'outlined';
     }
+    /**
+     * A heading whose semantic level and visual size are independent.
+     * `level` decides the element (`h1`–`h6`) and therefore the document outline for assistive
+     * technology; `size` only decides how large it looks. Choose the level to match the page
+     * structure, then adjust `size` if the design calls for a different look.
+     */
+    interface LkHeading {
+        /**
+          * Semantic heading level, 1 to 6. Values outside that range are clamped; invalid values fall back to 2.
+          * @default 2
+         */
+        "level"?: Level;
+        /**
+          * Visual size. Defaults to a size matching `level` (1 is largest, 6 smallest).
+         */
+        "size"?: Size;
+    }
+    /**
+     * A paragraph of text with a consistent line length and vertical rhythm.
+     * Renders a native `<p>`. Consecutive paragraphs are separated by one spacing step, and the last
+     * one has no trailing margin. Override the line length with `--lk-paragraph-measure`.
+     */
+    interface LkParagraph {
+        /**
+          * `body` for running text, `lead` for an introductory paragraph, `small` for secondary text.
+          * @default 'body'
+         */
+        "variant"?: 'body' | 'lead' | 'small';
+    }
 
     interface LkButtonAttributes {
         "variant": 'primary' | 'secondary' | 'ghost';
@@ -152,10 +235,19 @@ declare namespace LocalJSX {
         "variant": 'elevated' | 'outlined';
         "padding": 'none' | 'sm' | 'md' | 'lg';
     }
+    interface LkHeadingAttributes {
+        "level": Level;
+        "size": Size;
+    }
+    interface LkParagraphAttributes {
+        "variant": 'body' | 'lead' | 'small';
+    }
 
     interface IntrinsicElements {
         "lk-button": Omit<LkButton, keyof LkButtonAttributes> & { [K in keyof LkButton & keyof LkButtonAttributes]?: LkButton[K] } & { [K in keyof LkButton & keyof LkButtonAttributes as `attr:${K}`]?: LkButtonAttributes[K] } & { [K in keyof LkButton & keyof LkButtonAttributes as `prop:${K}`]?: LkButton[K] };
         "lk-card": Omit<LkCard, keyof LkCardAttributes> & { [K in keyof LkCard & keyof LkCardAttributes]?: LkCard[K] } & { [K in keyof LkCard & keyof LkCardAttributes as `attr:${K}`]?: LkCardAttributes[K] } & { [K in keyof LkCard & keyof LkCardAttributes as `prop:${K}`]?: LkCard[K] };
+        "lk-heading": Omit<LkHeading, keyof LkHeadingAttributes> & { [K in keyof LkHeading & keyof LkHeadingAttributes]?: LkHeading[K] } & { [K in keyof LkHeading & keyof LkHeadingAttributes as `attr:${K}`]?: LkHeadingAttributes[K] } & { [K in keyof LkHeading & keyof LkHeadingAttributes as `prop:${K}`]?: LkHeading[K] };
+        "lk-paragraph": Omit<LkParagraph, keyof LkParagraphAttributes> & { [K in keyof LkParagraph & keyof LkParagraphAttributes]?: LkParagraph[K] } & { [K in keyof LkParagraph & keyof LkParagraphAttributes as `attr:${K}`]?: LkParagraphAttributes[K] } & { [K in keyof LkParagraph & keyof LkParagraphAttributes as `prop:${K}`]?: LkParagraph[K] };
     }
 }
 export { LocalJSX as JSX };
@@ -177,6 +269,19 @@ declare module "@stencil/core" {
              * attaching click handlers to the card itself.
              */
             "lk-card": LocalJSX.IntrinsicElements["lk-card"] & JSXBase.HTMLAttributes<HTMLLkCardElement>;
+            /**
+             * A heading whose semantic level and visual size are independent.
+             * `level` decides the element (`h1`–`h6`) and therefore the document outline for assistive
+             * technology; `size` only decides how large it looks. Choose the level to match the page
+             * structure, then adjust `size` if the design calls for a different look.
+             */
+            "lk-heading": LocalJSX.IntrinsicElements["lk-heading"] & JSXBase.HTMLAttributes<HTMLLkHeadingElement>;
+            /**
+             * A paragraph of text with a consistent line length and vertical rhythm.
+             * Renders a native `<p>`. Consecutive paragraphs are separated by one spacing step, and the last
+             * one has no trailing margin. Override the line length with `--lk-paragraph-measure`.
+             */
+            "lk-paragraph": LocalJSX.IntrinsicElements["lk-paragraph"] & JSXBase.HTMLAttributes<HTMLLkParagraphElement>;
         }
     }
 }
