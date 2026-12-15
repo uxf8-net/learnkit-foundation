@@ -47,9 +47,13 @@ the array of checked values as `detail`. Listen on the group, not on its checkbo
 
 ## Shadow Parts
 
-| Part        | Description                        |
-| ----------- | ---------------------------------- |
-| `"options"` | The wrapper around the checkboxes. |
+| Part              | Description                                                |
+| ----------------- | ---------------------------------------------------------- |
+| `"error"`         | The error message below the checkboxes.                    |
+| `"hint"`          | The hint below the checkboxes.                             |
+| `"legend"`        | The group label.                                           |
+| `"options"`       | The wrapper around the checkboxes.                         |
+| `"required-mark"` | The "*" shown after the legend when the group is required. |
 
 
 ----------------------------------------------

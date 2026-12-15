@@ -22,7 +22,11 @@ type Checkbox = HTMLLkCheckboxElement;
  * the array of checked values as `detail`. Listen on the group, not on its checkboxes.
  *
  * @slot - `lk-checkbox` elements. Give each a distinct `value`.
+ * @part legend - The group label.
+ * @part required-mark - The "*" shown after the legend when the group is required.
  * @part options - The wrapper around the checkboxes.
+ * @part hint - The hint below the checkboxes.
+ * @part error - The error message below the checkboxes.
  */
 @Component({
   tag: 'lk-checkbox-group',

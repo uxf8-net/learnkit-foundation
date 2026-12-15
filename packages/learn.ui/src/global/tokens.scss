@@ -5,6 +5,7 @@
 // Light theme is the default. Dark theme overrides semantic color roles only:
 // - automatically via the OS setting, unless the page opts out with data-theme="light"
 // - explicitly via data-theme="dark" on any element (the whole page or a subtree)
+// - data-theme="light" on any element keeps or restores the light theme, also inside a dark page
 :root {
   color-scheme: light;
   @include tokens.emit;
@@ -20,6 +21,12 @@
 [data-theme="dark"] {
   color-scheme: dark;
   @include tokens.emit-dark;
+}
+
+// Declared after the dark rules, so a light element wins inside a dark page or a dark ancestor.
+[data-theme="light"] {
+  color-scheme: light;
+  @include tokens.emit-light;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -38,6 +38,13 @@ attaching click handlers to the card itself.
 | `"header"` | The header wrapper, rendered only when the `header` slot is used. |
 
 
+## CSS Custom Properties
+
+| Name                | Description                                                                                                |
+| ------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `--lk-card-padding` | Inner spacing of the header, body and footer. Defaults to a step of the spacing scale chosen by `padding`. |
+
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

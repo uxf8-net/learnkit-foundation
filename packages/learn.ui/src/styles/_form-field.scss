@@ -28,7 +28,7 @@
   .control {
     box-sizing: border-box;
     inline-size: 100%;
-    min-block-size: 2.5rem;
+    min-block-size: var(--lk-size-control-md);
     padding-inline: var(--lk-space-3);
     border: var(--lk-border-width-thin) solid var(--lk-color-border-strong);
     border-radius: var(--lk-radius-md);

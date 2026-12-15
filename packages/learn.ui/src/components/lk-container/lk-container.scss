@@ -2,6 +2,9 @@
 @use "../../styles/tokens/layout";
 
 :host {
+  /**
+   * @prop --lk-container-padding: Side padding. Defaults to a step of the spacing scale that grows with the viewport.
+   */
   --lk-container-padding: var(--lk-space-4);
 
   display: block;

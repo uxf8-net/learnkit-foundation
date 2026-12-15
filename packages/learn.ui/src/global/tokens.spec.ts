@@ -19,6 +19,8 @@ describe('tokens.css source (src/global/tokens.scss)', () => {
       '--lk-duration-normal',
       '--lk-radius-md',
       '--lk-breakpoint-md',
+      '--lk-size-control-md',
+      '--lk-size-choice',
     ]) {
       expect(css, token).toContain(`${token}:`);
     }
@@ -28,6 +30,8 @@ describe('tokens.css source (src/global/tokens.scss)', () => {
     expect(css).toContain(':root{color-scheme:light');
     expect(css).toMatch(/prefers-color-scheme:\s*dark/);
     expect(css).toContain('[data-theme=dark]');
+    // ...and a light re-declaration, so a light element can sit inside a dark page.
+    expect(css).toContain('[data-theme=light]{color-scheme:light');
   });
 
   it('includes the reduced-motion override', () => {

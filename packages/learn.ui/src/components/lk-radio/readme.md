@@ -59,10 +59,12 @@ Type: `Promise<void>`
 
 ## Shadow Parts
 
-| Part        | Description                               |
-| ----------- | ----------------------------------------- |
-| `"box"`     | The visible circle.                       |
-| `"control"` | The inner `<input type="radio">` element. |
+| Part        | Description                                                                      |
+| ----------- | -------------------------------------------------------------------------------- |
+| `"box"`     | The visible circle. Its `color` is the color of the dot.                         |
+| `"control"` | The inner `<input type="radio">` element (visually hidden; style `box` instead). |
+| `"hint"`    | The hint below this option.                                                      |
+| `"label"`   | The label text.                                                                  |
 
 
 ----------------------------------------------

@@ -1,0 +1,11 @@
+// Size tokens for interactive controls. Emitted as --lk-size-*.
+//
+// `control-*` are the minimum heights of buttons and form fields (also their touch-target size).
+// `choice` is the size of the box of a checkbox or radio; its inner marks are derived from it.
+
+$tokens: (
+  "size-control-sm": 2rem,
+  "size-control-md": 2.5rem,
+  "size-control-lg": 3rem,
+  "size-choice": 1.25rem,
+);

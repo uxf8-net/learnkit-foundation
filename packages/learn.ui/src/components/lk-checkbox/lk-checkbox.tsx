@@ -19,8 +19,12 @@ import {
  * with the new `checked` state (a boolean) as `detail`.
  *
  * @slot - Label content, for labels that need markup. Combined with the `label` prop.
- * @part control - The inner `<input type="checkbox">` element.
- * @part box - The visible box.
+ * @part control - The inner `<input type="checkbox">` element (visually hidden; style `box` instead).
+ * @part box - The visible box. Its `color` is the color of the tick or dash.
+ * @part label - The label text.
+ * @part required-mark - The "*" shown after the label when the checkbox is required.
+ * @part hint - The hint below the checkbox.
+ * @part error - The error message below the checkbox.
  */
 @Component({
   tag: 'lk-checkbox',
@@ -179,11 +183,11 @@ export class LkCheckbox {
                 <path class="dash" d="M4 8h8" />
               </svg>
             </span>
-            <span class="text">
+            <span class="text" part="label">
               {this.label}
               <slot />
               {this.required && (
-                <span class="required-mark" aria-hidden="true">
+                <span class="required-mark" part="required-mark" aria-hidden="true">
                   {' '}
                   *
                 </span>
@@ -191,12 +195,12 @@ export class LkCheckbox {
             </span>
           </label>
           {this.hint !== '' && (
-            <div class="hint" id={this.hintId}>
+            <div class="hint" part="hint" id={this.hintId}>
               {this.hint}
             </div>
           )}
           {/* Always rendered so assistive technology announces the message when it appears. */}
-          <div class="error" id={this.errorId} aria-live="polite">
+          <div class="error" part="error" id={this.errorId} aria-live="polite">
             {this.error}
           </div>
         </div>

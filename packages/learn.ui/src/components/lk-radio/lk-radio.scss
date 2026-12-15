@@ -3,12 +3,18 @@
 @include choice-control.styles(var(--lk-radius-full));
 
 .dot {
-  inline-size: 0.5rem;
-  block-size: 0.5rem;
+  // The mark inside the circle follows the box size and the box's `color`, so a theme can recolor it
+  // with `lk-radio::part(box) { color: … }`.
+  inline-size: calc(var(--lk-size-choice) * 0.4);
+  block-size: calc(var(--lk-size-choice) * 0.4);
   border-radius: var(--lk-radius-full);
-  background: var(--lk-color-action);
+  background: currentcolor;
   transform: scale(0);
   transition: transform var(--lk-duration-fast) var(--lk-ease-standard);
+}
+
+.box {
+  color: var(--lk-color-action);
 }
 
 .native:checked + .box {
@@ -17,4 +23,12 @@
 
 .native:checked + .box .dot {
   transform: scale(1);
+}
+
+// Forced colors (Windows high contrast) replace every author background, which would hide the dot and
+// make a checked radio look unchecked. System color keywords are kept.
+@media (forced-colors: active) {
+  .dot {
+    background: CanvasText;
+  }
 }

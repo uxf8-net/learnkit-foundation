@@ -5,7 +5,7 @@
 //
 // Markup: `.field > label.option > input.native + .box + .text`, then `.hint` and `.error`.
 
-$box-size: 1.25rem;
+$box-size: var(--lk-size-choice);
 
 @mixin styles($radius) {
   :host {
@@ -25,7 +25,7 @@ $box-size: 1.25rem;
     align-items: flex-start;
     align-self: flex-start;
     gap: var(--lk-space-2);
-    min-block-size: 1.5rem;
+    min-block-size: calc(#{$box-size} + var(--lk-space-1));
     cursor: pointer;
 
     &.is-disabled {

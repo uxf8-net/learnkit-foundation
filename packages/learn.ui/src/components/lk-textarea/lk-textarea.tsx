@@ -19,6 +19,10 @@ import {
  * from the host with the new value as `detail`, when the field loses focus after being edited.
  *
  * @part control - The inner `<textarea>` element.
+ * @part label - The label.
+ * @part required-mark - The "*" shown after the label when the field is required.
+ * @part hint - The hint below the field.
+ * @part error - The error message below the field.
  */
 @Component({
   tag: 'lk-textarea',

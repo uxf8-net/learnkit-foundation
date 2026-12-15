@@ -39,9 +39,13 @@ from the host with the new value as `detail`, when the field loses focus after b
 
 ## Shadow Parts
 
-| Part        | Description                     |
-| ----------- | ------------------------------- |
-| `"control"` | The inner `<textarea>` element. |
+| Part              | Description                                               |
+| ----------------- | --------------------------------------------------------- |
+| `"control"`       | The inner `<textarea>` element.                           |
+| `"error"`         | The error message below the field.                        |
+| `"hint"`          | The hint below the field.                                 |
+| `"label"`         | The label.                                                |
+| `"required-mark"` | The "*" shown after the label when the field is required. |
 
 
 ----------------------------------------------

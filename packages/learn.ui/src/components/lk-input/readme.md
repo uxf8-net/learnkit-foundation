@@ -42,9 +42,13 @@ from the host (the native one doesn't cross the shadow boundary) with the new va
 
 ## Shadow Parts
 
-| Part        | Description                  |
-| ----------- | ---------------------------- |
-| `"control"` | The inner `<input>` element. |
+| Part              | Description                                               |
+| ----------------- | --------------------------------------------------------- |
+| `"control"`       | The inner `<input>` element.                              |
+| `"error"`         | The error message below the field.                        |
+| `"hint"`          | The hint below the field.                                 |
+| `"label"`         | The label.                                                |
+| `"required-mark"` | The "*" shown after the label when the field is required. |
 
 
 ----------------------------------------------
