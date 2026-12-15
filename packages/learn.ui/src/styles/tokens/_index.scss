@@ -11,6 +11,13 @@ $all: ();
   $all: map.merge($all, $group);
 }
 
+// Semantic color roles for the dark theme. Overrides the light values only.
+@mixin emit-dark($prefix: "lk") {
+  @each $name, $value in color.$dark {
+    --#{$prefix}-#{$name}: #{$value};
+  }
+}
+
 @mixin emit($prefix: "lk") {
   @each $name, $value in $all {
     --#{$prefix}-#{$name}: #{$value};

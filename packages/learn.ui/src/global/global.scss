@@ -1,7 +1,23 @@
 @use "../styles/tokens";
 
+// Light theme is the default. Dark theme overrides semantic color roles only:
+// - automatically via the OS setting, unless the page opts out with data-theme="light"
+// - explicitly via data-theme="dark" on any element (the whole page or a subtree)
 :root {
+  color-scheme: light;
   @include tokens.emit;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    @include tokens.emit-dark;
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  @include tokens.emit-dark;
 }
 
 @media (prefers-reduced-motion: reduce) {
