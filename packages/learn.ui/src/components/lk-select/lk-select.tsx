@@ -34,6 +34,11 @@ import {
  *
  * @slot - `<option>` and `<optgroup>` elements.
  * @part control - The inner `<select>` element.
+ * @part chevron - The arrow that replaces the browser's own.
+ * @part label - The label.
+ * @part required-mark - The "*" shown after the label when the select is required.
+ * @part hint - The hint below the field.
+ * @part error - The error message below the field.
  */
 @Component({
   tag: 'lk-select',
@@ -273,7 +278,7 @@ export class LkSelect {
                 ),
               )}
             </select>
-            <span class="chevron" aria-hidden="true" />
+            <span class="chevron" part="chevron" aria-hidden="true" />
           </div>
         </FormField>
         {/* Receives the author's <option> children; they are read and rendered by the component. */}

@@ -28,6 +28,13 @@ helper with no semantics of its own.
 |      | Page content. |
 
 
+## CSS Custom Properties
+
+| Name                     | Description                                                                         |
+| ------------------------ | ----------------------------------------------------------------------------------- |
+| `--lk-container-padding` | Side padding. Defaults to a step of the spacing scale that grows with the viewport. |
+
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

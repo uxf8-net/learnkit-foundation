@@ -43,10 +43,14 @@ with the new `checked` state (a boolean) as `detail`.
 
 ## Shadow Parts
 
-| Part        | Description                                  |
-| ----------- | -------------------------------------------- |
-| `"box"`     | The visible box.                             |
-| `"control"` | The inner `<input type="checkbox">` element. |
+| Part              | Description                                                                         |
+| ----------------- | ----------------------------------------------------------------------------------- |
+| `"box"`           | The visible box. Its `color` is the color of the tick or dash.                      |
+| `"control"`       | The inner `<input type="checkbox">` element (visually hidden; style `box` instead). |
+| `"error"`         | The error message below the checkbox.                                               |
+| `"hint"`          | The hint below the checkbox.                                                        |
+| `"label"`         | The label text.                                                                     |
+| `"required-mark"` | The "*" shown after the label when the checkbox is required.                        |
 
 
 ----------------------------------------------

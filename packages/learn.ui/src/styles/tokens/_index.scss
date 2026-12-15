@@ -5,6 +5,7 @@
 @use "motion";
 @use "shape";
 @use "layout";
+@use "size";
 
 $all: ();
 @each $group in (
@@ -13,10 +14,19 @@ $all: ();
     spacing.$tokens,
     motion.$tokens,
     shape.$tokens,
-    layout.$tokens
+    layout.$tokens,
+    size.$tokens
   )
 {
   $all: map.merge($all, $group);
+}
+
+// Semantic color roles for the light theme. Re-declares the light values, so that an element can be
+// light inside a dark page (an OS preference or a dark ancestor).
+@mixin emit-light($prefix: "lk") {
+  @each $name, $value in color.$light {
+    --#{$prefix}-#{$name}: #{$value};
+  }
 }
 
 // Semantic color roles for the dark theme. Overrides the light values only.

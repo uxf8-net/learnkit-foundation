@@ -14,7 +14,7 @@ slot {
 .control {
   // The browser's own arrow is replaced by `.chevron`, which follows the theme.
   appearance: none;
-  padding-inline-end: calc(var(--lk-space-3) + 1.5rem);
+  padding-inline-end: calc(var(--lk-space-3) + var(--lk-size-choice) + var(--lk-space-1));
   text-overflow: ellipsis;
   cursor: pointer;
 
@@ -44,10 +44,10 @@ slot {
   position: absolute;
   inset-block-start: 50%;
   inset-inline-end: var(--lk-space-3);
-  inline-size: 0.5rem;
-  block-size: 0.5rem;
-  border-inline-end: 2px solid var(--lk-color-text);
-  border-block-end: 2px solid var(--lk-color-text);
+  inline-size: calc(var(--lk-size-choice) * 0.4);
+  block-size: calc(var(--lk-size-choice) * 0.4);
+  border-inline-end: var(--lk-border-width-medium) solid var(--lk-color-text);
+  border-block-end: var(--lk-border-width-medium) solid var(--lk-color-text);
   transform: translateY(-70%) rotate(45deg);
   pointer-events: none;
 }

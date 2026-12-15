@@ -33,8 +33,10 @@ import {
  * with `true` as `detail` when the user selects it (inside a group, the group's `change` replaces it).
  *
  * @slot - Label content, for labels that need markup. Combined with the `label` prop.
- * @part control - The inner `<input type="radio">` element.
- * @part box - The visible circle.
+ * @part control - The inner `<input type="radio">` element (visually hidden; style `box` instead).
+ * @part box - The visible circle. Its `color` is the color of the dot.
+ * @part label - The label text.
+ * @part hint - The hint below this option.
  */
 @Component({
   tag: 'lk-radio',
@@ -195,13 +197,13 @@ export class LkRadio {
             <span class={{ box: true, 'is-invalid': this.invalid }} part="box" aria-hidden="true">
               <span class="dot" />
             </span>
-            <span class="text">
+            <span class="text" part="label">
               {this.label}
               <slot />
             </span>
           </label>
           {this.hint !== '' && (
-            <div class="hint" id={this.hintId}>
+            <div class="hint" part="hint" id={this.hintId}>
               {this.hint}
             </div>
           )}

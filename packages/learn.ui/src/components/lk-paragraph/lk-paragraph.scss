@@ -1,4 +1,7 @@
 :host {
+  /**
+   * @prop --lk-paragraph-measure: Maximum line length. Defaults to 65ch.
+   */
   display: block;
   margin-block-end: var(--lk-space-4);
 }

@@ -31,7 +31,11 @@ const ARROW_STEP: Record<string, 1 | -1> = {
  * selected value as `detail`. Listen on the group, not on its radios.
  *
  * @slot - `lk-radio` elements. Give each a distinct `value`.
+ * @part legend - The group label.
+ * @part required-mark - The "*" shown after the legend when the group is required.
  * @part options - The wrapper around the radios.
+ * @part hint - The hint below the options.
+ * @part error - The error message below the options.
  */
 @Component({
   tag: 'lk-radio-group',

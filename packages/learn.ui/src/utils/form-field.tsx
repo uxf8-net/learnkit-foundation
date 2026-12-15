@@ -95,15 +95,16 @@ interface FormFieldProps {
 /**
  * Label, control, hint and error message of a form control. Render the control itself as the
  * child, with `id={controlId}` and `aria-describedby` from `describedBy`. Styled by the
- * `form-field` mixin in `styles/_form-field.scss`.
+ * `form-field` mixin in `styles/_form-field.scss`. Exposes the parts `label`, `required-mark`,
+ * `hint` and `error`; the control itself exposes its own `control` part.
  */
 export const FormField: FunctionalComponent<FormFieldProps> = (props, children) => (
   <div class="field">
     {props.label && (
-      <label class="label" htmlFor={props.controlId}>
+      <label class="label" part="label" htmlFor={props.controlId}>
         {props.label}
         {props.required && (
-          <span class="required-mark" aria-hidden="true">
+          <span class="required-mark" part="required-mark" aria-hidden="true">
             {' '}
             *
           </span>
@@ -112,12 +113,12 @@ export const FormField: FunctionalComponent<FormFieldProps> = (props, children) 
     )}
     {children}
     {props.hint && (
-      <div class="hint" id={props.hintId}>
+      <div class="hint" part="hint" id={props.hintId}>
         {props.hint}
       </div>
     )}
     {/* Always rendered so assistive technology announces the message when it appears. */}
-    <div class="error" id={props.errorId} aria-live="polite">
+    <div class="error" part="error" id={props.errorId} aria-live="polite">
       {props.error}
     </div>
   </div>

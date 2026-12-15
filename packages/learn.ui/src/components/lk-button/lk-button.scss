@@ -1,4 +1,8 @@
 :host {
+  /**
+   * @prop --lk-button-height: Minimum height of the button. Defaults to the control height of its size (`--lk-size-control-*`).
+   * @prop --lk-button-padding-inline: Horizontal padding. Defaults to a step of the spacing scale for its size.
+   */
   display: inline-block;
 }
 
@@ -7,24 +11,28 @@
   pointer-events: none;
 }
 
-// Colors come from per-variant custom properties; `primary` is the default.
+// The `--_*` properties are private defaults per variant and size. The public `--lk-button-*`
+// properties are only ever read here, never set, so a value set outside always wins. Colors are
+// themed through the color tokens (`--lk-color-action*`) or `::part(button)`.
 .button {
-  --lk-button-bg: var(--lk-color-action);
-  --lk-button-bg-hover: var(--lk-color-action-hover);
-  --lk-button-fg: var(--lk-color-on-action);
-  --lk-button-border: transparent;
+  --_bg: var(--lk-color-action);
+  --_bg-hover: var(--lk-color-action-hover);
+  --_fg: var(--lk-color-on-action);
+  --_border: transparent;
+  --_height: var(--lk-size-control-md);
+  --_padding-inline: var(--lk-space-4);
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--lk-space-2);
   box-sizing: border-box;
-  min-height: var(--lk-button-height, 2.5rem);
-  padding-inline: var(--lk-button-padding-inline, var(--lk-space-4));
-  border: var(--lk-border-width-thin) solid var(--lk-button-border);
+  min-height: var(--lk-button-height, var(--_height));
+  padding-inline: var(--lk-button-padding-inline, var(--_padding-inline));
+  border: var(--lk-border-width-thin) solid var(--_border);
   border-radius: var(--lk-radius-md);
-  background: var(--lk-button-bg);
-  color: var(--lk-button-fg);
+  background: var(--_bg);
+  color: var(--_fg);
   font-family: var(--lk-font-sans);
   font-size: var(--lk-text-md);
   font-weight: var(--lk-weight-medium);
@@ -45,33 +53,41 @@
   }
 
   &:hover:not(:disabled) {
-    background: var(--lk-button-bg-hover);
+    background: var(--_bg-hover);
   }
 }
 
 // Variants
 :host([variant="secondary"]) .button {
-  --lk-button-bg: var(--lk-color-surface);
-  --lk-button-bg-hover: var(--lk-color-action-subtle);
-  --lk-button-fg: var(--lk-color-action);
-  --lk-button-border: var(--lk-color-action);
+  --_bg: var(--lk-color-surface);
+  --_bg-hover: var(--lk-color-action-subtle);
+  --_fg: var(--lk-color-action);
+  --_border: var(--lk-color-action);
 }
 
 :host([variant="ghost"]) .button {
-  --lk-button-bg: transparent;
-  --lk-button-bg-hover: var(--lk-color-action-subtle);
-  --lk-button-fg: var(--lk-color-action);
+  --_bg: transparent;
+  --_bg-hover: var(--lk-color-action-subtle);
+  --_fg: var(--lk-color-action);
 }
 
 // Sizes
 :host([size="sm"]) .button {
-  --lk-button-height: 2rem;
-  --lk-button-padding-inline: var(--lk-space-3);
+  --_height: var(--lk-size-control-sm);
+  --_padding-inline: var(--lk-space-3);
   font-size: var(--lk-text-sm);
 }
 
 :host([size="lg"]) .button {
-  --lk-button-height: 3rem;
-  --lk-button-padding-inline: var(--lk-space-6);
+  --_height: var(--lk-size-control-lg);
+  --_padding-inline: var(--lk-space-6);
   font-size: var(--lk-text-lg);
+}
+
+// Forced colors (Windows high contrast) replace every author color, so the three variants would look
+// identical. A heavier border keeps the primary action recognizable.
+@media (forced-colors: active) {
+  :host([variant="primary"]) .button {
+    border-width: var(--lk-border-width-medium);
+  }
 }

@@ -1,4 +1,7 @@
 :host {
+  /**
+   * @prop --lk-card-padding: Inner spacing of the header, body and footer. Defaults to a step of the spacing scale chosen by `padding`.
+   */
   --lk-card-padding: var(--lk-space-4);
 
   display: block;
@@ -42,4 +45,11 @@
 
 .footer {
   border-block-start: var(--lk-border-width-thin) solid var(--lk-color-border);
+}
+
+// Forced colors (Windows high contrast) remove box shadows, so an elevated card would have no edge.
+@media (forced-colors: active) {
+  :host {
+    border: var(--lk-border-width-thin) solid CanvasText;
+  }
 }

@@ -19,6 +19,10 @@ import {
  * from the host (the native one doesn't cross the shadow boundary) with the new value as `detail`.
  *
  * @part control - The inner `<input>` element.
+ * @part label - The label.
+ * @part required-mark - The "*" shown after the label when the field is required.
+ * @part hint - The hint below the field.
+ * @part error - The error message below the field.
  */
 @Component({
   tag: 'lk-input',

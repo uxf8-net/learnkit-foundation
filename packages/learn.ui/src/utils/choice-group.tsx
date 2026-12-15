@@ -93,7 +93,8 @@ interface GroupFrameProps {
 
 /**
  * Fieldset, legend, slotted options, hint and error message of a group of choice controls. Styled
- * by the `group` mixin in `styles/_choice-group.scss`.
+ * by the `group` mixin in `styles/_choice-group.scss`. Exposes the parts `legend`, `required-mark`,
+ * `options`, `hint` and `error`.
  */
 export const GroupFrame: FunctionalComponent<GroupFrameProps> = (props) => (
   <fieldset
@@ -108,10 +109,10 @@ export const GroupFrame: FunctionalComponent<GroupFrameProps> = (props) => (
     ])}
   >
     {props.label !== '' && (
-      <legend class="legend" id={props.legendId}>
+      <legend class="legend" part="legend" id={props.legendId}>
         {props.label}
         {props.required && (
-          <span class="required-mark" aria-hidden="true">
+          <span class="required-mark" part="required-mark" aria-hidden="true">
             {' '}
             *
           </span>
@@ -122,12 +123,12 @@ export const GroupFrame: FunctionalComponent<GroupFrameProps> = (props) => (
       <slot onSlotchange={props.onSlotChange} />
     </div>
     {props.hint !== '' && (
-      <div class="hint" id={props.hintId}>
+      <div class="hint" part="hint" id={props.hintId}>
         {props.hint}
       </div>
     )}
     {/* Always rendered so assistive technology announces the message when it appears. */}
-    <div class="error" id={props.errorId} aria-live="polite">
+    <div class="error" part="error" id={props.errorId} aria-live="polite">
       {props.error}
     </div>
   </fieldset>

@@ -1,0 +1,134 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Theming/Guide" />
+
+# Theming
+
+Components are themed in three layers, and **only** through CSS custom properties and `::part`.
+Nothing needs to be patched, forked or reached into.
+
+## 1. Tokens: change the whole system
+
+Every color, size, radius, shadow and duration comes from a `--lk-*` token. Set a token on any
+element and everything inside it follows, including components, whose shadow roots inherit custom
+properties.
+
+```css
+/* A brand color for the whole page */
+:root {
+  --lk-color-action: #7a2fd0;
+  --lk-color-action-hover: #5f22a8;
+}
+
+/* Bigger controls inside one panel */
+.practice-panel {
+  --lk-size-control-md: 3rem; /* buttons and fields */
+  --lk-size-choice: 1.5rem; /* checkboxes and radios */
+}
+```
+
+A brand color has to be defined **for each theme**: a shade that is readable on a light surface is
+usually too dark on a dark one. Set the light value on `:root` and a lighter one for
+`[data-theme="dark"]`, and check the pairs in both (the contrast of every text and background pair
+is tested for the built-in themes, and the **Tokens / Color / Contrast** page shows them).
+
+```css
+:root {
+  --lk-color-action: #7a2fd0;
+}
+[data-theme="dark"] {
+  --lk-color-action: #c9a7f2;
+}
+```
+
+Components only read **semantic** tokens (`--lk-color-action`, `--lk-color-text`, `--lk-color-surface`
+...), never the raw palette, so changing a semantic token themes every component that uses it. See
+the **Tokens** pages for all of them.
+
+### Light, dark and nesting
+
+The light theme is the default. The dark theme applies automatically when the OS prefers dark.
+`data-theme="dark"` or `data-theme="light"` on **any element** forces a theme for that subtree, even
+inside a page of the other theme:
+
+```html
+<html data-theme="dark">
+  <lk-card>Dark</lk-card>
+  <section data-theme="light"><lk-card>Light, inside a dark page</lk-card></section>
+</html>
+```
+
+## 2. Component properties: fine-tune one component
+
+A few components document custom properties for the adjustments tokens don't cover. They are listed
+in each component's readme under **CSS Custom Properties**, and they always win over the component's
+own defaults, for every size and variant.
+
+| Property                         | Component        | Controls                              |
+| -------------------------------- | ---------------- | ------------------------------------- |
+| `--lk-button-height`             | `lk-button`      | Minimum height                        |
+| `--lk-button-padding-inline`     | `lk-button`      | Horizontal padding                    |
+| `--lk-card-padding`              | `lk-card`        | Inner spacing                         |
+| `--lk-container-padding`         | `lk-container`   | Side padding                          |
+| `--lk-paragraph-measure`         | `lk-paragraph`   | Maximum line length                   |
+
+```css
+lk-button.hero {
+  --lk-button-height: 4rem;
+}
+```
+
+## 3. Parts: restyle the pieces inside a component
+
+Every visible piece inside a component is a [shadow part](https://developer.mozilla.org/docs/Web/CSS/::part).
+Style it from outside with `::part()`. Part rules from your stylesheet beat the component's own
+styles, whatever their specificity.
+
+```css
+lk-input::part(label) {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+lk-checkbox::part(box) {
+  border-radius: 50%;
+}
+```
+
+The parts of each component are listed in its readme under **Shadow Parts**. The form fields share
+`label`, `required-mark`, `hint` and `error` next to their `control`; groups have `legend`, `options`,
+`hint` and `error`; `lk-checkbox` and `lk-radio` expose their `box` (whose `color` is the color of
+the tick or dot). The layout components (`lk-stack`, `lk-grid`, `lk-grid-item`, `lk-container`) have no
+parts: style the element itself.
+
+### States
+
+A part can't see the component's state, but the host can: the states are reflected as attributes on
+the host element, so combine them with `::part()`:
+
+```css
+lk-checkbox[checked]::part(box) {
+  background: rebeccapurple;
+}
+lk-input[invalid]::part(control) {
+  border-color: crimson;
+}
+lk-button::part(button):hover {
+  filter: brightness(1.1);
+}
+```
+
+Reflected: `checked`, `indeterminate`, `disabled`, `readonly`, `required`, `invalid`, `variant`, `size`,
+`direction`, `padding` and similar, per component.
+
+## Robust by default
+
+- **Forced colors (Windows high contrast):** author colors are replaced by the system's, so the
+  components add what that would remove: a border on elevated cards, a visible radio dot, a heavier
+  border on primary buttons.
+- **Reduced motion:** the duration tokens drop to zero under `prefers-reduced-motion`, and every
+  transition in the components uses them.
+- **Right-to-left:** spacing and positions use logical properties, so layouts mirror with `dir="rtl"`.
+- **Framework-agnostic:** nothing depends on a framework. Theming works the same in plain HTML,
+  React, Vue or anything else.
+
+See **Theming / Examples** for a live brand theme and `::part` styling.

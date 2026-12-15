@@ -48,9 +48,14 @@ with the selected value as `detail`.
 
 ## Shadow Parts
 
-| Part        | Description                   |
-| ----------- | ----------------------------- |
-| `"control"` | The inner `<select>` element. |
+| Part              | Description                                                |
+| ----------------- | ---------------------------------------------------------- |
+| `"chevron"`       | The arrow that replaces the browser's own.                 |
+| `"control"`       | The inner `<select>` element.                              |
+| `"error"`         | The error message below the field.                         |
+| `"hint"`          | The hint below the field.                                  |
+| `"label"`         | The label.                                                 |
+| `"required-mark"` | The "*" shown after the label when the select is required. |
 
 
 ----------------------------------------------

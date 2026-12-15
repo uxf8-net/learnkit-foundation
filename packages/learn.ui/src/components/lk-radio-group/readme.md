@@ -49,9 +49,13 @@ selected value as `detail`. Listen on the group, not on its radios.
 
 ## Shadow Parts
 
-| Part        | Description                    |
-| ----------- | ------------------------------ |
-| `"options"` | The wrapper around the radios. |
+| Part              | Description                                                |
+| ----------------- | ---------------------------------------------------------- |
+| `"error"`         | The error message below the options.                       |
+| `"hint"`          | The hint below the options.                                |
+| `"legend"`        | The group label.                                           |
+| `"options"`       | The wrapper around the radios.                             |
+| `"required-mark"` | The "*" shown after the legend when the group is required. |
 
 
 ----------------------------------------------

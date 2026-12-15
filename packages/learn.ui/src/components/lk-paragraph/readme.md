@@ -33,6 +33,13 @@ one has no trailing margin. Override the line length with `--lk-paragraph-measur
 | `"paragraph"` | The inner `<p>` element. |
 
 
+## CSS Custom Properties
+
+| Name                     | Description                            |
+| ------------------------ | -------------------------------------- |
+| `--lk-paragraph-measure` | Maximum line length. Defaults to 65ch. |
+
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*
