@@ -24,6 +24,7 @@
   },
   "devDependencies": {
     "@stencil/core": "catalog:",
+    "@stencil/sass": "catalog:",
     "@stencil/vitest": "catalog:",
     "@uxf8/tsconfig": "workspace:*",
     "sass": "catalog:",

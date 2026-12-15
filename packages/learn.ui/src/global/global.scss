@@ -1,0 +1,13 @@
+@use "../styles/tokens";
+
+:root {
+  @include tokens.emit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --lk-duration-fast: 0ms;
+    --lk-duration-normal: 0ms;
+    --lk-duration-slow: 0ms;
+  }
+}

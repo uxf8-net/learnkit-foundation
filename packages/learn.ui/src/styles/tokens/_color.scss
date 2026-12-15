@@ -1,0 +1,66 @@
+@use "sass:map";
+
+// Color tokens. Raw palette values; semantic aliases map onto them.
+// Emitted as --lk-color-<name>.
+
+$palette: (
+  "primary-50": #eef4ff,
+  "primary-100": #d9e5ff,
+  "primary-200": #bcd2ff,
+  "primary-300": #8eb5ff,
+  "primary-400": #598cff,
+  "primary-500": #3366f5,
+  "primary-600": #1f4ad8,
+  "primary-700": #1a3baf,
+  "primary-800": #1b358c,
+  "primary-900": #1c316f,
+  "neutral-0": #ffffff,
+  "neutral-50": #f7f8fa,
+  "neutral-100": #eef0f3,
+  "neutral-200": #dde1e7,
+  "neutral-300": #c3c9d2,
+  "neutral-400": #9099a6,
+  "neutral-500": #6b7482,
+  "neutral-600": #515967,
+  "neutral-700": #3d4450,
+  "neutral-800": #272c35,
+  "neutral-900": #14171c,
+  "success-50": #ecfdf3,
+  "success-500": #16a34a,
+  "success-700": #11722f,
+  "warning-50": #fffbeb,
+  "warning-500": #f59e0b,
+  "warning-700": #92580a,
+  "error-50": #fef2f2,
+  "error-500": #dc2626,
+  "error-700": #a11a1a,
+);
+
+// Semantic aliases reference palette custom properties.
+$semantic: (
+  "text": var(--lk-color-neutral-900),
+  "text-muted": var(--lk-color-neutral-600),
+  "text-inverse": var(--lk-color-neutral-0),
+  "surface": var(--lk-color-neutral-0),
+  "surface-subtle": var(--lk-color-neutral-50),
+  "border": var(--lk-color-neutral-200),
+  "focus-ring": var(--lk-color-primary-500),
+  "action": var(--lk-color-primary-600),
+  "action-hover": var(--lk-color-primary-700),
+  "success": var(--lk-color-success-700),
+  "success-surface": var(--lk-color-success-50),
+  "warning": var(--lk-color-warning-700),
+  "warning-surface": var(--lk-color-warning-50),
+  "error": var(--lk-color-error-700),
+  "error-surface": var(--lk-color-error-50),
+);
+
+$tokens: ();
+@each $name, $value in map.merge($palette, $semantic) {
+  $tokens: map.merge(
+    $tokens,
+    (
+      "color-#{$name}": $value,
+    )
+  );
+}

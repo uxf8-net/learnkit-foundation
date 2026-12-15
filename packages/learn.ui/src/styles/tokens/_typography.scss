@@ -1,0 +1,55 @@
+@use "sass:map";
+
+// Typography tokens. Emitted as --lk-font-*, --lk-text-*, --lk-weight-*, --lk-leading-*.
+
+$font-family: (
+  "font-sans": (
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif,
+  ),
+  "font-serif": (
+    Georgia,
+    "Times New Roman",
+    serif,
+  ),
+  "font-mono": (
+    ui-monospace,
+    "SF Mono",
+    Menlo,
+    Consolas,
+    monospace,
+  ),
+);
+
+// Modular scale, ratio 1.25, base 1rem.
+$size: (
+  "text-xs": 0.75rem,
+  "text-sm": 0.875rem,
+  "text-md": 1rem,
+  "text-lg": 1.25rem,
+  "text-xl": 1.5625rem,
+  "text-2xl": 1.953rem,
+  "text-3xl": 2.441rem,
+);
+
+$weight: (
+  "weight-regular": 400,
+  "weight-medium": 500,
+  "weight-bold": 700,
+);
+
+$line-height: (
+  "leading-tight": 1.2,
+  "leading-normal": 1.5,
+  "leading-loose": 1.75,
+);
+
+$tokens: ();
+@each $group in ($font-family, $size, $weight, $line-height) {
+  $tokens: map.merge($tokens, $group);
+}

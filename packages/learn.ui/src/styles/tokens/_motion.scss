@@ -1,0 +1,11 @@
+// Motion tokens. Emitted as --lk-duration-*, --lk-ease-*.
+
+$tokens: (
+  "duration-instant": 0ms,
+  "duration-fast": 100ms,
+  "duration-normal": 200ms,
+  "duration-slow": 350ms,
+  "ease-standard": cubic-bezier(0.2, 0, 0, 1),
+  "ease-in": cubic-bezier(0.4, 0, 1, 1),
+  "ease-out": cubic-bezier(0, 0, 0.2, 1),
+);
