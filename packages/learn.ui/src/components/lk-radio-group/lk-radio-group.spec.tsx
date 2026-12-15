@@ -268,6 +268,51 @@ describe('lk-radio-group: keyboard', () => {
   });
 });
 
+describe('lk-radio-group: read-only', () => {
+  it('announces a read-only group as such, and does not otherwise', async () => {
+    const { root, setProps } = await renderGroup();
+    expect(q(root, 'fieldset')?.hasAttribute('aria-readonly')).toBe(false);
+    await setProps({ readonly: true });
+    expect(q(root, 'fieldset')?.getAttribute('aria-readonly')).toBe('true');
+  });
+
+  it('makes the radios read-only, and restores only what it set', async () => {
+    const { root } = await render(
+      <lk-radio-group label="Q">
+        <lk-radio value="a" label="A" />
+        <lk-radio value="b" label="B" readonly />
+      </lk-radio-group>,
+    );
+    const [a, b] = radios(root) as [Radio & { readonly: boolean }, Radio & { readonly: boolean }];
+    (root as Group & { readonly: boolean }).readonly = true;
+    expect([a.readonly, b.readonly]).toEqual([true, true]);
+    (root as Group & { readonly: boolean }).readonly = false;
+    expect([a.readonly, b.readonly]).toEqual([false, true]);
+  });
+
+  it('keeps the arrow keys from changing the selection, and from scrolling', async () => {
+    const { root } = await renderGroup({ value: 'half', readonly: true });
+    const onChange = vi.fn();
+    root.addEventListener('change', onChange);
+    const ev = press(radios(root)[0] as Radio, 'ArrowDown');
+    expect(ev.defaultPrevented).toBe(true);
+    expect((root as Group).value).toBe('half');
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('keeps the arrow keys from selecting a read-only radio, and skips it', async () => {
+    const { root } = await render(
+      <lk-radio-group label="Q" value="a">
+        <lk-radio value="a" label="A" />
+        <lk-radio value="b" label="B" readonly />
+        <lk-radio value="c" label="C" />
+      </lk-radio-group>,
+    );
+    press(radios(root)[0] as Radio, 'ArrowDown');
+    expect((root as Group).value).toBe('c');
+  });
+});
+
 describe('lk-radio-group: applying settings to the radios', () => {
   it('disables the radios, and restores only what it disabled', async () => {
     const { root } = await render(
@@ -316,26 +361,36 @@ describe('lk-radio-group: applying settings to the radios', () => {
 });
 
 describe('lk-radio-group: form reset', () => {
-  it('re-reads its radios after the form resets them, and requires a choice again', async () => {
+  /** What form.reset() does to each form-associated radio: reset it, then it signals the group. */
+  const resetRadio = (radio: Radio) => {
+    radio.checked = false;
+    radio.dispatchEvent(new CustomEvent('lk-reset', { bubbles: true }));
+  };
+
+  it('re-reads its radios as the form resets them, and requires a choice again', async () => {
     const { root } = await render(
-      <form>
-        <lk-radio-group label="Q" required>
-          <lk-radio value="a" label="A" />
-          <lk-radio value="b" label="B" />
-        </lk-radio-group>
-      </form>,
+      <lk-radio-group label="Q" required>
+        <lk-radio value="a" label="A" />
+        <lk-radio value="b" label="B" />
+      </lk-radio-group>,
     );
-    const group = root.querySelector('lk-radio-group') as Group;
+    const group = root as Group;
     userSelect(radios(group)[1] as Radio);
     expect(group.value).toBe('b');
 
-    // What form.reset() does: dispatch `reset`, then reset each form-associated element.
-    root.dispatchEvent(new Event('reset'));
-    for (const radio of radios(group)) radio.checked = false;
-    await new Promise((r) => setTimeout(r, 0));
+    for (const radio of radios(group)) resetRadio(radio);
 
+    // Synchronously: no deferred step that could leave the group's validity stale.
     expect(group.value).toBe('');
     expect(radios(group).every((r) => r.required)).toBe(true);
     expect(radios(group).map((r) => r.tabbable)).toEqual([true, false]);
+  });
+
+  it('keeps the signal from the radios to itself', async () => {
+    const { root } = await renderGroup();
+    const atAncestor = vi.fn();
+    (root.parentElement as HTMLElement).addEventListener('lk-reset', atAncestor);
+    (radios(root)[0] as Radio).dispatchEvent(new CustomEvent('lk-reset', { bubbles: true }));
+    expect(atAncestor).not.toHaveBeenCalled();
   });
 });

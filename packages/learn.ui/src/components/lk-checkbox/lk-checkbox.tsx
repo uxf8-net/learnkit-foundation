@@ -115,6 +115,9 @@ export class LkCheckbox {
   formResetCallback() {
     this.checked = this.initialChecked;
     this.indeterminate = this.initialIndeterminate;
+    // Tell a surrounding group, now that this control is in its reset state (`form.reset()` fires no
+    // change event). Internal: the group stops it, so it never reaches the application.
+    this.host.dispatchEvent(new CustomEvent('lk-reset', { bubbles: true }));
   }
 
   /** Form lifecycle: an ancestor `<fieldset disabled>` toggles the disabled state. */

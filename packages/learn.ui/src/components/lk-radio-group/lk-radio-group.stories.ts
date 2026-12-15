@@ -55,6 +55,18 @@ export const WithHint: Story = { args: { hint: 'Pick one answer' } };
 export const Required: Story = { args: { required: true, hint: 'Pick one answer' } };
 export const WithError: Story = { args: { error: 'Choose an answer to continue' } };
 export const Disabled: Story = { args: { disabled: true } };
+export const ReadOnly: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A read-only group keeps its selection (it is still submitted) and is announced as read-only. The arrow keys no longer change it.',
+      },
+    },
+  },
+  render: () =>
+    html`<lk-radio-group label="Your teacher's answer" value="third" readonly hint="Set by your teacher">${options()}</lk-radio-group>`,
+};
 export const Horizontal: Story = { args: { direction: 'horizontal' } };
 
 export const WithValue: Story = {

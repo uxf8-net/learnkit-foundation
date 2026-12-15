@@ -68,7 +68,11 @@ export class LkRadio {
   /** Disables the option: not focusable, not selectable, and not submitted. */
   @Prop({ reflect: true }) disabled = false;
 
-  /** Prevents changes. It stays focusable and is still submitted. */
+  /**
+   * Prevents changes. It stays focusable and is still submitted. ARIA has no read-only state for a
+   * single radio (only for a radiogroup), so assistive technology is told by `lk-radio-group`'s
+   * own `readonly`, which sets this on every radio.
+   */
   @Prop({ reflect: true }) readonly = false;
 
   /** Requires an option to be selected before the form can be submitted. Set by `lk-radio-group`. */
@@ -131,6 +135,9 @@ export class LkRadio {
   /** Form lifecycle: `form.reset()` restores the initial state. */
   formResetCallback() {
     this.checked = this.initialChecked;
+    // Tell a surrounding group, now that this control is in its reset state (`form.reset()` fires no
+    // change event). Internal: the group stops it, so it never reaches the application.
+    this.host.dispatchEvent(new CustomEvent('lk-reset', { bubbles: true }));
   }
 
   /** Form lifecycle: an ancestor `<fieldset disabled>` toggles the disabled state. */
@@ -180,7 +187,6 @@ export class LkRadio {
               {...defined({
                 tabindex: this.tabbable ? undefined : -1,
                 'aria-invalid': this.invalid ? 'true' : undefined,
-                'aria-readonly': this.readonly ? 'true' : undefined,
                 'aria-describedby': describedBy([this.hint !== '' && this.hintId]),
               })}
               onClick={this.handleClick}

@@ -1,5 +1,5 @@
 import { Component, Element, Host, h, Listen, Prop, Watch } from '@stencil/core';
-import { FormResetListener, GroupFrame, GroupSync } from '../../utils/choice-group';
+import { GroupFrame, GroupSync } from '../../utils/choice-group';
 import { dispatchChange, uniqueId } from '../../utils/form-field';
 
 type Radio = HTMLLkRadioElement;
@@ -62,6 +62,12 @@ export class LkRadioGroup {
   /** Requires an option to be selected before the form can be submitted. */
   @Prop({ reflect: true }) required = false;
 
+  /**
+   * Prevents changes to the selection: the radios stay focusable and the value is still submitted.
+   * Announced as read-only by assistive technology.
+   */
+  @Prop({ reflect: true }) readonly = false;
+
   /** Marks the radios invalid without a message, e.g. when the message is shown elsewhere. */
   @Prop({ reflect: true }) invalid = false;
 
@@ -69,9 +75,6 @@ export class LkRadioGroup {
   @Prop({ reflect: true }) direction: 'vertical' | 'horizontal' = 'vertical';
 
   private readonly sync = new GroupSync<Radio>();
-  // `form.reset()` resets the radios without any change event, so the group re-reads them.
-  private readonly formReset = new FormResetListener(() => this.handleSlotChange());
-
   private readonly legendId = uniqueId('lk-radio-group-legend');
   private readonly hintId = uniqueId('lk-radio-group-hint');
   private readonly errorId = uniqueId('lk-radio-group-error');
@@ -106,23 +109,28 @@ export class LkRadioGroup {
   @Watch('invalid')
   @Watch('error')
   @Watch('required')
+  @Watch('readonly')
   @Watch('name')
   flagsChanged() {
     this.applyFlags();
-  }
-
-  connectedCallback() {
-    this.formReset.attach(this.host);
-  }
-
-  disconnectedCallback() {
-    this.formReset.detach();
   }
 
   componentWillLoad() {
     if (this.value !== '') this.applyValue();
     else this.value = this.checkedValue();
     this.applyFlags();
+  }
+
+  /**
+   * `form.reset()` resets each form-associated checkbox/radio without any change event; each one
+   * signals when it is done, and the group looks at them again. After the last one has signalled the
+   * group is in step with its children, synchronously (no deferral that could leave validity stale).
+   */
+  @Listen('lk-reset')
+  handleChildReset(ev: Event) {
+    if (!this.radios.includes(ev.target as Radio)) return;
+    ev.stopPropagation();
+    this.handleSlotChange();
   }
 
   // Capture phase: this runs before the radio's own listeners and any listener on the group, so
@@ -144,6 +152,10 @@ export class LkRadioGroup {
     if (!this.radios.includes(radio)) return;
     let step = ARROW_STEP[ev.key];
     if (step === undefined) return;
+    // The arrow keys belong to the group while a radio has focus; never scroll the page. A
+    // read-only selection can't be changed with them.
+    ev.preventDefault();
+    if (this.readonly || radio.readonly === true) return;
     // In a right-to-left layout the horizontal arrows are mirrored, as with native radios.
     if (
       (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') &&
@@ -152,11 +164,9 @@ export class LkRadioGroup {
     ) {
       step = step === 1 ? -1 : 1;
     }
-    const enabled = this.radios.filter((r) => !this.isDisabled(r));
+    const enabled = this.radios.filter((r) => !this.isDisabled(r) && r.readonly !== true);
     const index = enabled.indexOf(radio);
     const next = enabled[(index + step + enabled.length) % enabled.length];
-    // Arrow keys belong to the group while a radio has focus; never scroll the page.
-    ev.preventDefault();
     if (!next || next === radio) return;
     this.value = this.radioValue(next);
     void next.setFocus?.();
@@ -185,6 +195,7 @@ export class LkRadioGroup {
       // "Required" means one must be selected: only while none is are the radios required, so the
       // browser's own validation blocks the submit and clears as soon as one is selected.
       required: this.required && this.checkedValue() === '',
+      readonly: this.readonly,
       name: this.name,
     });
     this.applyTabStops();
@@ -214,6 +225,7 @@ export class LkRadioGroup {
           hintId={this.hintId}
           errorId={this.errorId}
           role="radiogroup"
+          readonly={this.readonly}
           onSlotChange={this.handleSlotChange}
         />
       </Host>

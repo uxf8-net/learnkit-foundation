@@ -252,3 +252,16 @@ describe('lk-checkbox: settings changed from code', () => {
     expect(control(root).hasAttribute('required')).toBe(true);
   });
 });
+
+describe('lk-checkbox: reset signal', () => {
+  it('tells a surrounding group when it has been reset, in its reset state', async () => {
+    const { root } = await render(<lk-checkbox label="Option" checked />);
+    let checkedAtSignal: boolean | undefined;
+    root.addEventListener('lk-reset', () => {
+      checkedAtSignal = host(root).checked;
+    });
+    host(root).checked = false;
+    host(root).formResetCallback();
+    expect(checkedAtSignal).toBe(true);
+  });
+});

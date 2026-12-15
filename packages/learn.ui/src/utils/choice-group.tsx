@@ -8,6 +8,7 @@ interface GroupChild {
   disabled: boolean;
   invalid: boolean;
   required: boolean;
+  readonly: boolean;
   name: string;
 }
 
@@ -15,6 +16,8 @@ interface GroupSettings {
   disabled: boolean;
   invalid: boolean;
   required: boolean;
+  /** Only groups that support a read-only state pass this. */
+  readonly?: boolean;
   name: string;
 }
 
@@ -29,12 +32,16 @@ export class GroupSync<T extends HTMLElement & GroupChild> {
   private readonly disabledByGroup = new WeakSet<T>();
   private readonly invalidByGroup = new WeakSet<T>();
   private readonly requiredByGroup = new WeakSet<T>();
+  private readonly readonlyByGroup = new WeakSet<T>();
   private readonly namedByGroup = new WeakSet<T>();
 
   apply(children: T[], settings: GroupSettings): void {
     this.flag(children, 'disabled', settings.disabled, this.disabledByGroup);
     this.flag(children, 'invalid', settings.invalid, this.invalidByGroup);
     this.flag(children, 'required', settings.required, this.requiredByGroup);
+    if (settings.readonly !== undefined) {
+      this.flag(children, 'readonly', settings.readonly, this.readonlyByGroup);
+    }
     for (const child of children) {
       // A child that isn't upgraded yet has `name === undefined`, which counts as "no own name".
       const ownName =
@@ -51,7 +58,7 @@ export class GroupSync<T extends HTMLElement & GroupChild> {
 
   private flag(
     children: T[],
-    prop: 'disabled' | 'invalid' | 'required',
+    prop: 'disabled' | 'invalid' | 'required' | 'readonly',
     on: boolean,
     tracked: WeakSet<T>,
   ): void {
@@ -69,33 +76,6 @@ export class GroupSync<T extends HTMLElement & GroupChild> {
   }
 }
 
-/**
- * Re-runs a callback after the surrounding form has been reset.
- *
- * `form.reset()` resets form-associated children without any change event, so a group has to look
- * at them again. The children are reset after the `reset` event has been dispatched, hence the
- * deferral. Call `attach` from `connectedCallback` and `detach` from `disconnectedCallback`.
- */
-export class FormResetListener {
-  private form: HTMLFormElement | null = null;
-
-  constructor(private readonly onReset: () => void) {}
-
-  attach(host: HTMLElement): void {
-    this.form = host.closest('form');
-    this.form?.addEventListener('reset', this.handleReset);
-  }
-
-  detach(): void {
-    this.form?.removeEventListener('reset', this.handleReset);
-    this.form = null;
-  }
-
-  private handleReset = () => {
-    setTimeout(this.onReset, 0);
-  };
-}
-
 interface GroupFrameProps {
   label: string;
   hint: string;
@@ -106,6 +86,8 @@ interface GroupFrameProps {
   errorId: string;
   /** `radiogroup` for radios; omitted for a plain group (the fieldset's own `group` role). */
   role?: 'radiogroup';
+  /** Announced as read-only; only valid on a radiogroup (ARIA doesn't allow it on `group`). */
+  readonly?: boolean;
   onSlotChange: () => void;
 }
 
@@ -119,6 +101,7 @@ export const GroupFrame: FunctionalComponent<GroupFrameProps> = (props) => (
     // A radiogroup is announced as "required" when it is; a plain group has no such role.
     {...(props.role ? { role: props.role } : {})}
     {...(props.role && props.required ? { 'aria-required': 'true' } : {})}
+    {...(props.role && props.readonly ? { 'aria-readonly': 'true' } : {})}
     aria-describedby={describedBy([
       props.hint !== '' && props.hintId,
       props.error !== '' && props.errorId,

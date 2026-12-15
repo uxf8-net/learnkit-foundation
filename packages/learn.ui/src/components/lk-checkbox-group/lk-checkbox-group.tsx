@@ -1,5 +1,5 @@
 import { Component, Element, Host, h, Listen, Prop, Watch } from '@stencil/core';
-import { FormResetListener, GroupFrame, GroupSync } from '../../utils/choice-group';
+import { GroupFrame, GroupSync } from '../../utils/choice-group';
 import { dispatchChange, uniqueId } from '../../utils/form-field';
 
 type Checkbox = HTMLLkCheckboxElement;
@@ -61,9 +61,6 @@ export class LkCheckboxGroup {
 
   // Applies disabled/invalid/required/name to the checkboxes, undoing only what it applied.
   private readonly sync = new GroupSync<Checkbox>();
-  // `form.reset()` unchecks the checkboxes without any change event, so the group re-reads them.
-  private readonly formReset = new FormResetListener(() => this.handleSlotChange());
-
   private readonly legendId = uniqueId('lk-checkbox-group-legend');
   private readonly hintId = uniqueId('lk-checkbox-group-hint');
   private readonly errorId = uniqueId('lk-checkbox-group-error');
@@ -100,18 +97,22 @@ export class LkCheckboxGroup {
     this.applyFlags();
   }
 
-  connectedCallback() {
-    this.formReset.attach(this.host);
-  }
-
-  disconnectedCallback() {
-    this.formReset.detach();
-  }
-
   componentWillLoad() {
     if (this.value.length > 0) this.applyValue();
     else this.value = this.checkedValues();
     this.applyFlags();
+  }
+
+  /**
+   * `form.reset()` resets each form-associated checkbox/radio without any change event; each one
+   * signals when it is done, and the group looks at them again. After the last one has signalled the
+   * group is in step with its children, synchronously (no deferral that could leave validity stale).
+   */
+  @Listen('lk-reset')
+  handleChildReset(ev: Event) {
+    if (!this.checkboxes.includes(ev.target as Checkbox)) return;
+    ev.stopPropagation();
+    this.handleSlotChange();
   }
 
   // Capture phase: this runs before the checkbox's own listeners and any listener on the group, so
