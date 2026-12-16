@@ -43,7 +43,8 @@ export const Gaps: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'The gap is a step of the spacing scale: `gap="4"` is `--lk-space-4`.',
+        story:
+          'The gap is a step of the spacing scale: `gap="4"` is `--lk-space-4`. These rows use `wrap`, so they reflow on a narrow screen instead of scrolling sideways.',
       },
     },
   },
@@ -52,7 +53,7 @@ export const Gaps: Story = {
       (
         gap,
       ) => html`<p style="font-family:var(--lk-font-sans);color:var(--lk-color-text-muted);margin-block:var(--lk-space-4) var(--lk-space-1)">gap="${gap}"</p>
-      <lk-stack direction="horizontal" gap=${gap}>${boxes()}</lk-stack>`,
+      <lk-stack direction="horizontal" wrap gap=${gap}>${boxes()}</lk-stack>`,
     )}`,
 };
 

@@ -2,17 +2,71 @@
   "name": "@uxf8/learn.ui",
   "version": "0.0.0",
   "description": "Design system and web component library for LearnKit",
+  "keywords": [
+    "web-components",
+    "stencil",
+    "design-system",
+    "design-tokens",
+    "accessibility",
+    "wcag"
+  ],
+  "homepage": "https://uxf8-net.github.io/learnkit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uxf8-net/learnkit.git",
+    "directory": "packages/learn.ui"
+  },
+  "bugs": {
+    "url": "https://github.com/uxf8-net/learnkit/issues"
+  },
   "type": "module",
   "files": [
     "dist",
-    "loader"
+    "!dist/cjs",
+    "!dist/index.cjs.js",
+    "loader",
+    "!loader/index.cjs.js",
+    "!loader/cdn.js",
+    "!dist/types/stories",
+    "!dist/types/**/__stories__",
+    "!dist/types/**/__tests__",
+    "!dist/collection/stories",
+    "!dist/collection/**/__stories__",
+    "!dist/collection/**/__tests__",
+    "!dist/collection/**/*.spec.*"
   ],
-  "main": "./dist/index.cjs.js",
+  "main": "./dist/esm/learn-ui.js",
   "module": "./dist/index.js",
-  "types": "./dist/types/index.d.ts",
+  "types": "./dist/types/components.d.ts",
   "collection": "./dist/collection/collection-manifest.json",
   "collection:main": "./dist/collection/index.js",
   "unpkg": "./dist/learn-ui/learn-ui.esm.js",
+  "exports": {
+    ".": {
+      "types": "./dist/types/components.d.ts",
+      "default": "./dist/esm/learn-ui.js"
+    },
+    "./loader": {
+      "types": "./loader/index.d.ts",
+      "default": "./loader/index.js"
+    },
+    "./components": {
+      "types": "./dist/components/index.d.ts",
+      "default": "./dist/components/index.js"
+    },
+    "./components/*": {
+      "types": "./dist/components/*.d.ts",
+      "default": "./dist/components/*.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./learn-ui.css": "./dist/learn-ui/learn-ui.css",
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "scripts": {
     "build": "stencil build && pnpm run build:tokens",
     "build:tokens": "sass --no-source-map --style=compressed src/global/tokens.scss dist/tokens.css",
@@ -25,6 +79,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "lint": "biome check src",
+    "verify:package": "pnpm build && node scripts/verify-package.mjs",
     "type-check": "tsc --noEmit && tsc --noEmit -p e2e"
   },
   "devDependencies": {

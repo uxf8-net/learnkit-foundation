@@ -5,6 +5,10 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
+import { Span } from "./components/lk-grid-item/lk-grid-item";
+import { Level, Size } from "./components/lk-heading/lk-heading";
+export { Span } from "./components/lk-grid-item/lk-grid-item";
+export { Level, Size } from "./components/lk-heading/lk-heading";
 export namespace Components {
     /**
      * A button for triggering actions or submitting forms.
