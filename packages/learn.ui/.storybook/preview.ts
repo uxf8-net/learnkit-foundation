@@ -2,9 +2,22 @@ import type { Preview } from '@storybook/web-components-vite';
 // Design tokens (--lk-* custom properties) for every story and docs page.
 import '../src/global/global.scss';
 
+/** Boolean attributes of the components, serialized by the DOM as `name=""`. */
+const BOOLEAN_ATTRIBUTE =
+  /\s(disabled|readonly|required|invalid|checked|indeterminate|selected|hidden|wrap|fluid)=""/g;
+
 const preview: Preview = {
   parameters: {
     controls: { expanded: true },
+    docs: {
+      source: {
+        type: 'dynamic',
+        language: 'html',
+        // The Code panel shows the rendered markup; write boolean attributes the way a person would
+        // (`required`, not `required=""`).
+        transform: (code: string) => code.replace(BOOLEAN_ATTRIBUTE, ' $1'),
+      },
+    },
   },
   globalTypes: {
     theme: {

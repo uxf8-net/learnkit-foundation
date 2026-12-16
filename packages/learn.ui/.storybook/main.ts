@@ -6,6 +6,9 @@ const config: StorybookConfig = {
   // Serve the built Stencil bundle; preview-head.html loads it. Bundling Stencil's lazy loader
   // through Vite does not work, because the loader fetches its *.entry.js chunks at runtime.
   staticDirs: [{ from: '../dist/learn-ui', to: '/learn-ui' }],
+  // The web-components preset turns the docgen server on, which makes the Code panel show a story's source
+  // (`{ args: { … } }`) instead of its rendered markup. Off: the Code panel shows the web-component usage.
+  features: { docgenServer: false },
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
 };
 
