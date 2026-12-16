@@ -98,4 +98,4 @@ Set `data-theme="dark"` (or `"light"`) on any element to switch it and everythin
 
 ## License
 
-Not yet decided: no license is declared yet, so the package cannot be used until the maintainers choose one.
+[MIT](LICENSE)
