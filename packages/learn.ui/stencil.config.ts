@@ -12,6 +12,8 @@ export const config: Config = {
     },
     {
       type: 'dist-custom-elements',
+      // Bundle the Stencil runtime, so `@uxf8/learn.ui/components` needs no @stencil/core in the consumer.
+      externalRuntime: false,
     },
     {
       type: 'docs-readme',

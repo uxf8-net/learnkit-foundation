@@ -1,3 +1,4 @@
-<!-- Registers the built Stencil components (dist/learn-ui, served at /learn-ui).
-     Requires `stencil build`; the storybook scripts run it first. -->
-<script type="module" src="/learn-ui/learn-ui.esm.js"></script>
+<!-- Registers the built Stencil components (dist/learn-ui, served at ./learn-ui).
+     Requires `stencil build`; the storybook scripts run it first. The path is relative on purpose:
+     the built Storybook is also served from a sub-path (GitHub Pages), where a root path would 404. -->
+<script type="module" src="./learn-ui/learn-ui.esm.js"></script>

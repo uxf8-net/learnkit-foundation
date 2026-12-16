@@ -1,7 +1,7 @@
 import { Component, Host, h, Prop } from '@stencil/core';
 
-type Level = 1 | 2 | 3 | 4 | 5 | 6;
-type Size = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl';
+export type Level = 1 | 2 | 3 | 4 | 5 | 6;
+export type Size = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl';
 
 /** Visual size used when `size` is not set, per semantic level. */
 const DEFAULT_SIZE: Record<Level, Size> = {
