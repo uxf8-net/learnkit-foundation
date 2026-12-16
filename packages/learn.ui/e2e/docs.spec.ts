@@ -40,3 +40,10 @@ test('documentation tables are HTML tables', async ({ page }) => {
   await expect(table.locator('th')).toHaveText(['Property', 'Component', 'Controls']);
   await expect(table.locator('tbody tr')).toHaveCount(5);
 });
+
+test('the sidebar shows the uxf8 logo, not the default Storybook one', async ({ page }) => {
+  await page.goto('/?path=/story/components-button--primary');
+  const logo = page.locator('img[src*="brand/uxf8-logo"]').first();
+  await expect(logo).toBeVisible();
+  expect(await logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+});
