@@ -47,3 +47,9 @@ test('the sidebar shows the uxf8 logo, not the default Storybook one', async ({ 
   await expect(logo).toBeVisible();
   expect(await logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
 });
+
+test('the tab icon is the uxf8 logo', async ({ page }) => {
+  await page.goto('/?path=/story/components-button--primary');
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', './brand/favicon.svg');
+  expect((await page.request.get('/brand/favicon.svg')).ok()).toBe(true);
+});
