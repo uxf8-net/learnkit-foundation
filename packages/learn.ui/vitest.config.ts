@@ -1,13 +1,49 @@
+import { fileURLToPath } from 'node:url';
 import { defineVitestConfig } from '@stencil/vitest/config';
 import { stencilVitestPlugin } from '@stencil/vitest/plugin';
+import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
+import { playwright } from '@vitest/browser-playwright';
+
+// Two projects. `unit` is the specs next to the sources, run in Stencil's mock DOM. `storybook` runs
+// every story in a real Chromium and is what the Storybook sidebar's test widget drives; run it with
+// `pnpm test:storybook`. `pnpm test` and `pnpm test:coverage` run only `unit`, which needs no browser.
 
 export default defineVitestConfig({
   stencilConfig: './stencil.config.ts',
-  plugins: [stencilVitestPlugin()],
   test: {
     globals: true,
-    environment: 'stencil',
-    include: ['src/**/*.spec.{ts,tsx}'],
+    projects: [
+      {
+        extends: true,
+        // Stencil's plugin and environment belong to the unit specs; the stories must not inherit them.
+        plugins: [stencilVitestPlugin()],
+        test: {
+          name: 'unit',
+          environment: 'stencil',
+          include: ['src/**/*.spec.{ts,tsx}'],
+        },
+      },
+      {
+        extends: true,
+        plugins: [
+          storybookTest({
+            configDir: fileURLToPath(new URL('./.storybook', import.meta.url)),
+            storybookScript: 'pnpm storybook',
+          }),
+        ],
+        test: {
+          name: 'storybook',
+          // Registers the built components, which Storybook itself loads from preview-head.html.
+          setupFiles: ['./.storybook/vitest.setup.ts'],
+          browser: {
+            enabled: true,
+            headless: true,
+            provider: playwright(),
+            instances: [{ browser: 'chromium' }],
+          },
+        },
+      },
+    ],
     coverage: {
       provider: 'v8',
       // The sources that ship: components, shared helpers. Tests, stories and generated typings don't.

@@ -1,0 +1,38 @@
+:host {
+  display: inline;
+  font-family: var(--lk-font-math);
+}
+
+// A word joiner after an inline formula, so that punctuation right behind it ("..., where m is...")
+// can't wrap onto a line of its own: browsers allow a break after an inline math box.
+:host(:not([display="block"]))::after {
+  content: "\2060";
+}
+
+// An equation on its own line.
+:host([display="block"]) {
+  display: block;
+  margin-block: var(--lk-space-3);
+  font-size: var(--lk-text-lg);
+}
+
+.math {
+  color: inherit;
+}
+
+// MathML takes the font of its host, so the math font applies to the formula and not only to text
+// around it.
+math {
+  font-family: inherit;
+}
+
+// A formula that couldn't be read, shown as typed.
+.raw {
+  padding-inline: var(--lk-space-1);
+  border-radius: var(--lk-radius-sm);
+  background: var(--lk-color-surface-subtle);
+  color: var(--lk-color-text);
+  font-family: var(--lk-font-mono);
+  font-size: var(--lk-text-sm);
+  text-decoration: underline wavy;
+}

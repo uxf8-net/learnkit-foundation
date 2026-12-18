@@ -1,0 +1,260 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Components/Math syntax" />
+
+# Math syntax
+
+`lk-math` reads a formula the way you would type it in a message: `x^2` for a power, `/` for a
+fraction, `sqrt(x)` for a root. There is no markup to learn and no package to load. This page lists
+everything it understands. The left column is what you write, the right one what it shows.
+
+```html
+<lk-math expression="f(x) = 0.5x^2 + 2x - 1/2"></lk-math>
+<lk-math display="block" expression="x = (-b +- sqrt(b^2 - 4ac)) / (2a)"></lk-math>
+```
+
+## Operators and relations
+
+Write the symbol or its plain-text spelling. Glyphs such as `≤`, `±` or `·` work too, so a formula can be pasted from a textbook.
+
+<table>
+  <thead><tr><th>Write</th><th>Shown</th></tr></thead>
+  <tbody>
+    <tr><td><code>a + b</code></td><td><lk-math expression="a + b"></lk-math></td></tr>
+    <tr><td><code>a - b</code></td><td><lk-math expression="a - b"></lk-math></td></tr>
+    <tr><td><code>a * b</code></td><td><lk-math expression="a * b"></lk-math></td></tr>
+    <tr><td><code>a times b</code></td><td><lk-math expression="a times b"></lk-math></td></tr>
+    <tr><td><code>a div b</code></td><td><lk-math expression="a div b"></lk-math></td></tr>
+    <tr><td><code>a +- b</code></td><td><lk-math expression="a +- b"></lk-math></td></tr>
+    <tr><td><code>a -+ b</code></td><td><lk-math expression="a -+ b"></lk-math></td></tr>
+    <tr><td><code>a mod n</code></td><td><lk-math expression="a mod n"></lk-math></td></tr>
+    <tr><td><code>a = b</code></td><td><lk-math expression="a = b"></lk-math></td></tr>
+    <tr><td><code>a != b</code></td><td><lk-math expression="a != b"></lk-math></td></tr>
+    <tr><td><code>a &lt;= b</code></td><td><lk-math expression="a &lt;= b"></lk-math></td></tr>
+    <tr><td><code>a &gt;= b</code></td><td><lk-math expression="a &gt;= b"></lk-math></td></tr>
+    <tr><td><code>a &lt; b</code></td><td><lk-math expression="a &lt; b"></lk-math></td></tr>
+    <tr><td><code>a ~= b</code></td><td><lk-math expression="a ~= b"></lk-math></td></tr>
+    <tr><td><code>x -&gt; 0</code></td><td><lk-math expression="x -&gt; 0"></lk-math></td></tr>
+    <tr><td><code>p =&gt; q</code></td><td><lk-math expression="p =&gt; q"></lk-math></td></tr>
+    <tr><td><code>p &lt;=&gt; q</code></td><td><lk-math expression="p &lt;=&gt; q"></lk-math></td></tr>
+    <tr><td><code>x := 3</code></td><td><lk-math expression="x := 3"></lk-math></td></tr>
+    <tr><td><code>-x</code></td><td><lk-math expression="-x"></lk-math></td></tr>
+  </tbody>
+</table>
+
+## Fractions
+
+A `/` makes a fraction, and **spaces decide what goes into it**, the way they do on paper:
+
+- **No spaces around the slash:** the factors written together on each side. `3x/2` is 3x over 2, and
+  `n(n+1)(2n+1)/6` is stacked whole.
+- **A space between factors keeps them apart:** `1/2 m v^2` is one half, times m, times v².
+- **Spaces on both sides of the slash:** everything written next to each other on either side.
+  `Delta s / Delta t` is Δs over Δt.
+
+Round brackets around the numerator or denominator are dropped, so `(a+b)/(c+d)` needs no brackets
+in the result. `frac(a, b)` is the explicit form.
+
+<table>
+  <thead><tr><th>Write</th><th>Shown</th></tr></thead>
+  <tbody>
+    <tr><td><code>1/2</code></td><td><lk-math expression="1/2"></lk-math></td></tr>
+    <tr><td><code>(a+b)/(c+d)</code></td><td><lk-math expression="(a+b)/(c+d)"></lk-math></td></tr>
+    <tr><td><code>3x/2</code></td><td><lk-math expression="3x/2"></lk-math></td></tr>
+    <tr><td><code>n(n+1)(2n+1)/6</code></td><td><lk-math expression="n(n+1)(2n+1)/6"></lk-math></td></tr>
+    <tr><td><code>-b/2a</code></td><td><lk-math expression="-b/2a"></lk-math></td></tr>
+    <tr><td><code>1/2x</code></td><td><lk-math expression="1/2x"></lk-math></td></tr>
+    <tr><td><code>1/2 x</code></td><td><lk-math expression="1/2 x"></lk-math></td></tr>
+    <tr><td><code>E = 1/2 m v^2</code></td><td><lk-math expression="E = 1/2 m v^2"></lk-math></td></tr>
+    <tr><td><code>Delta s / Delta t</code></td><td><lk-math expression="Delta s / Delta t"></lk-math></td></tr>
+    <tr><td><code>a/b c</code></td><td><lk-math expression="a/b c"></lk-math></td></tr>
+    <tr><td><code>x^2/2</code></td><td><lk-math expression="x^2/2"></lk-math></td></tr>
+    <tr><td><code>frac(a+1, b+1)</code></td><td><lk-math expression="frac(a+1, b+1)"></lk-math></td></tr>
+  </tbody>
+</table>
+
+## Powers and subscripts
+
+A `^` or `_` applies to the **next atom only**: a number, a letter, or something in brackets. `0.5x^2` is 0.5 times x², and `x^2y` is x² times y. Use brackets for more: `x^(n+1)`, `a_(ij)`. A sign is allowed: `x^-1`.
+
+<table>
+  <thead><tr><th>Write</th><th>Shown</th></tr></thead>
+  <tbody>
+    <tr><td><code>x^2</code></td><td><lk-math expression="x^2"></lk-math></td></tr>
+    <tr><td><code>x_1</code></td><td><lk-math expression="x_1"></lk-math></td></tr>
+    <tr><td><code>x_1^2</code></td><td><lk-math expression="x_1^2"></lk-math></td></tr>
+    <tr><td><code>x^(n+1)</code></td><td><lk-math expression="x^(n+1)"></lk-math></td></tr>
+    <tr><td><code>x^-1</code></td><td><lk-math expression="x^-1"></lk-math></td></tr>
+    <tr><td><code>e^-x</code></td><td><lk-math expression="e^-x"></lk-math></td></tr>
+    <tr><td><code>a_(i,j)</code></td><td><lk-math expression="a_(i,j)"></lk-math></td></tr>
+    <tr><td><code>x^2y</code></td><td><lk-math expression="x^2y"></lk-math></td></tr>
+    <tr><td><code>x_ij</code></td><td><lk-math expression="x_ij"></lk-math></td></tr>
+    <tr><td><code>x_(ij)</code></td><td><lk-math expression="x_(ij)"></lk-math></td></tr>
+    <tr><td><code>(x+1)^2</code></td><td><lk-math expression="(x+1)^2"></lk-math></td></tr>
+  </tbody>
+</table>
+
+## Roots and absolute values
+
+`sqrt` and `abs` take brackets, or a single atom. `root(n, x)` takes the index first. A bar on each side, `|x|`, is an absolute value too.
+
+<table>
+  <thead><tr><th>Write</th><th>Shown</th></tr></thead>
+  <tbody>
+    <tr><td><code>sqrt(x)</code></td><td><lk-math expression="sqrt(x)"></lk-math></td></tr>
+    <tr><td><code>sqrt x</code></td><td><lk-math expression="sqrt x"></lk-math></td></tr>
+    <tr><td><code>sqrt(x+1)</code></td><td><lk-math expression="sqrt(x+1)"></lk-math></td></tr>
+    <tr><td><code>root(3, x)</code></td><td><lk-math expression="root(3, x)"></lk-math></td></tr>
+    <tr><td><code>|x - 1|</code></td><td><lk-math expression="|x - 1|"></lk-math></td></tr>
+    <tr><td><code>abs(x)</code></td><td><lk-math expression="abs(x)"></lk-math></td></tr>
+    <tr><td><code>|a|/|b|</code></td><td><lk-math expression="|a|/|b|"></lk-math></td></tr>
+  </tbody>
+</table>
+
+## Functions
+
+Function names are set upright. The argument can follow in brackets, or directly for a single factor: `sin x`. Write `sin(2x)` for anything longer. The names are `sin cos tan cot sec csc arcsin arccos arctan sinh cosh tanh log ln lg exp min max gcd lcm det`.
+
+<table>
+  <thead><tr><th>Write</th><th>Shown</th></tr></thead>
+  <tbody>
+    <tr><td><code>sin(x)</code></td><td><lk-math expression="sin(x)"></lk-math></td></tr>
+    <tr><td><code>sin x</code></td><td><lk-math expression="sin x"></lk-math></td></tr>
+    <tr><td><code>sin^2(x)</code></td><td><lk-math expression="sin^2(x)"></lk-math></td></tr>
+    <tr><td><code>log_2(x)</code></td><td><lk-math expression="log_2(x)"></lk-math></td></tr>
+    <tr><td><code>ln x</code></td><td><lk-math expression="ln x"></lk-math></td></tr>
+    <tr><td><code>arcsin(x)</code></td><td><lk-math expression="arcsin(x)"></lk-math></td></tr>
+    <tr><td><code>max(a, b)</code></td><td><lk-math expression="max(a, b)"></lk-math></td></tr>
+    <tr><td><code>f(x, y)</code></td><td><lk-math expression="f(x, y)"></lk-math></td></tr>
+    <tr><td><code>f'(x)</code></td><td><lk-math expression="f&#x27;(x)"></lk-math></td></tr>
+    <tr><td><code>f_1(x)</code></td><td><lk-math expression="f_1(x)"></lk-math></td></tr>
+  </tbody>
+</table>
+
+## Letters, greek letters and constants
+
+A single letter is a variable and is set in italics. Greek letters are written as their names:
+lower case (`alpha`) or capitalised (`Omega`) for the capital. `inf` is ∞.
+
+<table>
+  <thead><tr><th>Write</th><th>Shown</th></tr></thead>
+  <tbody>
+    <tr><td><code>alpha + beta = gamma</code></td><td><lk-math expression="alpha + beta = gamma"></lk-math></td></tr>
+    <tr><td><code>omega = 2 pi f</code></td><td><lk-math expression="omega = 2 pi f"></lk-math></td></tr>
+    <tr><td><code>Delta s</code></td><td><lk-math expression="Delta s"></lk-math></td></tr>
+    <tr><td><code>theta</code></td><td><lk-math expression="theta"></lk-math></td></tr>
+    <tr><td><code>Sigma</code></td><td><lk-math expression="Sigma"></lk-math></td></tr>
+    <tr><td><code>x -&gt; inf</code></td><td><lk-math expression="x -&gt; inf"></lk-math></td></tr>
+  </tbody>
+</table>
+
+<table>
+<thead><tr><th>Mind the words</th></tr></thead>
+<tbody><tr><td>
+
+Letters are matched against the known words first, from the left. So `xi` is ξ and `pi` is π,
+and `sinx` is sin x. To multiply the letters x and i, separate them: `x i`, `x*i`, or write the
+subscript `x_i`.
+
+</td></tr></tbody>
+</table>
+
+## Brackets and lists
+
+Round, square and curly brackets stretch to fit what is inside. Mixed pairs make intervals. Commas make lists.
+
+<table>
+  <thead><tr><th>Write</th><th>Shown</th></tr></thead>
+  <tbody>
+    <tr><td><code>(x + 1)(x - 1)</code></td><td><lk-math expression="(x + 1)(x - 1)"></lk-math></td></tr>
+    <tr><td><code>[0, 1)</code></td><td><lk-math expression="[0, 1)"></lk-math></td></tr>
+    <tr><td><code>(0, 1]</code></td><td><lk-math expression="(0, 1]"></lk-math></td></tr>
+    <tr><td><code>x = 1, y = 2</code></td><td><lk-math expression="x = 1, y = 2"></lk-math></td></tr>
+    <tr><td><code>f(x) = (x+1)/(x-1)</code></td><td><lk-math expression="f(x) = (x+1)/(x-1)"></lk-math></td></tr>
+  </tbody>
+</table>
+
+Curly brackets work the same way: `{1, 2, 3}`.
+
+
+## Sums, products, integrals and limits
+
+Limits go in brackets after the name, with `..` between lower and upper: `sum(i=1..n)`. They can also be written `sum_(i=1)^n`. The body is the next term, so write `sum(i=1..n) (i+1)` for a sum inside. An integral runs up to its `dx`.
+
+<table>
+  <thead><tr><th>Write</th><th>Shown</th></tr></thead>
+  <tbody>
+    <tr><td><code>sum(i=1..n) i^2</code></td><td><lk-math expression="sum(i=1..n) i^2"></lk-math></td></tr>
+    <tr><td><code>prod(i=1..n) i</code></td><td><lk-math expression="prod(i=1..n) i"></lk-math></td></tr>
+    <tr><td><code>sum_(i=1)^n i</code></td><td><lk-math expression="sum_(i=1)^n i"></lk-math></td></tr>
+    <tr><td><code>int(0..1) x^2 dx</code></td><td><lk-math expression="int(0..1) x^2 dx"></lk-math></td></tr>
+    <tr><td><code>int x dx</code></td><td><lk-math expression="int x dx"></lk-math></td></tr>
+    <tr><td><code>int (x+1) dx</code></td><td><lk-math expression="int (x+1) dx"></lk-math></td></tr>
+    <tr><td><code>lim(x-&gt;0) sin(x)/x</code></td><td><lk-math expression="lim(x-&gt;0) sin(x)/x"></lk-math></td></tr>
+    <tr><td><code>lim(n-&gt;inf) (1 + 1/n)^n</code></td><td><lk-math expression="lim(n-&gt;inf) (1 + 1/n)^n"></lk-math></td></tr>
+  </tbody>
+</table>
+
+Round brackets directly after `sum`, `prod` or `int` count as limits only if they contain `..`.
+Otherwise they belong to the body: `int (x+1) dx`.
+
+
+## Vectors, binomials and matrices
+
+In a matrix, commas separate the cells of a row and semicolons separate the rows. Rows must have the same length.
+
+<table>
+  <thead><tr><th>Write</th><th>Shown</th></tr></thead>
+  <tbody>
+    <tr><td><code>vec(F)</code></td><td><lk-math expression="vec(F)"></lk-math></td></tr>
+    <tr><td><code>binom(n, k)</code></td><td><lk-math expression="binom(n, k)"></lk-math></td></tr>
+    <tr><td><code>mat(1, 2; 3, 4)</code></td><td><lk-math expression="mat(1, 2; 3, 4)"></lk-math></td></tr>
+    <tr><td><code>mat[a, b; c, d]</code></td><td><lk-math expression="mat[a, b; c, d]"></lk-math></td></tr>
+    <tr><td><code>det(mat(1, 2; 3, 4))</code></td><td><lk-math expression="det(mat(1, 2; 3, 4))"></lk-math></td></tr>
+    <tr><td><code>mat(1; 2; 3)</code></td><td><lk-math expression="mat(1; 2; 3)"></lk-math></td></tr>
+  </tbody>
+</table>
+
+## Factorials, primes, degrees and percent
+
+
+
+<table>
+  <thead><tr><th>Write</th><th>Shown</th></tr></thead>
+  <tbody>
+    <tr><td><code>n!</code></td><td><lk-math expression="n!"></lk-math></td></tr>
+    <tr><td><code>(n+1)!</code></td><td><lk-math expression="(n+1)!"></lk-math></td></tr>
+    <tr><td><code>f'</code></td><td><lk-math expression="f&#x27;"></lk-math></td></tr>
+    <tr><td><code>90°</code></td><td><lk-math expression="90°"></lk-math></td></tr>
+    <tr><td><code>50%</code></td><td><lk-math expression="50%"></lk-math></td></tr>
+  </tbody>
+</table>
+
+## When a formula can't be read
+
+It is shown as typed, with the reason as a tooltip, and the console warns with the position. A few
+typos are caught on purpose rather than guessed at:
+
+<table>
+  <thead><tr><th>Write</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td><code>2 3</code></td><td><lk-math expression="2 3"></lk-math></td></tr>
+    <tr><td><code>x^2^3</code></td><td><lk-math expression="x^2^3"></lk-math></td></tr>
+    <tr><td><code>x_1_2</code></td><td><lk-math expression="x_1_2"></lk-math></td></tr>
+    <tr><td><code>mat(1, 2; 3)</code></td><td><lk-math expression="mat(1, 2; 3)"></lk-math></td></tr>
+    <tr><td><code>(x + 1</code></td><td><lk-math expression="(x + 1"></lk-math></td></tr>
+    <tr><td><code>x @ y</code></td><td><lk-math expression="x @ y"></lk-math></td></tr>
+  </tbody>
+</table>
+
+## Spoken form
+
+Assistive technology reads a spoken version of the formula, not the symbols: "f of x equals x squared
+over 2". It follows the page's `lang` (English and German so far; other languages get English), or
+`locale` if you set it, and `label` replaces it altogether.
+
+- A phrase is closed with a cue where something follows that it could swallow: "the square root of 2,
+  end root, over 2". There is no cue where nothing does.
+- A letter directly followed by brackets is a function if it is `f g h F G H`, a greek letter, has
+  several arguments, or carries a subscript or prime: `f(x)` is "f of x", but `a(b+c)` is "a times ...".
+- A decimal point is read as a comma in German: `0.5` is "0,5".
