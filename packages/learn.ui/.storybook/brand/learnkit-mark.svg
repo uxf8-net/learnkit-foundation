@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 32" width="150" height="32"
-     fill="currentColor" role="img">
+     role="img">
   <title>LearnKit uxf8/learn.ui</title>
+  <style>text{fill:#000}@media (prefers-color-scheme:dark){text{fill:#fff}}</style>
   <rect width="32" height="32" fill="#000"/>
-  <path transform="translate(6 6) scale(.625)" fill="#fff"
+  <path transform="translate(6 6) scale(.625)" fill="#ffe27a"
         d="M0 0h9v23h23v9H0zM20 6a6 6 0 1 0 12 0a6 6 0 1 0-12 0z"/>
   <text x="41" y="26"
         font-family="'Courier New', Courier, monospace"
