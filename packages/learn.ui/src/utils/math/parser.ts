@@ -6,8 +6,9 @@
 //   relation     additive (RELATION additive)*                   a = b, x -> 0
 //   additive     signed(multiplicative) (('+'|'-'|'+-'|'-+') signed(multiplicative))*
 //   multiplic.   signed(implicit) (('·'|'×'|'÷'|'mod'|' / ') signed(implicit))*
-//   implicit     quotient quotient*                              2ab, 3(x+1), 1/2 x
-//   quotient     factor ('/' factor)*                            a/b
+//   implicit     quotient quotient*                              2 pi r, 1/2 m v^2
+//   quotient     cluster ('/' cluster)*                          a/b, 3x/2
+//   cluster      factor factor*   (no space between them)        2ab, 3(x+1), n(n+1)
 //   factor       primary (('^'|'_') script | POSTFIX | call)*    x^2, a_n, n!, f(x)
 //   primary      number, letter, group, |x|, function, command
 //
@@ -15,10 +16,11 @@
 //
 // - `^` and `_` bind to the next atom only: `0.5x^2` is 0.5·x², and `x^2y` is x²·y. A bracketed
 //   script is unwrapped: `x^(n+1)`. A sign is allowed: `x^-1`.
-// - A `/` without spaces binds tighter than writing things next to each other, so `1/2x` is
-//   (1/2)·x and `3x/2` is 3·(x/2). A `/` with a space on both sides divides everything written
-//   next to each other on either side: `Delta s / Delta t` is Δs over Δt, `1 / 2x` is 1 over 2x.
-//   Brackets work in both: `(3x)/2`. A fraction drops the round brackets around its operands.
+// - Spaces group, like they do on paper. A `/` without spaces divides the factors written together
+//   on each side: `3x/2` and `n(n+1)(2n+1)/6` are fully stacked, `-b/2a` is -b over 2a. Factors
+//   separated by a space are separate: `1/2 m v^2` is (1/2)·m·v². A `/` with a space on both
+//   sides divides everything written next to each other: `Delta s / Delta t` is Δs over Δt.
+//   Brackets work in all of them: `(a+b)/c`, where the round brackets around an operand are dropped.
 //
 // Anything it can't read throws a MathSyntaxError naming the position.
 
@@ -247,10 +249,15 @@ class Parser {
     return parse();
   }
 
-  /** Factors written next to each other: `2ab`, `3(x+1)`, `1/2 x`. */
+  /** Clusters written next to each other, with spaces between: `2 pi r`, `1/2 m v^2`. */
   private parseImplicit(): MathNode {
-    const factors = [this.parseQuotient()];
-    while (this.canStartFactor(this.peek())) {
+    const factors: MathNode[] = [];
+    const add = (node: MathNode) => {
+      if (node.type === 'product') factors.push(...node.factors);
+      else factors.push(node);
+    };
+    add(this.parseQuotient());
+    while (!this.differential && this.canStartFactor(this.peek())) {
       if (this.takeDifferential()) break;
       // "2 3" is a typo for something, and rendering it as is would hide that.
       if (this.tokens[this.pos - 1]?.type === 'number' && this.peek().type === 'number') {
@@ -259,17 +266,32 @@ class Parser {
           this.peek().start,
         );
       }
-      factors.push(this.parseQuotient());
+      add(this.parseQuotient());
+    }
+    const [only] = factors;
+    return factors.length === 1 && only ? only : { type: 'product', factors };
+  }
+
+  /** Factors with no space between them: `3x`, `2(x+1)`, `n(n+1)(2n+1)`. */
+  private parseCluster(): MathNode {
+    const factors = [this.parseFactor()];
+    while (
+      !this.differential &&
+      this.canStartFactor(this.peek()) &&
+      this.peek().start === this.previousEnd()
+    ) {
+      if (this.takeDifferential()) break;
+      factors.push(this.parseFactor());
     }
     const [only] = factors;
     return factors.length === 1 && only ? only : { type: 'product', factors };
   }
 
   private parseQuotient(): MathNode {
-    let left = this.parseFactor();
+    let left = this.parseCluster();
     while (this.isOperator(this.peek(), '/') && !this.isSpacedSlash(this.peek())) {
       this.next();
-      const right = this.parseFactor();
+      const right = this.parseCluster();
       left = {
         type: 'fraction',
         numerator: Parser.unwrap(left),
