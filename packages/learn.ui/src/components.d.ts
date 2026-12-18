@@ -7,8 +7,10 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { Span } from "./components/lk-grid-item/lk-grid-item";
 import { Level, Size } from "./components/lk-heading/lk-heading";
+import { MathLocale } from "./utils/math/locales";
 export { Span } from "./components/lk-grid-item/lk-grid-item";
 export { Level, Size } from "./components/lk-heading/lk-heading";
+export { MathLocale } from "./utils/math/locales";
 export namespace Components {
     /**
      * A button for triggering actions or submitting forms.
@@ -363,6 +365,36 @@ export namespace Components {
           * @default ''
          */
         "value": string;
+    }
+    /**
+     * A mathematical expression, typeset from a plain-text formula such as `f(x) = 0.5x^2 + 2x - 1/2`.
+     * The formula is drawn as MathML, which every current browser renders natively, so there is nothing
+     * to load. Assistive technology gets a spoken form of the same formula ("f of x equals ...") in the
+     * language of the page; set `label` to replace it with your own wording.
+     * An expression that can't be read is shown as typed, in a monospace font, and a warning naming the
+     * position goes to the console. Text inside the element is hidden once the component has loaded, so
+     * it can hold the same formula as a fallback for before then. The syntax is described on the
+     * "Components / Math syntax" page.
+     */
+    interface LkMath {
+        /**
+          * `inline` sits in running text; `block` is an equation on its own line, centered, with larger fractions and sum limits above and below.
+          * @default 'inline'
+         */
+        "display": 'inline' | 'block';
+        /**
+          * The formula in plain text, for example `x = (-b +- sqrt(b^2 - 4ac)) / (2a)`.
+          * @default ''
+         */
+        "expression": string;
+        /**
+          * Replaces the generated spoken form as the accessible name of the formula.
+         */
+        "label"?: string;
+        /**
+          * Language of the spoken form. Defaults to the `lang` of the closest element that has one, up to the document's; languages without a spoken form use English. It is read when the formula renders, so set it explicitly if `lang` changes later.
+         */
+        "locale"?: MathLocale;
     }
     /**
      * A paragraph of text with a consistent line length and vertical rhythm.
@@ -815,6 +847,22 @@ declare global {
         new (): HTMLLkInputElement;
     };
     /**
+     * A mathematical expression, typeset from a plain-text formula such as `f(x) = 0.5x^2 + 2x - 1/2`.
+     * The formula is drawn as MathML, which every current browser renders natively, so there is nothing
+     * to load. Assistive technology gets a spoken form of the same formula ("f of x equals ...") in the
+     * language of the page; set `label` to replace it with your own wording.
+     * An expression that can't be read is shown as typed, in a monospace font, and a warning naming the
+     * position goes to the console. Text inside the element is hidden once the component has loaded, so
+     * it can hold the same formula as a fallback for before then. The syntax is described on the
+     * "Components / Math syntax" page.
+     */
+    interface HTMLLkMathElement extends Components.LkMath, HTMLStencilElement {
+    }
+    var HTMLLkMathElement: {
+        prototype: HTMLLkMathElement;
+        new (): HTMLLkMathElement;
+    };
+    /**
      * A paragraph of text with a consistent line length and vertical rhythm.
      * Renders a native `<p>`. Consecutive paragraphs are separated by one spacing step, and the last
      * one has no trailing margin. Override the line length with `--lk-paragraph-measure`.
@@ -919,6 +967,7 @@ declare global {
         "lk-grid-item": HTMLLkGridItemElement;
         "lk-heading": HTMLLkHeadingElement;
         "lk-input": HTMLLkInputElement;
+        "lk-math": HTMLLkMathElement;
         "lk-paragraph": HTMLLkParagraphElement;
         "lk-radio": HTMLLkRadioElement;
         "lk-radio-group": HTMLLkRadioGroupElement;
@@ -1297,6 +1346,36 @@ declare namespace LocalJSX {
           * @default ''
          */
         "value"?: string;
+    }
+    /**
+     * A mathematical expression, typeset from a plain-text formula such as `f(x) = 0.5x^2 + 2x - 1/2`.
+     * The formula is drawn as MathML, which every current browser renders natively, so there is nothing
+     * to load. Assistive technology gets a spoken form of the same formula ("f of x equals ...") in the
+     * language of the page; set `label` to replace it with your own wording.
+     * An expression that can't be read is shown as typed, in a monospace font, and a warning naming the
+     * position goes to the console. Text inside the element is hidden once the component has loaded, so
+     * it can hold the same formula as a fallback for before then. The syntax is described on the
+     * "Components / Math syntax" page.
+     */
+    interface LkMath {
+        /**
+          * `inline` sits in running text; `block` is an equation on its own line, centered, with larger fractions and sum limits above and below.
+          * @default 'inline'
+         */
+        "display"?: 'inline' | 'block';
+        /**
+          * The formula in plain text, for example `x = (-b +- sqrt(b^2 - 4ac)) / (2a)`.
+          * @default ''
+         */
+        "expression"?: string;
+        /**
+          * Replaces the generated spoken form as the accessible name of the formula.
+         */
+        "label"?: string;
+        /**
+          * Language of the spoken form. Defaults to the `lang` of the closest element that has one, up to the document's; languages without a spoken form use English. It is read when the formula renders, so set it explicitly if `lang` changes later.
+         */
+        "locale"?: MathLocale;
     }
     /**
      * A paragraph of text with a consistent line length and vertical rhythm.
@@ -1712,6 +1791,12 @@ declare namespace LocalJSX {
         "maxlength": number;
         "pattern": string;
     }
+    interface LkMathAttributes {
+        "expression": string;
+        "display": 'inline' | 'block';
+        "locale": MathLocale;
+        "label": string;
+    }
     interface LkParagraphAttributes {
         "variant": 'body' | 'lead' | 'small';
     }
@@ -1786,6 +1871,7 @@ declare namespace LocalJSX {
         "lk-grid-item": Omit<LkGridItem, keyof LkGridItemAttributes> & { [K in keyof LkGridItem & keyof LkGridItemAttributes]?: LkGridItem[K] } & { [K in keyof LkGridItem & keyof LkGridItemAttributes as `attr:${K}`]?: LkGridItemAttributes[K] } & { [K in keyof LkGridItem & keyof LkGridItemAttributes as `prop:${K}`]?: LkGridItem[K] };
         "lk-heading": Omit<LkHeading, keyof LkHeadingAttributes> & { [K in keyof LkHeading & keyof LkHeadingAttributes]?: LkHeading[K] } & { [K in keyof LkHeading & keyof LkHeadingAttributes as `attr:${K}`]?: LkHeadingAttributes[K] } & { [K in keyof LkHeading & keyof LkHeadingAttributes as `prop:${K}`]?: LkHeading[K] };
         "lk-input": Omit<LkInput, keyof LkInputAttributes> & { [K in keyof LkInput & keyof LkInputAttributes]?: LkInput[K] } & { [K in keyof LkInput & keyof LkInputAttributes as `attr:${K}`]?: LkInputAttributes[K] } & { [K in keyof LkInput & keyof LkInputAttributes as `prop:${K}`]?: LkInput[K] };
+        "lk-math": Omit<LkMath, keyof LkMathAttributes> & { [K in keyof LkMath & keyof LkMathAttributes]?: LkMath[K] } & { [K in keyof LkMath & keyof LkMathAttributes as `attr:${K}`]?: LkMathAttributes[K] } & { [K in keyof LkMath & keyof LkMathAttributes as `prop:${K}`]?: LkMath[K] };
         "lk-paragraph": Omit<LkParagraph, keyof LkParagraphAttributes> & { [K in keyof LkParagraph & keyof LkParagraphAttributes]?: LkParagraph[K] } & { [K in keyof LkParagraph & keyof LkParagraphAttributes as `attr:${K}`]?: LkParagraphAttributes[K] } & { [K in keyof LkParagraph & keyof LkParagraphAttributes as `prop:${K}`]?: LkParagraph[K] };
         "lk-radio": Omit<LkRadio, keyof LkRadioAttributes> & { [K in keyof LkRadio & keyof LkRadioAttributes]?: LkRadio[K] } & { [K in keyof LkRadio & keyof LkRadioAttributes as `attr:${K}`]?: LkRadioAttributes[K] } & { [K in keyof LkRadio & keyof LkRadioAttributes as `prop:${K}`]?: LkRadio[K] };
         "lk-radio-group": Omit<LkRadioGroup, keyof LkRadioGroupAttributes> & { [K in keyof LkRadioGroup & keyof LkRadioGroupAttributes]?: LkRadioGroup[K] } & { [K in keyof LkRadioGroup & keyof LkRadioGroupAttributes as `attr:${K}`]?: LkRadioGroupAttributes[K] } & { [K in keyof LkRadioGroup & keyof LkRadioGroupAttributes as `prop:${K}`]?: LkRadioGroup[K] };
@@ -1874,6 +1960,17 @@ declare module "@stencil/core" {
              * from the host (the native one doesn't cross the shadow boundary) with the new value as `detail`.
              */
             "lk-input": LocalJSX.IntrinsicElements["lk-input"] & JSXBase.HTMLAttributes<HTMLLkInputElement>;
+            /**
+             * A mathematical expression, typeset from a plain-text formula such as `f(x) = 0.5x^2 + 2x - 1/2`.
+             * The formula is drawn as MathML, which every current browser renders natively, so there is nothing
+             * to load. Assistive technology gets a spoken form of the same formula ("f of x equals ...") in the
+             * language of the page; set `label` to replace it with your own wording.
+             * An expression that can't be read is shown as typed, in a monospace font, and a warning naming the
+             * position goes to the console. Text inside the element is hidden once the component has loaded, so
+             * it can hold the same formula as a fallback for before then. The syntax is described on the
+             * "Components / Math syntax" page.
+             */
+            "lk-math": LocalJSX.IntrinsicElements["lk-math"] & JSXBase.HTMLAttributes<HTMLLkMathElement>;
             /**
              * A paragraph of text with a consistent line length and vertical rhythm.
              * Renders a native `<p>`. Consecutive paragraphs are separated by one spacing step, and the last
