@@ -1,4 +1,11 @@
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import type { StorybookConfig } from '@storybook/web-components-vite';
+
+// The coverage report is a build artifact (gitignored): it exists after `pnpm test:coverage`, not on a
+// fresh checkout such as CI. Storybook fails on a static directory that is missing, so serve it only when
+// it is there.
+const coverage = resolve(import.meta.dirname, '../coverage');
 
 const config: StorybookConfig = {
   framework: '@storybook/web-components-vite',
@@ -7,10 +14,10 @@ const config: StorybookConfig = {
   // through Vite does not work, because the loader fetches its *.entry.js chunks at runtime.
   staticDirs: [
     { from: '../dist/learn-ui', to: '/learn-ui' },
-    // The uxf8 logo for the sidebar (see manager.ts).
+    // The LearnKit logo for the sidebar and the tab icon (see manager.ts, manager-head.html).
     { from: './brand', to: '/brand' },
-    // The vitest coverage report
-    { from: '../coverage', to: '/coverage' },
+    // The vitest coverage report, when there is one.
+    ...(existsSync(coverage) ? [{ from: coverage, to: '/coverage' }] : []),
   ],
   // The web-components preset turns the docgen server on, which makes the Code panel show a story's source
   // (`{ args: { … } }`) instead of its rendered markup. Off: the Code panel shows the web-component usage.
