@@ -3,8 +3,11 @@
   <title>LearnKit uxf8/learn.ui</title>
   <style>text{fill:#000}@media (prefers-color-scheme:dark){text{fill:#fff}}</style>
   <rect width="32" height="32" fill="#000"/>
-  <path transform="translate(6 6) scale(.625)" fill="#ffe27a"
-        d="M0 0h9v23h23v9H0zM20 6a6 6 0 1 0 12 0a6 6 0 1 0-12 0z"/>
+  <g transform="translate(6 6) scale(.625)" fill="#ffe27a">
+    <path d="M4.5 4.5v23h23" fill="none" stroke="#ffe27a" stroke-width="9"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="26" cy="6" r="6"/>
+  </g>
   <text x="41" y="26"
         font-family="'Courier New', Courier, monospace"
         font-size="13" font-weight="700" textLength="100" lengthAdjust="spacing">uxf8/learn.ui</text>
