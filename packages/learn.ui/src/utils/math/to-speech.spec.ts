@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { LEXICONS, MATH_LOCALES } from './locales';
 import { parse } from './parser';
-import { LEXICONS, MATH_LOCALES } from './speech-locales';
 import { toSpeech } from './to-speech';
 import { FUNCTIONS, GREEK_LETTERS } from './tokenizer';
 

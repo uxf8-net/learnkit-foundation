@@ -11,10 +11,10 @@
 // A relation ends both of its sides, so `|x| <= 2` needs no cue after the bars. A comma, a closing
 // bracket or an "of" does the same.
 //
-// All words come from speech-locales.ts.
+// All words come from locales/.
 
 import type { CallNode, FunctionNode, MathNode } from './ast';
-import { LEXICONS, type Lexicon, type MathLocale } from './speech-locales';
+import { LEXICONS, type Lexicon, type MathLocale } from './locales';
 
 /**
  * Letters that, written with a bracket right after them, are taken to be functions: `f(x)`.
