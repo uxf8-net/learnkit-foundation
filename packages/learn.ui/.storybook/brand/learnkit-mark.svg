@@ -2,12 +2,91 @@
      role="img">
   <title>LearnKit uxf8/learn.ui</title>
   <style>text{fill:#000}@media (prefers-color-scheme:dark){text{fill:#fff}}</style>
-  <path fill="#000"
-        d="M32 16 32 20.22 31.98 21.56 31.96 22.54 31.93 23.34 31.9 24.01 31.85 24.61 31.8 25.15 31.74 25.64 31.67 26.09 31.59 26.51 31.5 26.9 31.41 27.26 31.3 27.6 31.19 27.92 31.06 28.22 30.93 28.51 30.79 28.78 30.64 29.04 30.48 29.28 30.3 29.51 30.12 29.72 29.93 29.93 29.72 30.12 29.51 30.3 29.28 30.48 29.04 30.64 28.78 30.79 28.51 30.93 28.22 31.06 27.92 31.19 27.6 31.3 27.26 31.41 26.9 31.5 26.51 31.59 26.09 31.67 25.64 31.74 25.15 31.8 24.61 31.85 24.01 31.9 23.34 31.93 22.54 31.96 21.56 31.98 20.22 32 16 32 11.78 32 10.44 31.98 9.46 31.96 8.66 31.93 7.99 31.9 7.39 31.85 6.85 31.8 6.36 31.74 5.91 31.67 5.49 31.59 5.1 31.5 4.74 31.41 4.4 31.3 4.08 31.19 3.78 31.06 3.49 30.93 3.22 30.79 2.96 30.64 2.72 30.48 2.49 30.3 2.28 30.12 2.07 29.93 1.88 29.72 1.7 29.51 1.52 29.28 1.36 29.04 1.21 28.78 1.07 28.51 0.94 28.22 0.81 27.92 0.7 27.6 0.59 27.26 0.5 26.9 0.41 26.51 0.33 26.09 0.26 25.64 0.2 25.15 0.15 24.61 0.1 24.01 0.07 23.34 0.04 22.54 0.02 21.56 0 20.22 0 16 0 11.78 0.02 10.44 0.04 9.46 0.07 8.66 0.1 7.99 0.15 7.39 0.2 6.85 0.26 6.36 0.33 5.91 0.41 5.49 0.5 5.1 0.59 4.74 0.7 4.4 0.81 4.08 0.94 3.78 1.07 3.49 1.21 3.22 1.36 2.96 1.52 2.72 1.7 2.49 1.88 2.28 2.07 2.07 2.28 1.88 2.49 1.7 2.72 1.52 2.96 1.36 3.22 1.21 3.49 1.07 3.78 0.94 4.08 0.81 4.4 0.7 4.74 0.59 5.1 0.5 5.49 0.41 5.91 0.33 6.36 0.26 6.85 0.2 7.39 0.15 7.99 0.1 8.66 0.07 9.46 0.04 10.44 0.02 11.78 0 16 0 20.22 0 21.56 0.02 22.54 0.04 23.34 0.07 24.01 0.1 24.61 0.15 25.15 0.2 25.64 0.26 26.09 0.33 26.51 0.41 26.9 0.5 27.26 0.59 27.6 0.7 27.92 0.81 28.22 0.94 28.51 1.07 28.78 1.21 29.04 1.36 29.28 1.52 29.51 1.7 29.72 1.88 29.93 2.07 30.12 2.28 30.3 2.49 30.48 2.72 30.64 2.96 30.79 3.22 30.93 3.49 31.06 3.78 31.19 4.08 31.3 4.4 31.41 4.74 31.5 5.1 31.59 5.49 31.67 5.91 31.74 6.36 31.8 6.85 31.85 7.39 31.9 7.99 31.93 8.66 31.96 9.46 31.98 10.44 32 11.78z"/>
-  <g transform="translate(6 6) scale(.625)" fill="#ffe27a">
-    <path d="M4.5 4.5v23h23" fill="none" stroke="#ffe27a" stroke-width="9"
-          stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="26" cy="6" r="6"/>
+  <defs>
+    <clipPath id="squircle"><path d="M32 16 32 20.22 31.98 21.56 31.96 22.54 31.93 23.34 31.9 24.01 31.85 24.61 31.8 25.15 31.74 25.64 31.67 26.09 31.59 26.51 31.5 26.9 31.41 27.26 31.3 27.6 31.19 27.92 31.06 28.22 30.93 28.51 30.79 28.78 30.64 29.04 30.48 29.28 30.3 29.51 30.12 29.72 29.93 29.93 29.72 30.12 29.51 30.3 29.28 30.48 29.04 30.64 28.78 30.79 28.51 30.93 28.22 31.06 27.92 31.19 27.6 31.3 27.26 31.41 26.9 31.5 26.51 31.59 26.09 31.67 25.64 31.74 25.15 31.8 24.61 31.85 24.01 31.9 23.34 31.93 22.54 31.96 21.56 31.98 20.22 32 16 32 11.78 32 10.44 31.98 9.46 31.96 8.66 31.93 7.99 31.9 7.39 31.85 6.85 31.8 6.36 31.74 5.91 31.67 5.49 31.59 5.1 31.5 4.74 31.41 4.4 31.3 4.08 31.19 3.78 31.06 3.49 30.93 3.22 30.79 2.96 30.64 2.72 30.48 2.49 30.3 2.28 30.12 2.07 29.93 1.88 29.72 1.7 29.51 1.52 29.28 1.36 29.04 1.21 28.78 1.07 28.51 0.94 28.22 0.81 27.92 0.7 27.6 0.59 27.26 0.5 26.9 0.41 26.51 0.33 26.09 0.26 25.64 0.2 25.15 0.15 24.61 0.1 24.01 0.07 23.34 0.04 22.54 0.02 21.56 0 20.22 0 16 0 11.78 0.02 10.44 0.04 9.46 0.07 8.66 0.1 7.99 0.15 7.39 0.2 6.85 0.26 6.36 0.33 5.91 0.41 5.49 0.5 5.1 0.59 4.74 0.7 4.4 0.81 4.08 0.94 3.78 1.07 3.49 1.21 3.22 1.36 2.96 1.52 2.72 1.7 2.49 1.88 2.28 2.07 2.07 2.28 1.88 2.49 1.7 2.72 1.52 2.96 1.36 3.22 1.21 3.49 1.07 3.78 0.94 4.08 0.81 4.4 0.7 4.74 0.59 5.1 0.5 5.49 0.41 5.91 0.33 6.36 0.26 6.85 0.2 7.39 0.15 7.99 0.1 8.66 0.07 9.46 0.04 10.44 0.02 11.78 0 16 0 20.22 0 21.56 0.02 22.54 0.04 23.34 0.07 24.01 0.1 24.61 0.15 25.15 0.2 25.64 0.26 26.09 0.33 26.51 0.41 26.9 0.5 27.26 0.59 27.6 0.7 27.92 0.81 28.22 0.94 28.51 1.07 28.78 1.21 29.04 1.36 29.28 1.52 29.51 1.7 29.72 1.88 29.93 2.07 30.12 2.28 30.3 2.49 30.48 2.72 30.64 2.96 30.79 3.22 30.93 3.49 31.06 3.78 31.19 4.08 31.3 4.4 31.41 4.74 31.5 5.1 31.59 5.49 31.67 5.91 31.74 6.36 31.8 6.85 31.85 7.39 31.9 7.99 31.93 8.66 31.96 9.46 31.98 10.44 32 11.78z"/></clipPath>
+      <linearGradient id="background" x2=".8" y2="1">
+        <stop stop-color="#363a40"/>
+        <stop offset=".48" stop-color="#191c21"/>
+        <stop offset="1" stop-color="#090b0f"/>
+      </linearGradient>
+      <radialGradient id="ambient" cx=".19" cy=".06" r=".98">
+        <stop stop-color="#b9c9df" stop-opacity=".19"/>
+        <stop offset=".6" stop-color="#8894ab" stop-opacity=".025"/>
+        <stop offset="1" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="bounce" cx=".85" cy="1" r=".8">
+        <stop stop-color="#d39b3d" stop-opacity=".09"/>
+        <stop offset="1" stop-color="#d39b3d" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="7" y1="7" x2="25" y2="27">
+        <stop stop-color="#fff5c3"/>
+        <stop offset=".3" stop-color="#ffe695"/>
+        <stop offset=".62" stop-color="#f3c960"/>
+        <stop offset="1" stop-color="#d9a136"/>
+      </linearGradient>
+      <radialGradient id="polish" gradientUnits="userSpaceOnUse" cx="21.4" cy="8.5" r="5.1">
+        <stop stop-color="#fffbe2" stop-opacity=".6"/>
+        <stop offset="1" stop-color="#fffbe2" stop-opacity="0"/>
+      </radialGradient>
+      <!-- Original geometry, retained in a reusable silhouette. -->
+      <g id="mark">
+        <path d="M11.625 8.8125V20.375H23.1875A2.8125 2.8125 0 0 1 23.1875 26H8.8125A2.8125 2.8125 0 0 1 6 23.1875V8.8125A2.8125 2.8125 0 0 1 11.625 8.8125Z" fill="currentColor"/>
+        <circle cx="22.25" cy="9.75" r="3.75" fill="currentColor"/>
+      </g>
+      <filter id="shadow" x="-50%" y="-50%" width="200%" height="220%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation=".55" result="blur"/>
+        <feOffset in="blur" dx=".12" dy=".65" result="offset"/>
+        <feFlood flood-color="#000" flood-opacity=".55"/>
+        <feComposite in2="offset" operator="in" result="castShadow"/>
+        <feGaussianBlur in="SourceAlpha" stdDeviation=".13" result="contactBlur"/>
+        <feOffset in="contactBlur" dy=".18" result="contactOffset"/>
+        <feFlood flood-color="#000" flood-opacity=".65"/>
+        <feComposite in2="contactOffset" operator="in" result="contactShadow"/>
+        <feMerge>
+          <feMergeNode in="castShadow"/>
+          <feMergeNode in="contactShadow"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+      <!-- Inner edge differences create a bevel without distorting the silhouette. -->
+      <filter id="bevel" x="-15%" y="-15%" width="130%" height="135%" color-interpolation-filters="sRGB">
+        <feOffset in="SourceAlpha" dx=".12" dy=".16" result="shiftDown"/>
+        <feComposite in="SourceAlpha" in2="shiftDown" operator="out" result="upperEdge"/>
+        <feGaussianBlur in="upperEdge" stdDeviation=".055" result="upperSoft"/>
+        <feFlood flood-color="#fff9da" flood-opacity=".95"/>
+        <feComposite in2="upperSoft" operator="in" result="highlight"/>
+        <feOffset in="SourceAlpha" dx="-.16" dy="-.23" result="shiftUp"/>
+        <feComposite in="SourceAlpha" in2="shiftUp" operator="out" result="lowerEdge"/>
+        <feGaussianBlur in="lowerEdge" stdDeviation=".07" result="lowerSoft"/>
+        <feFlood flood-color="#7b480d" flood-opacity=".85"/>
+        <feComposite in2="lowerSoft" operator="in" result="shade"/>
+        <feMerge>
+          <feMergeNode in="SourceGraphic"/>
+          <feMergeNode in="shade"/>
+          <feMergeNode in="highlight"/>
+        </feMerge>
+      </filter>
+      <mask id="silhouette" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
+        <use href="#mark" color="white"/>
+      </mask>
+    </defs>
+  <g clip-path="url(#squircle)">
+      <!-- Full bleed, opaque square: the OS supplies the final corner mask. -->
+      <g id="background-layer">
+        <path fill="url(#background)" d="M0 0h32v32H0z"/>
+        <path fill="url(#ambient)" d="M0 0h32v32H0z"/>
+        <path fill="url(#bounce)" d="M0 0h32v32H0z"/>
+      </g>
+      <g id="symbol-layer" filter="url(#shadow)">
+        <!-- A small downward extrusion gives the mark visible thickness. -->
+        <use href="#mark" color="#9b661e" transform="translate(0 .18)"/>
+        <g filter="url(#bevel)">
+          <g mask="url(#silhouette)">
+            <path fill="url(#gold)" d="M0 0h32v32H0z"/>
+            <path fill="url(#polish)" d="M0 0h32v32H0z"/>
+          </g>
+        </g>
+      </g>
   </g>
   <text x="41" y="26"
         font-family="'Courier New', Courier, monospace"
