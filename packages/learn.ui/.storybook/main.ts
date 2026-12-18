@@ -1,11 +1,18 @@
 import { existsSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { StorybookConfig } from '@storybook/web-components-vite';
 
 // The coverage report is a build artifact (gitignored): it exists after `pnpm test:coverage`, not on a
 // fresh checkout such as CI. Storybook fails on a static directory that is missing, so serve it only when
 // it is there.
 const coverage = resolve(import.meta.dirname, '../coverage');
+
+// The brand assets (logo, app icon, tab icons) live in the @uxf8/learn.brand workspace package.
+const brand = resolve(
+  dirname(fileURLToPath(import.meta.resolve('@uxf8/learn.brand/package.json'))),
+  'assets',
+);
 
 const config: StorybookConfig = {
   framework: '@storybook/web-components-vite',
@@ -15,7 +22,7 @@ const config: StorybookConfig = {
   staticDirs: [
     { from: '../dist/learn-ui', to: '/learn-ui' },
     // The LearnKit logo for the sidebar and the tab icon (see manager.ts, manager-head.html).
-    { from: './brand', to: '/brand' },
+    { from: brand, to: '/brand' },
     // The vitest coverage report, when there is one.
     ...(existsSync(coverage) ? [{ from: coverage, to: '/coverage' }] : []),
   ],
