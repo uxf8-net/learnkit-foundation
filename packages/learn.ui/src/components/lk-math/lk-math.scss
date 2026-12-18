@@ -3,12 +3,6 @@
   font-family: var(--lk-font-math);
 }
 
-// A word joiner after an inline formula, so that punctuation right behind it ("..., where m is...")
-// can't wrap onto a line of its own: browsers allow a break after an inline math box.
-:host(:not([display="block"]))::after {
-  content: "\2060";
-}
-
 // An equation on its own line.
 :host([display="block"]) {
   display: block;
@@ -18,6 +12,11 @@
 
 .math {
   color: inherit;
+  // Chromium allows a line break between an inline math box and the text right behind it, which
+  // strands punctuation ("..., where m is...") at the start of a line. Inside a no-wrap box it
+  // doesn't. (A word joiner, in `::after` or in the markup, does not help: tested.) The formula
+  // can't wrap inside anyway, and the text around it is not affected.
+  white-space: nowrap;
 }
 
 // MathML takes the font of its host, so the math font applies to the formula and not only to text
