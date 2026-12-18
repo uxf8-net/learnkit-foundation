@@ -14,7 +14,14 @@ const config: StorybookConfig = {
   ],
   // The web-components preset turns the docgen server on, which makes the Code panel show a story's source
   // (`{ args: { … } }`) instead of its rendered markup. Off: the Code panel shows the web-component usage.
-  features: { docgenServer: false },
+  features: {
+    docgenServer: false,
+    // No onboarding checklist in the sidebar, and no onboarding guide in the menu.
+    sidebarOnboardingChecklist: false,
+    menuOnboardingChecklist: false,
+  },
+  // No "Storybook x.y: learn what's new" toast after an upgrade.
+  core: { disableWhatsNewNotifications: true },
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
 };
 
