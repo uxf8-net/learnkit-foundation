@@ -9,6 +9,8 @@ const config: StorybookConfig = {
     { from: '../dist/learn-ui', to: '/learn-ui' },
     // The uxf8 logo for the sidebar (see manager.ts).
     { from: './brand', to: '/brand' },
+    // The vitest coverage report
+    { from: '../coverage', to: '/coverage' },
   ],
   // The web-components preset turns the docgen server on, which makes the Code panel show a story's source
   // (`{ args: { … } }`) instead of its rendered markup. Off: the Code panel shows the web-component usage.
