@@ -1,3 +1,15 @@
-<!-- The uxf8 logo as the tab icon (see brand/). Relative paths, so it also works from a sub-path. -->
-<link rel="icon" type="image/svg+xml" href="./brand/favicon.svg" />
-<link rel="alternate icon" type="image/png" href="./brand/favicon.png" />
+<!-- The LearnKit mark as the tab icon (see brand/). The SVG sets its own color for light and dark tab bars; the PNG is the fallback for browsers without SVG tab icons. Relative paths, so it also works from a sub-path. -->
+<link rel="icon" type="image/svg+xml" href="./brand/learnkit-favicon.svg" />
+<link rel="alternate icon" type="image/png" href="./brand/learnkit-favicon.png" />
+<!-- The sidebar mark (see manager.ts) is a square currentColor SVG in an <img>: keep it small, and make it white when the manager is dark (an <img> renders currentColor black). -->
+<style>
+  img[src*="brand/learnkit-mark"] {
+    width: 32px;
+    height: 32px;
+  }
+  @media (prefers-color-scheme: dark) {
+    img[src*="brand/learnkit-mark"] {
+      filter: invert(1);
+    }
+  }
+</style>
