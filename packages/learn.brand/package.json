@@ -1,0 +1,14 @@
+{
+  "name": "@uxf8/learn.brand",
+  "version": "0.0.0",
+  "private": true,
+  "description": "LearnKit brand assets: the app icon, the logo and the tab icons",
+  "license": "MIT",
+  "files": [
+    "assets"
+  ],
+  "exports": {
+    "./package.json": "./package.json",
+    "./*": "./assets/*"
+  }
+}
