@@ -9,6 +9,21 @@ const BOOLEAN_ATTRIBUTE =
 const preview: Preview = {
   parameters: {
     controls: { expanded: true },
+    a11y: {
+      config: {
+        rules: [
+          {
+            // `lk-math` typesets operators and symbols (`−`, `∑`, `∫`) as MathML `<mo>`. axe can't
+            // judge the contrast of an element whose only text is a symbol, so it reports each one
+            // as "needs review" ("Element content contains only non-text characters"), which a
+            // formula can't avoid. Skipping `<mo>` loses no check: operators take the same color as
+            // the letters and digits (`<mi>`, `<mn>`) beside them, and those are still judged.
+            id: 'color-contrast',
+            selector: ':not(mo)',
+          },
+        ],
+      },
+    },
     docs: {
       source: {
         type: 'dynamic',

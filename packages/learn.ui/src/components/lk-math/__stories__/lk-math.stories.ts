@@ -16,6 +16,33 @@ async function formulas(canvas: HTMLElement): Promise<HTMLElement[]> {
 const part = (host: HTMLElement, name: string) =>
   host.shadowRoot?.querySelector(`[part="${name}"]`);
 
+/**
+ * The widths (in px) at which punctuation written right behind a formula lands on a line of its own.
+ * Chromium allows a line break between an inline `<math>` and the text after it, so it can leave a
+ * lone "," at the start of a line. Narrows `container` step by step and measures where the marks fall.
+ */
+function strandedPunctuation(container: HTMLElement, hosts: HTMLElement[]): number[] {
+  const widths: number[] = [];
+  for (let width = 240; width <= 760; width += 2) {
+    container.style.width = `${width}px`;
+    const stranded = hosts.some((host) => {
+      let next = host.nextSibling;
+      // Lit leaves comment markers between the element and the text.
+      while (next?.nodeType === Node.COMMENT_NODE) next = next.nextSibling;
+      if (next?.nodeType !== Node.TEXT_NODE || !/^[,.;:]/.test((next as Text).data)) return false;
+      const range = document.createRange();
+      range.setStart(next, 0);
+      range.setEnd(next, 1);
+      const formula = host.shadowRoot?.querySelector('math')?.getBoundingClientRect();
+      const mark = range.getClientRects()[0];
+      return formula !== undefined && mark !== undefined && mark.top > formula.bottom - 2;
+    });
+    if (stranded) widths.push(width);
+  }
+  container.style.width = '';
+  return widths;
+}
+
 interface Args {
   expression: string;
   display: 'inline' | 'block';
@@ -67,6 +94,9 @@ export const InText: Story = {
     expect(hosts).toHaveLength(7);
     // Each formula is a named math element, next to the words of the sentence.
     for (const host of hosts) expect(part(host, 'math')?.getAttribute('role')).toBe('math');
+    // Wherever the line breaks, "," and "." stay with the formula they follow.
+    const paragraph = canvasElement.querySelector('lk-paragraph') as HTMLElement;
+    expect(strandedPunctuation(paragraph, hosts)).toEqual([]);
   },
   parameters: {
     docs: {

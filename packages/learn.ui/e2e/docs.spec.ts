@@ -41,15 +41,24 @@ test('documentation tables are HTML tables', async ({ page }) => {
   await expect(table.locator('tbody tr')).toHaveCount(5);
 });
 
-test('the sidebar shows the uxf8 logo, not the default Storybook one', async ({ page }) => {
+test('the sidebar shows the LearnKit mark, not the default Storybook logo', async ({ page }) => {
   await page.goto('/?path=/story/components-button--primary');
-  const logo = page.locator('img[src*="brand/uxf8-logo"]').first();
+  const logo = page.locator('img[src*="brand/learnkit-mark"]').first();
   await expect(logo).toBeVisible();
   expect(await logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
 });
 
-test('the tab icon is the uxf8 logo', async ({ page }) => {
+test('the tab icon is the LearnKit mark', async ({ page }) => {
   await page.goto('/?path=/story/components-button--primary');
-  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', './brand/favicon.svg');
-  expect((await page.request.get('/brand/favicon.svg')).ok()).toBe(true);
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute(
+    'href',
+    './brand/learnkit-favicon.svg',
+  );
+  expect((await page.request.get('/brand/learnkit-favicon.svg')).ok()).toBe(true);
+  // The fallback for browsers without SVG tab icons.
+  await expect(page.locator('link[rel="alternate icon"]')).toHaveAttribute(
+    'href',
+    './brand/learnkit-favicon.png',
+  );
+  expect((await page.request.get('/brand/learnkit-favicon.png')).ok()).toBe(true);
 });
