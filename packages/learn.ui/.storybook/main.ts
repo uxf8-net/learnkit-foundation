@@ -2,7 +2,7 @@ import type { StorybookConfig } from '@storybook/web-components-vite';
 
 const config: StorybookConfig = {
   framework: '@storybook/web-components-vite',
-  addons: ['@storybook/addon-docs', '@storybook/addon-vitest'],
+  addons: ['@storybook/addon-docs', '@storybook/addon-vitest', '@storybook/addon-a11y'],
   // Serve the built Stencil bundle; preview-head.html loads it. Bundling Stencil's lazy loader
   // through Vite does not work, because the loader fetches its *.entry.js chunks at runtime.
   staticDirs: [
