@@ -1,7 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
+import { expect, waitFor } from 'storybook/test';
 import { parse } from '../../../utils/math/parser';
 import { toSpeech } from '../../../utils/math/to-speech';
+
+/** The `lk-math` elements in a story, once each has rendered its formula or the text it fell back to. */
+async function formulas(canvas: HTMLElement): Promise<HTMLElement[]> {
+  const hosts = [...canvas.querySelectorAll<HTMLElement>('lk-math')];
+  for (const host of hosts) {
+    await waitFor(() => expect(host.shadowRoot?.querySelector('[part]')).not.toBeNull());
+  }
+  return hosts;
+}
+
+const part = (host: HTMLElement, name: string) =>
+  host.shadowRoot?.querySelector(`[part="${name}"]`);
 
 interface Args {
   expression: string;
@@ -49,6 +62,12 @@ type Story = StoryObj<Args>;
 export const Playground: Story = {};
 
 export const InText: Story = {
+  play: async ({ canvasElement }) => {
+    const hosts = await formulas(canvasElement);
+    expect(hosts).toHaveLength(7);
+    // Each formula is a named math element, next to the words of the sentence.
+    for (const host of hosts) expect(part(host, 'math')?.getAttribute('role')).toBe('math');
+  },
   parameters: {
     docs: {
       description: {
@@ -86,6 +105,17 @@ const EQUATIONS: Array<[caption: string, expression: string]> = [
 ];
 
 export const Equations: Story = {
+  play: async ({ canvasElement }) => {
+    const hosts = await formulas(canvasElement);
+    expect(hosts).toHaveLength(EQUATIONS.length);
+    for (const host of hosts) {
+      expect(part(host, 'math')?.getAttribute('aria-label')).toBeTruthy();
+      // The browser has laid the MathML out: a formula that failed to render would have no size.
+      const box = host.shadowRoot?.querySelector('math')?.getBoundingClientRect();
+      expect(box?.width).toBeGreaterThan(0);
+      expect(box?.height).toBeGreaterThan(0);
+    }
+  },
   parameters: {
     docs: {
       description: {
@@ -105,6 +135,17 @@ export const Equations: Story = {
 };
 
 export const Languages: Story = {
+  play: async ({ canvasElement }) => {
+    const hosts = await formulas(canvasElement);
+    expect(hosts).toHaveLength(6);
+    // The first formula of each language is the same one, named in that language.
+    expect(part(hosts[0] as HTMLElement, 'math')?.getAttribute('aria-label')).toBe(
+      'f of x equals 0.5 x squared plus 2 x minus 1 over 2',
+    );
+    expect(part(hosts[3] as HTMLElement, 'math')?.getAttribute('aria-label')).toBe(
+      'f von x gleich 0,5 x zum Quadrat plus 2 x minus 1 durch 2',
+    );
+  },
   parameters: {
     docs: {
       description: {
@@ -133,6 +174,12 @@ export const Languages: Story = {
 };
 
 export const CustomLabel: Story = {
+  play: async ({ canvasElement }) => {
+    const [host] = await formulas(canvasElement);
+    expect(part(host as HTMLElement, 'math')?.getAttribute('aria-label')).toBe(
+      "Einstein's mass-energy equivalence",
+    );
+  },
   parameters: {
     docs: {
       description: {
@@ -147,6 +194,16 @@ export const CustomLabel: Story = {
 };
 
 export const InvalidExpression: Story = {
+  play: async ({ canvasElement }) => {
+    const hosts = await formulas(canvasElement);
+    expect(hosts).toHaveLength(4);
+    for (const host of hosts) {
+      // Shown as typed, with the reason in the tooltip, and nothing typeset.
+      expect(part(host, 'raw')?.textContent).toBeTruthy();
+      expect(part(host, 'raw')?.getAttribute('title')).toBeTruthy();
+      expect(host.shadowRoot?.querySelector('math')).toBeNull();
+    }
+  },
   parameters: {
     docs: {
       description: {
