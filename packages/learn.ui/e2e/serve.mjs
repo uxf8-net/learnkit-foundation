@@ -1,10 +1,13 @@
-// Serves the built Storybook (storybook-static) for the Playwright tests. No dependencies on purpose.
+// Serves the built Storybook (storybook-static of @uxf8/learn.storybook, the one Storybook of the monorepo)
+// for the Playwright tests. No dependencies on purpose.
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = resolve(fileURLToPath(new URL('../storybook-static', import.meta.url)));
+const root = resolve(
+  fileURLToPath(new URL('../../learn.storybook/storybook-static', import.meta.url)),
+);
 const port = Number(process.env.PORT ?? 6100);
 
 const types = {
@@ -22,9 +25,7 @@ const types = {
 };
 
 if (!existsSync(root)) {
-  console.error(
-    'storybook-static not found. Build it first: pnpm --filter @uxf8/learn.ui build-storybook',
-  );
+  console.error('storybook-static not found. Build it first: pnpm build-storybook');
   process.exit(1);
 }
 
