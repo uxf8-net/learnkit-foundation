@@ -20,6 +20,7 @@ const options = () => html`
 
 const meta: Meta<Args> = {
   title: 'Components/Forms/Select',
+  tags: ['autodocs'],
   component: 'lk-select',
   parameters: {
     docs: {

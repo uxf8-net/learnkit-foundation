@@ -52,6 +52,7 @@ interface Args {
 
 const meta: Meta<Args> = {
   title: 'Components/Math display/Math',
+  tags: ['autodocs'],
   component: 'lk-math',
   argTypes: {
     expression: {

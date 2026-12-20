@@ -13,7 +13,10 @@ const cell = (label: string) => html`<div style=${CELL_STYLE}>${label}</div>`;
 
 const meta: Meta<Args> = {
   title: 'Components/Layout/Grid',
+  tags: ['autodocs'],
   component: 'lk-grid',
+  // The docs page also lists the properties of the grid item.
+  subcomponents: { 'lk-grid-item': 'lk-grid-item' },
   argTypes: {
     gap: { control: 'select', options: [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16] },
     align: { control: 'inline-radio', options: ['stretch', 'start', 'center', 'end'] },

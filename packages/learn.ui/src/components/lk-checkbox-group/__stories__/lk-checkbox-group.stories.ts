@@ -18,6 +18,7 @@ const options = () => html`
 
 const meta: Meta<Args> = {
   title: 'Components/Forms/Checkbox group',
+  tags: ['autodocs'],
   component: 'lk-checkbox-group',
   argTypes: { direction: { control: 'inline-radio', options: ['vertical', 'horizontal'] } },
   args: {

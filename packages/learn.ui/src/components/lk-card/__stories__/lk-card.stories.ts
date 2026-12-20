@@ -8,6 +8,7 @@ interface Args {
 
 const meta: Meta<Args> = {
   title: 'Components/Layout/Card',
+  tags: ['autodocs'],
   component: 'lk-card',
   argTypes: {
     variant: { control: 'inline-radio', options: ['elevated', 'outlined'] },

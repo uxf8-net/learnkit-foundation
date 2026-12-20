@@ -17,6 +17,7 @@ interface Args {
 
 const meta: Meta<Args> = {
   title: 'Components/Forms/Textarea',
+  tags: ['autodocs'],
   component: 'lk-textarea',
   argTypes: { resize: { control: 'inline-radio', options: ['vertical', 'none'] } },
   args: {

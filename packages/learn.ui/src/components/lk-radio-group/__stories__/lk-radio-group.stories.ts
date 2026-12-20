@@ -18,6 +18,7 @@ const options = () => html`
 
 const meta: Meta<Args> = {
   title: 'Components/Forms/Radio group',
+  tags: ['autodocs'],
   component: 'lk-radio-group',
   parameters: {
     docs: {
