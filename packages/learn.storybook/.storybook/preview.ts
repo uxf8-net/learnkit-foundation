@@ -1,6 +1,6 @@
 import type { Preview } from '@storybook/web-components-vite';
 // Design tokens (--lk-* custom properties) for every story and docs page.
-import '../src/global/global.scss';
+import '../../learn.ui/src/global/global.scss';
 
 /** Boolean attributes of the components, serialized by the DOM as `name=""`. */
 const BOOLEAN_ATTRIBUTE =

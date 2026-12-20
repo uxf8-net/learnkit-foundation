@@ -1,0 +1,31 @@
+{
+  "name": "@uxf8/learn.storybook",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The one Storybook of the LearnKit monorepo: documents every @uxf8/learn.* package",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "storybook": "pnpm --filter @uxf8/learn.ui build && storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "test:storybook": "vitest run --project storybook",
+    "type-check": "tsc --noEmit",
+    "lint": "biome check .storybook vitest.config.ts"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "catalog:",
+    "@storybook/addon-docs": "catalog:",
+    "@storybook/addon-vitest": "catalog:",
+    "@storybook/web-components-vite": "catalog:",
+    "@types/node": "catalog:",
+    "@uxf8/learn.brand": "workspace:*",
+    "@uxf8/learn.ui": "workspace:*",
+    "@uxf8/tsconfig": "workspace:*",
+    "@vitest/browser": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "playwright": "catalog:",
+    "storybook": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
