@@ -1,0 +1,59 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# LearnKit
+
+A framework for creating interactive learning applications in mathematics and physics. Its building
+blocks are framework-agnostic web components (Stencil), so they work in React, Vue, plain HTML or any
+other environment without change.
+
+This Storybook documents every `@uxf8/learn.*` package of the
+[uxf8/learnkit](https://github.com/uxf8-net/learnkit) monorepo in one place. Use the toolbar above to
+switch between the light and the dark theme.
+
+## Packages
+
+<table>
+  <thead>
+    <tr>
+      <th>Package</th>
+      <th>What it is</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <code>@uxf8/learn.ui</code>
+      </td>
+      <td>Design system: design tokens, utility classes and the <code>lk-*</code> web components</td>
+      <td>Documented here</td>
+    </tr>
+    <tr>
+      <td>
+        <code>@uxf8/learn.math</code>
+      </td>
+      <td>Interactive math trainer (arithmetic, algebra, geometry)</td>
+      <td>Phase 2, not started</td>
+    </tr>
+    <tr>
+      <td>
+        <code>@uxf8/learn.physics</code>
+      </td>
+      <td>Interactive physics trainer (kinematics, forces, energy)</td>
+      <td>Phase 2, stretch goal</td>
+    </tr>
+  </tbody>
+</table>
+
+The packages appear in the sidebar as their documentation is written. A package's stories live next to
+its code, so this Storybook shows exactly what the sources contain.
+
+## Where to start
+
+- **Getting started** explains how to load the tokens and the utility classes of `@uxf8/learn.ui`.
+- **Components** has a page per component with every prop and state, and the accessibility panel
+  shows the axe results of each story.
+- **Theming** explains how to restyle the components with tokens and `::part`.
+- **Utilities** documents the global utility classes.

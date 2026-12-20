@@ -55,10 +55,14 @@ const config: StorybookConfig = {
   // No "Storybook x.y: learn what's new" toast after an upgrade.
   core: { disableWhatsNewNotifications: true },
   // Relative to this directory: the Vitest plugin resolves the globs against it, absolute ones break it.
-  stories: packages.flatMap((name) => {
-    const src = relative(import.meta.dirname, resolve(root, name, 'src'));
-    return [`${src}/**/*.mdx`, `${src}/**/*.stories.@(ts|tsx)`];
-  }),
+  // This package's own pages (the Introduction) come first, so they lead the sidebar.
+  stories: [
+    '../src/**/*.mdx',
+    ...packages.flatMap((name) => {
+      const src = relative(import.meta.dirname, resolve(root, name, 'src'));
+      return [`${src}/**/*.mdx`, `${src}/**/*.stories.@(ts|tsx)`];
+    }),
+  ],
 };
 
 export default config;
