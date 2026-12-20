@@ -17,7 +17,7 @@ const options = () => html`
   <lk-checkbox value="percent" label="Percentages"></lk-checkbox>`;
 
 const meta: Meta<Args> = {
-  title: 'Components/Checkbox group',
+  title: 'Components/Forms/Checkbox group',
   component: 'lk-checkbox-group',
   argTypes: { direction: { control: 'inline-radio', options: ['vertical', 'horizontal'] } },
   args: {

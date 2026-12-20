@@ -21,7 +21,7 @@ const boxes = (count = 3) =>
   );
 
 const meta: Meta<Args> = {
-  title: 'Components/Stack',
+  title: 'Components/Layout/Stack',
   component: 'lk-stack',
   argTypes: {
     direction: { control: 'inline-radio', options: ['vertical', 'horizontal'] },

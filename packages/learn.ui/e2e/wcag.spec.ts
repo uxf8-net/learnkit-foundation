@@ -13,7 +13,7 @@ const stories = listStories().filter((s) => s.id.startsWith('components-'));
  * Demos that are two-dimensional layouts by design, which success criterion 1.4.10 exempts from
  * reflow: twelve narrow columns side by side. (Everything else must reflow.)
  */
-const TWO_DIMENSIONAL = new Set(['components-grid--twelve-columns']);
+const TWO_DIMENSIONAL = new Set(['components-layout-grid--twelve-columns']);
 
 /** Elements whose content is clipped or cut off: a box that hides overflow and has some. */
 const CLIPPED = () => {

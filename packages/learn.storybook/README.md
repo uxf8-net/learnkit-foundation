@@ -17,7 +17,9 @@ The Playwright e2e specs of `@uxf8/learn.ui` run against `storybook-static` (`pn
 ## Adding a package
 
 1. Put the stories under the package's `src/`, with a `title:` in the package's own sidebar group
-   (`Math/…`). `Components/…` belongs to `learn.ui`; the title gives the story id the e2e specs use.
+   (`Math/…`). `Components/…` belongs to `learn.ui` (grouped as `Components/Layout`, `Typography`, `Forms`,
+   `Math display`); the title gives the story id the e2e specs use. Add the group to `storySorts` in
+   `.storybook/main.ts` to place it in the sidebar.
 2. Add the package's directory name to `packages` in `.storybook/main.ts`, and the package to this
    package's `devDependencies` (`workspace:*`) so turbo builds it first.
 3. If it ships custom elements, add a static dir for its bundle in `main.ts` and a glob in

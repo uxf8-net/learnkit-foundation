@@ -53,7 +53,7 @@ const focused = (page: Page) =>
 
 test.describe('lk-button', () => {
   test('is activated by Enter and by Space', async ({ page, tab }) => {
-    await openStory(page, 'components-button--primary');
+    await openStory(page, 'components-forms-button--primary');
     await page.evaluate(() => {
       const w = window as unknown as { __clicks: number };
       w.__clicks = 0;
@@ -68,7 +68,7 @@ test.describe('lk-button', () => {
   });
 
   test('is skipped by Tab when disabled', async ({ page, tab }) => {
-    await openStory(page, 'components-button--disabled');
+    await openStory(page, 'components-forms-button--disabled');
     await expect(page.getByRole('button')).toBeDisabled();
     await tab();
     await expect(page.getByRole('button')).not.toBeFocused();
@@ -77,7 +77,7 @@ test.describe('lk-button', () => {
 
 test.describe('lk-checkbox', () => {
   test('is toggled by Space', async ({ page, tab }) => {
-    await openStory(page, 'components-checkbox--playground');
+    await openStory(page, 'components-forms-checkbox--playground');
     const box = page.getByRole('checkbox', { name: 'Show hints while I practice' });
     await tabTo(tab, box);
     await page.keyboard.press('Space');
@@ -87,7 +87,7 @@ test.describe('lk-checkbox', () => {
   });
 
   test('resolves the mixed state when toggled', async ({ page, tab }) => {
-    await openStory(page, 'components-checkbox--indeterminate');
+    await openStory(page, 'components-forms-checkbox--indeterminate');
     const box = page.getByRole('checkbox', { name: 'Select all topics' });
     await expect(box).toBeChecked({ indeterminate: true });
     await tabTo(tab, box);
@@ -99,7 +99,7 @@ test.describe('lk-checkbox', () => {
     page,
     tab,
   }) => {
-    await openStory(page, 'components-checkbox--read-only');
+    await openStory(page, 'components-forms-checkbox--read-only');
     const box = page.getByRole('checkbox');
     await tabTo(tab, box);
     await expect(box).toBeChecked();
@@ -108,7 +108,7 @@ test.describe('lk-checkbox', () => {
   });
 
   test('is skipped by Tab when disabled', async ({ page, tab }) => {
-    await openStory(page, 'components-checkbox--disabled');
+    await openStory(page, 'components-forms-checkbox--disabled');
     await expect(page.getByRole('checkbox')).toBeDisabled();
     await tab();
     await expect(page.getByRole('checkbox')).not.toBeFocused();
@@ -117,7 +117,7 @@ test.describe('lk-checkbox', () => {
 
 test.describe('lk-checkbox-group', () => {
   test('keeps every checkbox as its own tab stop, in order', async ({ page, tab }) => {
-    await openStory(page, 'components-checkbox-group--playground');
+    await openStory(page, 'components-forms-checkbox-group--playground');
     const seen: Array<string | null | undefined> = [];
     for (let i = 0; i < 3; i++) {
       await tab();
@@ -137,7 +137,7 @@ test.describe('lk-radio-group', () => {
     tab,
     shiftTab,
   }) => {
-    await openStory(page, 'components-radio-group--in-a-form');
+    await openStory(page, 'components-forms-radio-group--in-a-form');
     await page.getByRole('radio', { name: '1/3' }).check();
     await page.getByRole('radio', { name: '1/3' }).focus();
     await tab();
@@ -147,7 +147,7 @@ test.describe('lk-radio-group', () => {
   });
 
   test('enters on the first radio while nothing is selected', async ({ page, tab }) => {
-    await openStory(page, 'components-radio-group--playground');
+    await openStory(page, 'components-forms-radio-group--playground');
     await tab();
     await expect(page.getByRole('radio', { name: '1/2' })).toBeFocused();
   });
@@ -156,7 +156,7 @@ test.describe('lk-radio-group', () => {
     page,
     tab,
   }) => {
-    await openStory(page, 'components-radio-group--playground');
+    await openStory(page, 'components-forms-radio-group--playground');
     await tab();
     await page.keyboard.press('ArrowDown');
     await expect(page.getByRole('radio', { name: '1/3' })).toBeChecked();
@@ -172,7 +172,7 @@ test.describe('lk-radio-group', () => {
   });
 
   test('skips disabled options with the arrow keys', async ({ page, tab }) => {
-    await openStory(page, 'components-radio-group--with-hints-and-disabled-option');
+    await openStory(page, 'components-forms-radio-group--with-hints-and-disabled-option');
     await tab();
     await page.keyboard.press('ArrowDown'); // Timed -> Relaxed
     await page.keyboard.press('ArrowDown'); // Relaxed -> (Duel is disabled) -> Review
@@ -181,7 +181,7 @@ test.describe('lk-radio-group', () => {
   });
 
   test('does not change a read-only selection with the arrow keys', async ({ page, tab }) => {
-    await openStory(page, 'components-radio-group--read-only');
+    await openStory(page, 'components-forms-radio-group--read-only');
     await tab();
     await expect(page.getByRole('radio', { name: '1/3' })).toBeFocused();
     await page.keyboard.press('ArrowDown');
@@ -190,7 +190,7 @@ test.describe('lk-radio-group', () => {
   });
 
   test('is skipped by Tab when disabled', async ({ page, tab }) => {
-    await openStory(page, 'components-radio-group--disabled');
+    await openStory(page, 'components-forms-radio-group--disabled');
     await tab();
     await expect(page.getByRole('radio').first()).not.toBeFocused();
   });
@@ -198,7 +198,7 @@ test.describe('lk-radio-group', () => {
 
 test.describe('lk-select', () => {
   test('can be reached with Tab', async ({ page, tab }) => {
-    await openStory(page, 'components-select--playground');
+    await openStory(page, 'components-forms-select--playground');
     await tabTo(tab, page.getByRole('combobox'));
     await expect(page.getByRole('combobox')).toBeFocused();
   });
@@ -206,7 +206,7 @@ test.describe('lk-select', () => {
   test('cannot be changed when read-only, even by code that sets the value and fires events', async ({
     page,
   }) => {
-    await openStory(page, 'components-select--read-only');
+    await openStory(page, 'components-forms-select--read-only');
     await expect(page.getByRole('combobox')).toHaveValue('half');
     await page.getByRole('combobox').evaluate((select: HTMLSelectElement) => {
       select.value = 'third';
@@ -221,7 +221,7 @@ test.describe('lk-textarea', () => {
   test('Enter adds a line break and does not commit; change fires when focus leaves', async ({
     page,
   }) => {
-    await openStory(page, 'components-textarea--playground');
+    await openStory(page, 'components-forms-textarea--playground');
     await page.evaluate(() => {
       const w = window as unknown as { __changes: string[] };
       w.__changes = [];
@@ -246,12 +246,12 @@ test.describe('lk-textarea', () => {
 test.describe('visible focus', () => {
   // Each interactive component must show a focus indicator when it is reached with the keyboard.
   const cases: Array<[string, string, string]> = [
-    ['lk-button', 'components-button--primary', 'lk-button button'],
-    ['lk-input', 'components-input--playground', 'lk-input input'],
-    ['lk-textarea', 'components-textarea--playground', 'lk-textarea textarea'],
-    ['lk-checkbox', 'components-checkbox--playground', 'lk-checkbox .box'],
-    ['lk-radio', 'components-radio-group--playground', 'lk-radio .box'],
-    ['lk-select', 'components-select--playground', 'lk-select select'],
+    ['lk-button', 'components-forms-button--primary', 'lk-button button'],
+    ['lk-input', 'components-forms-input--playground', 'lk-input input'],
+    ['lk-textarea', 'components-forms-textarea--playground', 'lk-textarea textarea'],
+    ['lk-checkbox', 'components-forms-checkbox--playground', 'lk-checkbox .box'],
+    ['lk-radio', 'components-forms-radio-group--playground', 'lk-radio .box'],
+    ['lk-select', 'components-forms-select--playground', 'lk-select select'],
   ];
   for (const [name, story, selector] of cases) {
     test(`${name} shows a focus ring when focused with the keyboard`, async ({ page, tab }) => {

@@ -15,7 +15,7 @@ interface Args {
 }
 
 const meta: Meta<Args> = {
-  title: 'Components/Input',
+  title: 'Components/Forms/Input',
   component: 'lk-input',
   argTypes: {
     type: {

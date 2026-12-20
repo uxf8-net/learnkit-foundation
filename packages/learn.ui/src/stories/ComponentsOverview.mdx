@@ -1,0 +1,145 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Components/Overview" />
+
+# Components
+
+Every component of `@uxf8/learn.ui` is a framework-agnostic web component with the tag prefix `lk-`.
+They are grouped by what they are for. Each component has a page with all its props and states, and
+the **Accessibility** panel shows the axe results for every story.
+
+All components read the design tokens (see the **Tokens** pages) from the document, so load
+`tokens.css` once per page (see **Getting started**), and are restyled through tokens and `::part`
+(see **Theming**).
+
+## Layout
+
+Structure a page and group content. Layout components have no semantics of their own.
+
+<table>
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>Use it for</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <code>lk-container</code>
+      </td>
+      <td>Centering content at a maximum width, with responsive side padding</td>
+    </tr>
+    <tr>
+      <td>
+        <code>lk-grid</code>, <code>lk-grid-item</code>
+      </td>
+      <td>A 12-column grid, with column spans per breakpoint</td>
+    </tr>
+    <tr>
+      <td>
+        <code>lk-stack</code>
+      </td>
+      <td>Laying children out in a row or a column with a consistent gap</td>
+    </tr>
+    <tr>
+      <td>
+        <code>lk-card</code>
+      </td>
+      <td>A surface for related content, with optional header and footer</td>
+    </tr>
+  </tbody>
+</table>
+
+## Typography
+
+<table>
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>Use it for</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <code>lk-heading</code>
+      </td>
+      <td>Headings, with the document level and the visual size set independently</td>
+    </tr>
+    <tr>
+      <td>
+        <code>lk-paragraph</code>
+      </td>
+      <td>Body text with a consistent line length and vertical rhythm</td>
+    </tr>
+  </tbody>
+</table>
+
+## Forms
+
+Controls that take input or trigger an action. They take part in a native `<form>`: submit, reset and
+validation work as with the built-in elements.
+
+<table>
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>Use it for</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <code>lk-button</code>
+      </td>
+      <td>Actions and form submission</td>
+    </tr>
+    <tr>
+      <td>
+        <code>lk-input</code>, <code>lk-textarea</code>
+      </td>
+      <td>Single-line and multi-line text</td>
+    </tr>
+    <tr>
+      <td>
+        <code>lk-select</code>
+      </td>
+      <td>Choosing one option from a list, with option groups</td>
+    </tr>
+    <tr>
+      <td>
+        <code>lk-checkbox</code>, <code>lk-checkbox-group</code>
+      </td>
+      <td>One or several independent choices</td>
+    </tr>
+    <tr>
+      <td>
+        <code>lk-radio</code>, <code>lk-radio-group</code>
+      </td>
+      <td>Exactly one choice from a few</td>
+    </tr>
+  </tbody>
+</table>
+
+## Math display
+
+<table>
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>Use it for</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <code>lk-math</code>
+      </td>
+      <td>
+        Typesetting a plain-text formula as MathML, with a spoken form for assistive technology. The
+        <strong>Syntax</strong> page lists everything it reads
+      </td>
+    </tr>
+  </tbody>
+</table>

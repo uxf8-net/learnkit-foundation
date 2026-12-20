@@ -52,7 +52,7 @@ export function disableFormWithFieldset(page: Page) {
 
 /** Opens a story only to load the library, then replaces its content with `markup` and waits until all `lk-*` elements have rendered. */
 export async function mount(page: Page, markup: string) {
-  await openStory(page, 'components-button--primary');
+  await openStory(page, 'components-forms-button--primary');
   await page.evaluate((html) => {
     // The Storybook decorator forces a theme on <html>; start from the page's own defaults.
     document.documentElement.removeAttribute('data-theme');

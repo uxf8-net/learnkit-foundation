@@ -14,7 +14,7 @@ interface Args {
 }
 
 const meta: Meta<Args> = {
-  title: 'Components/Checkbox',
+  title: 'Components/Forms/Checkbox',
   component: 'lk-checkbox',
   args: {
     label: 'Show hints while I practice',

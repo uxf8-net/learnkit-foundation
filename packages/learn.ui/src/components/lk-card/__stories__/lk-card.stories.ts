@@ -7,7 +7,7 @@ interface Args {
 }
 
 const meta: Meta<Args> = {
-  title: 'Components/Card',
+  title: 'Components/Layout/Card',
   component: 'lk-card',
   argTypes: {
     variant: { control: 'inline-radio', options: ['elevated', 'outlined'] },

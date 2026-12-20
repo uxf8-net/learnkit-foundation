@@ -19,7 +19,7 @@ const demo = (size: string, fluid: boolean, label: string) => html`
   </div>`;
 
 const meta: Meta<Args> = {
-  title: 'Components/Container',
+  title: 'Components/Layout/Container',
   component: 'lk-container',
   parameters: { layout: 'fullscreen' },
   argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg', 'xl'] } },

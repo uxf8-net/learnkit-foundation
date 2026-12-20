@@ -16,7 +16,7 @@ language of the page; set `label` to replace it with your own wording.
 An expression that can't be read is shown as typed, in a monospace font, and a warning naming the
 position goes to the console. Text inside the element is hidden once the component has loaded, so
 it can hold the same formula as a fallback for before then. The syntax is described on the
-"Components / Math syntax" page.
+"Components / Math display / Syntax" page.
 
 ## Properties
 
