@@ -16,7 +16,7 @@ interface Args {
 }
 
 const meta: Meta<Args> = {
-  title: 'Components/Textarea',
+  title: 'Components/Forms/Textarea',
   component: 'lk-textarea',
   argTypes: { resize: { control: 'inline-radio', options: ['vertical', 'none'] } },
   args: {

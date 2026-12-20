@@ -12,7 +12,7 @@ const CELL_STYLE =
 const cell = (label: string) => html`<div style=${CELL_STYLE}>${label}</div>`;
 
 const meta: Meta<Args> = {
-  title: 'Components/Grid',
+  title: 'Components/Layout/Grid',
   component: 'lk-grid',
   argTypes: {
     gap: { control: 'select', options: [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16] },

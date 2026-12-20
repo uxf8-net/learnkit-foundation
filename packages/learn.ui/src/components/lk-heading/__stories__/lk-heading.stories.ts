@@ -8,7 +8,7 @@ interface Args {
 }
 
 const meta: Meta<Args> = {
-  title: 'Components/Heading',
+  title: 'Components/Typography/Heading',
   component: 'lk-heading',
   argTypes: {
     level: { control: 'inline-radio', options: [1, 2, 3, 4, 5, 6] },

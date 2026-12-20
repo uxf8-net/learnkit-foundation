@@ -51,12 +51,12 @@ interface Args {
 }
 
 const meta: Meta<Args> = {
-  title: 'Components/Math',
+  title: 'Components/Math display/Math',
   component: 'lk-math',
   argTypes: {
     expression: {
       control: 'text',
-      description: 'The formula in plain text. See the "Math syntax" page for everything it reads.',
+      description: 'The formula in plain text. See the "Syntax" page for everything it reads.',
     },
     display: { control: 'inline-radio', options: ['inline', 'block'] },
     locale: {

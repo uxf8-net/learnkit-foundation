@@ -19,7 +19,7 @@ const options = () => html`
   <option value="quarter">1/4</option>`;
 
 const meta: Meta<Args> = {
-  title: 'Components/Select',
+  title: 'Components/Forms/Select',
   component: 'lk-select',
   parameters: {
     docs: {

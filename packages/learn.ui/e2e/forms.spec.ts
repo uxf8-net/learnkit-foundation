@@ -18,7 +18,7 @@ const reset = (page: import('@playwright/test').Page) =>
 
 test.describe('lk-input in a form', () => {
   test.beforeEach(async ({ page }) => {
-    await openStory(page, 'components-input--in-a-form');
+    await openStory(page, 'components-forms-input--in-a-form');
     await trackSubmits(page);
   });
 
@@ -60,7 +60,7 @@ test.describe('lk-input in a form', () => {
 
 test.describe('lk-textarea in a form', () => {
   test.beforeEach(async ({ page }) => {
-    await openStory(page, 'components-textarea--in-a-form');
+    await openStory(page, 'components-forms-textarea--in-a-form');
     await trackSubmits(page);
   });
 
@@ -91,7 +91,7 @@ test.describe('lk-textarea in a form', () => {
 
 test.describe('lk-checkbox-group in a form', () => {
   test.beforeEach(async ({ page }) => {
-    await openStory(page, 'components-checkbox-group--in-a-form');
+    await openStory(page, 'components-forms-checkbox-group--in-a-form');
     await trackSubmits(page);
   });
 
@@ -132,7 +132,7 @@ test.describe('lk-checkbox-group in a form', () => {
 
 test.describe('lk-radio-group in a form', () => {
   test.beforeEach(async ({ page }) => {
-    await openStory(page, 'components-radio-group--in-a-form');
+    await openStory(page, 'components-forms-radio-group--in-a-form');
     await trackSubmits(page);
   });
 
@@ -170,7 +170,7 @@ test.describe('lk-radio-group in a form', () => {
 
 test.describe('lk-select in a form', () => {
   test.beforeEach(async ({ page }) => {
-    await openStory(page, 'components-select--in-a-form');
+    await openStory(page, 'components-forms-select--in-a-form');
     await trackSubmits(page);
   });
 

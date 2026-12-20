@@ -10,7 +10,7 @@ const LOREM =
   'Learning sticks when practice is spaced and varied. Short, focused exercises build fluency, while mixed review keeps older skills fresh and shows where a concept still needs attention.';
 
 const meta: Meta<Args> = {
-  title: 'Components/Paragraph',
+  title: 'Components/Typography/Paragraph',
   component: 'lk-paragraph',
   argTypes: { variant: { control: 'inline-radio', options: ['body', 'lead', 'small'] } },
   args: { variant: 'body', text: LOREM },

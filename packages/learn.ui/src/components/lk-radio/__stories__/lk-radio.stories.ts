@@ -15,7 +15,7 @@ interface Args {
 }
 
 const meta: Meta<Args> = {
-  title: 'Components/Radio',
+  title: 'Components/Forms/Radio',
   component: 'lk-radio',
   parameters: {
     docs: {

@@ -17,7 +17,7 @@ const options = () => html`
   <lk-radio value="quarter" label="1/4"></lk-radio>`;
 
 const meta: Meta<Args> = {
-  title: 'Components/Radio group',
+  title: 'Components/Forms/Radio group',
   component: 'lk-radio-group',
   parameters: {
     docs: {

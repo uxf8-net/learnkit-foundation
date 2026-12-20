@@ -15,19 +15,19 @@ test.describe('Code panel', () => {
   }
 
   test('shows the web-component usage of a story that only sets args', async ({ page }) => {
-    const code = await codeOf(page, 'components-button--secondary');
+    const code = await codeOf(page, 'components-forms-button--secondary');
     expect(code).toContain('<lk-button variant="secondary"');
     expect(code).not.toContain('args');
   });
 
   test('shows the markup of a story with its own render function', async ({ page }) => {
-    const code = await codeOf(page, 'components-button--sizes');
+    const code = await codeOf(page, 'components-forms-button--sizes');
     expect(code).toContain('<lk-button size="lg">Large</lk-button>');
     expect(code).not.toContain('render:');
   });
 
   test('writes boolean attributes the way a person would', async ({ page }) => {
-    const code = await codeOf(page, 'components-select--in-a-form');
+    const code = await codeOf(page, 'components-forms-select--in-a-form');
     expect(code).toMatch(/<lk-select[^>]* required[ >]/);
     expect(code).not.toContain('=""');
   });
@@ -42,14 +42,14 @@ test('documentation tables are HTML tables', async ({ page }) => {
 });
 
 test('the sidebar shows the LearnKit mark, not the default Storybook logo', async ({ page }) => {
-  await page.goto('/?path=/story/components-button--primary');
+  await page.goto('/?path=/story/components-forms-button--primary');
   const logo = page.locator('img[src*="brand/learnkit-mark"]').first();
   await expect(logo).toBeVisible();
   expect(await logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
 });
 
 test('the tab icon is the LearnKit mark', async ({ page }) => {
-  await page.goto('/?path=/story/components-button--primary');
+  await page.goto('/?path=/story/components-forms-button--primary');
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute(
     'href',
     './brand/learnkit-favicon.svg',
