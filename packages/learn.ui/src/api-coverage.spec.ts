@@ -79,6 +79,16 @@ describe('component API coverage', () => {
         expect(specs.length, 'tests').toBeGreaterThan(0);
       });
 
+      // The docs page (description, properties, slots, parts) is generated from the JSDoc and the stories'
+      // component meta: a component without the tag has no page of its own.
+      if (!storiesOf[tag]) {
+        it('has an autodocs page', () => {
+          expect(stories, `${tag}'s stories need tags: ['autodocs']`).toMatch(
+            /tags:\s*\[[^\]]*'autodocs'/,
+          );
+        });
+      }
+
       for (const member of api) {
         const word = new RegExp(`(?<![\\w-])${member.name}(?![\\w-])`);
 

@@ -24,5 +24,8 @@ The Playwright e2e specs of `@uxf8/learn.ui` run against `storybook-static` (`pn
    package's `devDependencies` (`workspace:*`) so turbo builds it first.
 3. If it ships custom elements, add a static dir for its bundle in `main.ts` and a glob in
    `.storybook/vitest.setup.ts`.
-4. The package keeps `storybook`, `@storybook/addon-docs` and `@storybook/web-components-vite` as
+4. A component's stories carry `tags: ['autodocs']`: the documentation page is generated from its JSDoc
+   (see `stencil.config.ts` in `learn.ui`). A package with custom elements needs the same kind of manifest
+   (`setCustomElementsManifest` in `.storybook/preview.ts` takes one manifest; merge the `modules`).
+5. The package keeps `storybook`, `@storybook/addon-docs` and `@storybook/web-components-vite` as
    devDependencies: its stories import them.

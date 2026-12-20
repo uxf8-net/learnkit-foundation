@@ -11,8 +11,13 @@ interface Args {
 
 const meta: Meta<Args> = {
   title: 'Components/Forms/Button',
+  tags: ['autodocs'],
   component: 'lk-button',
   argTypes: {
+    label: {
+      description: 'The button text: the default slot of the element.',
+      table: { category: 'content' },
+    },
     variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost'] },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     type: { control: 'inline-radio', options: ['button', 'submit', 'reset'] },

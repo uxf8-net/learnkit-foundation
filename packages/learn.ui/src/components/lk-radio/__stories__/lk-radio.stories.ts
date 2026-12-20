@@ -16,6 +16,7 @@ interface Args {
 
 const meta: Meta<Args> = {
   title: 'Components/Forms/Radio',
+  tags: ['autodocs'],
   component: 'lk-radio',
   parameters: {
     docs: {

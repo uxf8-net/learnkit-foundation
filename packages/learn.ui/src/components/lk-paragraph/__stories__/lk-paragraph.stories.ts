@@ -11,8 +11,15 @@ const LOREM =
 
 const meta: Meta<Args> = {
   title: 'Components/Typography/Paragraph',
+  tags: ['autodocs'],
   component: 'lk-paragraph',
-  argTypes: { variant: { control: 'inline-radio', options: ['body', 'lead', 'small'] } },
+  argTypes: {
+    text: {
+      description: 'The paragraph text: the default slot of the element.',
+      table: { category: 'content' },
+    },
+    variant: { control: 'inline-radio', options: ['body', 'lead', 'small'] },
+  },
   args: { variant: 'body', text: LOREM },
   render: ({ variant, text }) => html`<lk-paragraph variant=${variant}>${text}</lk-paragraph>`,
 };

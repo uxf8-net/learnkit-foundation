@@ -16,6 +16,7 @@ interface Args {
 
 const meta: Meta<Args> = {
   title: 'Components/Forms/Input',
+  tags: ['autodocs'],
   component: 'lk-input',
   argTypes: {
     type: {

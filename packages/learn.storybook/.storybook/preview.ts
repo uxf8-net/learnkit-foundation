@@ -1,10 +1,18 @@
-import type { Preview } from '@storybook/web-components-vite';
+import { type Preview, setCustomElementsManifest } from '@storybook/web-components-vite';
+// The components' documentation (description, properties, slots, parts, CSS properties), generated from
+// the JSDoc of the sources by `stencil build` (see stencil.config.ts). It fills the autodocs pages.
+import customElements from '../../learn.ui/.docs/custom-elements.json';
 // Design tokens (--lk-* custom properties) for every story and docs page.
 import '../../learn.ui/src/global/global.scss';
 
 /** Boolean attributes of the components, serialized by the DOM as `name=""`. */
 const BOOLEAN_ATTRIBUTE =
   /\s(disabled|readonly|required|invalid|checked|indeterminate|selected|hidden|wrap|fluid)=""/g;
+
+/** The categories of the custom elements manifest that only document, with no control. */
+const DOCUMENTATION_ONLY = new Set(['slots', 'css custom properties', 'css shadow parts']);
+
+setCustomElementsManifest(customElements);
 
 const preview: Preview = {
   parameters: {
@@ -48,6 +56,19 @@ const preview: Preview = {
       },
     },
   },
+  // Slots, CSS custom properties and shadow parts are documented in the Controls table, but they are not
+  // arguments a story can set: no control for them (it would only show a useless "Set object" button).
+  argTypesEnhancers: [
+    ({ argTypes }) =>
+      Object.fromEntries(
+        Object.entries(argTypes).map(([name, argType]) => [
+          name,
+          DOCUMENTATION_ONLY.has(argType.table?.category ?? '')
+            ? { ...argType, control: false }
+            : argType,
+        ]),
+      ),
+  ],
   initialGlobals: { theme: 'light' },
   decorators: [
     (story, context) => {

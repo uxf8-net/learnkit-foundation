@@ -20,6 +20,7 @@ const demo = (size: string, fluid: boolean, label: string) => html`
 
 const meta: Meta<Args> = {
   title: 'Components/Layout/Container',
+  tags: ['autodocs'],
   component: 'lk-container',
   parameters: { layout: 'fullscreen' },
   argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg', 'xl'] } },

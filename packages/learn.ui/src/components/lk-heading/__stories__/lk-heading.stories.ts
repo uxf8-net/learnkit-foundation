@@ -9,8 +9,13 @@ interface Args {
 
 const meta: Meta<Args> = {
   title: 'Components/Typography/Heading',
+  tags: ['autodocs'],
   component: 'lk-heading',
   argTypes: {
+    text: {
+      description: 'The heading text: the default slot of the element.',
+      table: { category: 'content' },
+    },
     level: { control: 'inline-radio', options: [1, 2, 3, 4, 5, 6] },
     size: {
       control: 'select',

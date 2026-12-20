@@ -15,6 +15,7 @@ interface Args {
 
 const meta: Meta<Args> = {
   title: 'Components/Forms/Checkbox',
+  tags: ['autodocs'],
   component: 'lk-checkbox',
   args: {
     label: 'Show hints while I practice',
