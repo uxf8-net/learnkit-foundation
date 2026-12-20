@@ -3,7 +3,7 @@
 The one Storybook of the LearnKit monorepo. It documents every `@uxf8/learn.*` package in a single
 site (one URL, one sidebar, one theme toolbar). The package is private and not published, and it holds
 no stories: they stay in the package they document, next to the code (`src/**/__stories__/*.stories.ts`,
-package-wide pages in `src/stories`). The design is in `docs/PLAN_GLOBAL_STORYBOOK.md`.
+package-wide pages in `src/stories`). The design is in `docs/STORYBOOK.md`.
 
 ```bash
 pnpm storybook          # dev server on http://localhost:6006 (builds learn.ui first)

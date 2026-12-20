@@ -5,7 +5,7 @@ import { listStories } from './stories';
 // WCAG 2.1 AA criteria that axe cannot judge but a browser can be told to simulate: reflow (1.4.10),
 // resizing text (1.4.4), text spacing (1.4.12) and no keyboard trap (2.1.2). Each runs against every
 // component story. (The rest of the audit is in a11y.spec.ts, keyboard.spec.ts and aria.spec.ts, and
-// ACCESSIBILITY.md lists what is covered by which.)
+// docs/ACCESSIBILITY.md lists what is covered by which.)
 
 const stories = listStories().filter((s) => s.id.startsWith('components-'));
 

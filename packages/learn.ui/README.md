@@ -5,7 +5,7 @@ themeable web components with the `lk-` prefix, built with [Stencil](https://ste
 framework, or in none.
 
 - **Accessible by design.** Built for WCAG 2.1 AA; see the
-  [accessibility statement](https://github.com/uxf8-net/learnkit/blob/main/ACCESSIBILITY.md) for what is verified, and how.
+  [accessibility statement](https://github.com/uxf8-net/learnkit/blob/main/docs/ACCESSIBILITY.md) for what is verified, and how.
 - **Themeable.** Every color, size and space is a `--lk-*` token, with light and dark themes.
 - **Form-ready.** The form controls take part in `<form>` submission, validation and reset.
 - **Typed.** Every component's props and events are typed.
