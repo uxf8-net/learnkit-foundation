@@ -55,6 +55,23 @@ const config: StorybookConfig = {
   // No "Storybook x.y: learn what's new" toast after an upgrade.
   core: { disableWhatsNewNotifications: true },
   // Relative to this directory: the Vitest plugin resolves the globs against it, absolute ones break it.
+  // The sidebar order: the entry pages, the foundations, then the components and how to restyle them.
+  // Inside a group, entries not listed (`*`) follow alphabetically. (Storybook 11 reads the sort from
+  // here, not from the preview's `parameters.options.storySort`.)
+  storySorts: [
+    {
+      order: [
+        'Introduction',
+        'Getting started',
+        'Tokens',
+        'Utilities',
+        'Components',
+        ['Overview', 'Layout', 'Typography', 'Forms', 'Math display', '*'],
+        'Theming',
+        ['Guide', '*'],
+      ],
+    },
+  ],
   // This package's own pages (the Introduction) come first, so they lead the sidebar.
   stories: [
     '../src/**/*.mdx',
