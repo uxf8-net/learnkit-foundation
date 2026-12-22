@@ -15,6 +15,7 @@
 
 import type { CallNode, FunctionNode, MathNode } from './ast';
 import { LEXICONS, type Lexicon, type MathLocale } from './locales';
+import { stripMarks } from './marks';
 
 /**
  * Letters that, written with a bracket right after them, are taken to be functions: `f(x)`.
@@ -274,6 +275,9 @@ class Speaker {
         const cols = node.rows[0]?.length ?? 0;
         return this.closed(lex.matrix(node.rows.length, cols, rows), lex.end.matrix, tail);
       }
+      case 'mark':
+        // `toSpeech` strips marks first, so this only serves a caller that skips that.
+        return this.say(node.content, tail);
     }
   }
 }
@@ -287,5 +291,5 @@ class Speaker {
  * ```
  */
 export function toSpeech(node: MathNode, locale: MathLocale = 'en'): string {
-  return new Speaker(LEXICONS[locale]).say(node, true).replace(/\s+/g, ' ').trim();
+  return new Speaker(LEXICONS[locale]).say(stripMarks(node), true).replace(/\s+/g, ' ').trim();
 }

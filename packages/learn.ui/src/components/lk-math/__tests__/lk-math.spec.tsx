@@ -147,10 +147,10 @@ describe('lk-math', () => {
     });
 
     it('warns once, naming the formula', async () => {
-      await render(<lk-math expression="x @ y" />);
+      await render(<lk-math expression="x $ y" />);
       expect(warn).toHaveBeenCalledTimes(1);
       expect(warn).toHaveBeenCalledWith(
-        'lk-math: Unexpected character "@" at position 2 in "x @ y"',
+        'lk-math: Unexpected character "$" at position 2 in "x $ y"',
       );
     });
 

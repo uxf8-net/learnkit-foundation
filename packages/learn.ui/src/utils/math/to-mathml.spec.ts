@@ -344,6 +344,19 @@ describe('toMathML', () => {
     });
   });
 
+  describe('marks', () => {
+    // Until marks are drawn (they are in the next step), a mark is its content.
+    it.each([
+      ['@a(x)', 'x'],
+      ['sqrt(@d(b^2 - 4ac))', 'sqrt(b^2 - 4ac)'],
+      ['@a(x) + @b(y)', 'x + y'],
+      ['@lhs(f(x)) = @rhs(2x)', 'f(x) = 2x'],
+      ['@m(x)^2/@n(y)', 'x^2/y'],
+    ])('draws %j like %j', (marked, plain) => {
+      expect(ml(marked)).toBe(ml(plain));
+    });
+  });
+
   describe('well-formedness', () => {
     const formulas = [
       'f(x) = 0.5x^2 + 2x - 1/2',
@@ -361,6 +374,7 @@ describe('toMathML', () => {
       '|x - 1| <= 2',
       'vec(F) = m vec(a)',
       'binom(n, k) = n! / (k! (n-k)!)',
+      'x = (-b +- sqrt(@d(b^2 - 4ac))) / (2a)',
       'root(3, 27) = 3',
       'x = [0, 1)',
       '50% + 90° mod 360',

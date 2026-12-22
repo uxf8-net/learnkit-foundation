@@ -202,6 +202,23 @@ describe('toSpeech', () => {
     });
   });
 
+  describe('marks', () => {
+    // A mark never changes how a formula reads: the spoken form is the one of the unmarked formula.
+    it.each([
+      ['x = (-b +- sqrt(@d(b^2 - 4ac))) / (2a)', 'x = (-b +- sqrt(b^2 - 4ac)) / (2a)'],
+      ['@lhs(f(x)) = @rhs(0.5x^2 + 2x - 1/2)', 'f(x) = 0.5x^2 + 2x - 1/2'],
+      ['@a(x)^2 + @b(y)/2', 'x^2 + y/2'],
+      ['@a(1)/@b(2) + 3@c(x)', '1/2 + 3x'],
+      ['f(@m(x, y)) + sin @m(x)', 'f(x, y) + sin x'],
+      ['@m(x)(x + 1)', 'x(x + 1)'],
+      ['sum(i=1..n) @t(a_i)', 'sum(i=1..n) a_i'],
+      ['@a(sqrt(2))/2 + sqrt(@b(2))/2', 'sqrt(2)/2 + sqrt(2)/2'],
+    ])('reads %j like %j', (marked, plain) => {
+      expect(say(marked, 'en')).toBe(say(plain, 'en'));
+      expect(say(marked, 'de')).toBe(say(plain, 'de'));
+    });
+  });
+
   describe('absolute values', () => {
     it.each([
       ['|x|', 'the absolute value of x', 'Betrag von x'],

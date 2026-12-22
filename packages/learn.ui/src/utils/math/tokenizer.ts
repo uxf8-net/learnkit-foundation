@@ -37,6 +37,8 @@ export type TokenType =
   | 'semicolon'
   /** `..`, as in `sum(i=1..n)`. */
   | 'range'
+  /** `@disc`: the start of a mark, `@id(...)`. `value` is the id, without the `@`. */
+  | 'mark'
   /** Always the last token, so the parser never has to check for the end of the array. */
   | 'eof';
 
@@ -208,6 +210,9 @@ const WORDS: readonly Lexeme[] = (
 
 const isDigit = (ch: string | undefined): boolean => ch !== undefined && ch >= '0' && ch <= '9';
 const isAsciiLetter = (ch: string): boolean => (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z');
+/** Letters, digits, `_` and `-` after the first letter of a mark id. */
+const isIdChar = (ch: string | undefined): boolean =>
+  ch !== undefined && (isAsciiLetter(ch) || isDigit(ch) || ch === '_' || ch === '-');
 const isWhitespace = (ch: string): boolean => /\s/.test(ch);
 const isLetter = (ch: string): boolean => /\p{L}/u.test(ch);
 
@@ -240,6 +245,19 @@ export function tokenize(input: string): Token[] {
 
     if (isWhitespace(ch)) {
       i += 1;
+      continue;
+    }
+
+    // A mark: `@id`, an ASCII letter followed by letters, digits, `_` or `-`, not ending in `_` or `-`.
+    if (ch === '@') {
+      const first = input[i + 1];
+      if (first === undefined || !isAsciiLetter(first)) {
+        throw new MathSyntaxError(`Expected a name after "@" at position ${i}`, i);
+      }
+      let end = i + 2;
+      while (isIdChar(input[end])) end += 1;
+      while (input[end - 1] === '_' || input[end - 1] === '-') end -= 1;
+      push('mark', input.slice(i + 1, end), i, end);
       continue;
     }
 

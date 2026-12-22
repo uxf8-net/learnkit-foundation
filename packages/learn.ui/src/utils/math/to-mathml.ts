@@ -225,6 +225,8 @@ function render(node: MathNode): string {
       );
     case 'vector':
       return el('mover', render(node.operand) + mo('→', { stretchy: 'true' }), { accent: 'true' });
+    case 'mark':
+      return render(node.content);
     case 'matrix': {
       const rows = node.rows
         .map((row) => el('mtr', row.map((cell) => el('mtd', render(cell))).join('')))
