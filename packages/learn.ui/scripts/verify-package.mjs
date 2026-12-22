@@ -26,7 +26,7 @@ try {
     .split('\n')
     .filter(Boolean);
   check(
-    'tarball has the entry points, README and LICENSE',
+    'tarball has the entry points, README, LICENSE and CHANGELOG',
     [
       'dist/tokens.css',
       'dist/learn-ui/learn-ui.css',
@@ -35,6 +35,7 @@ try {
       'dist/components/index.js',
       'README.md',
       'LICENSE',
+      'CHANGELOG.md',
     ].every((f) => files.includes(`package/${f}`)),
   );
   check(

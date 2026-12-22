@@ -1,6 +1,6 @@
 {
   "name": "@uxf8/learn.ui",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Design system and web component library for LearnKit",
   "license": "MIT",
   "keywords": [
@@ -26,6 +26,7 @@
     "!dist/cjs",
     "!dist/index.cjs.js",
     "loader",
+    "CHANGELOG.md",
     "!loader/index.cjs.js",
     "!loader/cdn.js",
     "!dist/types/stories",
