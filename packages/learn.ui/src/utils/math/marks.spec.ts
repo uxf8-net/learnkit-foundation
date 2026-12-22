@@ -29,6 +29,17 @@ describe('stripMarks', () => {
     expect(JSON.stringify(tree)).toBe(before);
   });
 
+  it('keeps the marks it is told to, and strips the others', () => {
+    const tree = stripMarks(parse('@a(x) + @b(@c(y) z)'), new Set(['a', 'c']));
+    expect(JSON.stringify(tree)).toContain('"id":"a"');
+    expect(JSON.stringify(tree)).toContain('"id":"c"');
+    expect(JSON.stringify(tree)).not.toContain('"id":"b"');
+    // `b` is gone, so its product is spliced into the product it stood in.
+    expect(JSON.stringify(stripMarks(parse('2 @b(@c(y) z)'), new Set(['c'])))).toContain(
+      '"factors":[',
+    );
+  });
+
   it('returns an equal tree when there are no marks', () => {
     const tree = parse('f(x) = 0.5x^2 + sum(i=1..n) i');
     expect(stripMarks(tree)).toEqual(tree);

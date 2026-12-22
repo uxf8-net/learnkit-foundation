@@ -161,5 +161,9 @@ export const en: Lexicon = {
     binom: 'end binomial',
     vector: 'end vector',
     matrix: 'end matrix',
+    highlighted: 'end highlighted',
   },
+
+  highlighted: 'highlighted',
+  marksGroup: 'Parts of the formula',
 };

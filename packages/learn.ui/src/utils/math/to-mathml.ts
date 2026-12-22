@@ -3,11 +3,16 @@
 // Each node renders to exactly one element, so a parent can drop its children into `mfrac`,
 // `msup` and the like without wrapping them. Composite nodes become an `mrow`.
 //
-// Two details of MathML shape the markup:
+// Some details of MathML shape the markup:
 //
 // - An operator's role comes from where it sits in its `mrow`: first is prefix, last is postfix,
 //   anything else infix. Brackets only stretch and get the right spacing as the first and last
 //   child of their own row, so they always go through `fenced()`.
+// - A mark (`@id(...)`) is one extra `mrow` with `class="mark"` and `data-mark`. It is an operand and
+//   the grammar gives it a complete sub-expression, so no operator ends up at the edge of a row it
+//   did not stand at before, and the layout is that of the unmarked formula (checked in Chromium,
+//   Firefox and WebKit with the widths of the rendered formulas). The operators therefore need no
+//   explicit `form`, which the prototype showed would be needed for a mark around `+ b`.
 // - Invisible operators carry the meaning that isn't drawn: U+2062 between factors of a product,
 //   U+2061 between a function and its argument. Screen readers use them; nothing is painted.
 
@@ -226,7 +231,8 @@ function render(node: MathNode): string {
     case 'vector':
       return el('mover', render(node.operand) + mo('→', { stretchy: 'true' }), { accent: 'true' });
     case 'mark':
-      return render(node.content);
+      // One wrapper row. It adds no brackets and no space: see the header on operator forms.
+      return el('mrow', render(node.content), { class: 'mark', 'data-mark': node.id });
     case 'matrix': {
       const rows = node.rows
         .map((row) => el('mtr', row.map((cell) => el('mtd', render(cell))).join('')))

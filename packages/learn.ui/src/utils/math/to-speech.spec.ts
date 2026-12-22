@@ -217,6 +217,74 @@ describe('toSpeech', () => {
       expect(say(marked, 'en')).toBe(say(plain, 'en'));
       expect(say(marked, 'de')).toBe(say(plain, 'de'));
     });
+
+    const sayLit = (input: string, locale: 'en' | 'de', ...ids: string[]) =>
+      toSpeech(parse(input), locale, new Set(ids));
+
+    it('announces a highlighted mark, and only that one', () => {
+      const input = 'x = (-b +- sqrt(@d(b^2 - 4ac))) / @den(2a)';
+      expect(sayLit(input, 'en', 'd')).toBe(
+        say('x = (-b +- sqrt(b^2 - 4ac)) / (2a)', 'en').replace(
+          'b squared minus 4 a c',
+          'highlighted: b squared minus 4 a c, end highlighted',
+        ),
+      );
+      expect(sayLit(input, 'en', 'nobody')).toBe(sayLit(input, 'en'));
+      expect(sayLit(input, 'en', 'den')).toContain('highlighted: 2 a, end highlighted');
+      expect(sayLit(input, 'en', 'den')).not.toContain('b squared minus 4 a c, end highlighted');
+    });
+
+    it.each([
+      ['en', 'x equals highlighted: 2 a, end highlighted'],
+      ['de', 'x gleich hervorgehoben: 2 a, Ende hervorgehoben'],
+    ] as const)('says the cues in %s', (locale, expected) => {
+      expect(sayLit('x = @m(2a)', locale, 'm')).toBe(expected);
+    });
+
+    it('says the end cue also when the highlight is last', () => {
+      expect(sayLit('@m(x)', 'en', 'm')).toBe('highlighted: x, end highlighted');
+    });
+
+    it('says a highlighted exponent in the long form, as the short "squared" would hide the cue', () => {
+      expect(sayLit('x^@e(2)', 'en', 'e')).toBe(
+        'x to the power of highlighted: 2, end highlighted',
+      );
+      expect(sayLit('x^@e(2)', 'en')).toBe('x squared');
+    });
+
+    it('announces nested highlights and repeated ids', () => {
+      expect(sayLit('@a(x + @b(y))', 'en', 'a', 'b')).toBe(
+        'highlighted: x plus highlighted: y, end highlighted, end highlighted',
+      );
+      expect(sayLit('@x(a) + @x(b)', 'en', 'x')).toBe(
+        'highlighted: a, end highlighted plus highlighted: b, end highlighted',
+      );
+    });
+
+    // With the cues taken out, a highlighted formula reads like the formula without marks: the
+    // wording of what is around a highlight does not change.
+    it.each([
+      ['x = (-b +- sqrt(@d(b^2 - 4ac))) / (2a)', 'x = (-b +- sqrt(b^2 - 4ac)) / (2a)'],
+      ['@lhs(f(x)) = @rhs(0.5x^2 + 2x - 1/2)', 'f(x) = 0.5x^2 + 2x - 1/2'],
+      ['@a(x)^2 + @b(y)/2', 'x^2 + y/2'],
+      ['@a(1)/@b(2) + 3@c(x)', '1/2 + 3x'],
+      ['y_@s(i) + sin @m(x)', 'y_i + sin x'],
+      ['@m(x)(x + 1)', 'x(x + 1)'],
+      ['2 @m(x) y', '2 x y'],
+      ['@f(f(x))^2', 'f(x)^2'],
+      ['sum(i=1..n) @t(a_i)', 'sum(i=1..n) a_i'],
+    ])('keeps the wording around highlights in %j', (marked, plain) => {
+      const ids = [...marked.matchAll(/@([A-Za-z][\w-]*)\(/g)].map((m) => m[1] as string);
+      for (const locale of ['en', 'de'] as const) {
+        const lex = LEXICONS[locale];
+        const lit = sayLit(marked, locale, ...ids)
+          .split(`${lex.highlighted}: `)
+          .join('')
+          .split(`, ${lex.end.highlighted}`)
+          .join('');
+        expect(lit).toBe(say(plain, locale));
+      }
+    });
   });
 
   describe('absolute values', () => {
@@ -502,6 +570,16 @@ describe('toSpeech', () => {
     it.each(MATH_LOCALES)('%s has an end cue for everything that needs one', (locale) => {
       for (const cue of Object.values(LEXICONS[locale].end)) expect(cue).toBeTruthy();
     });
+
+    it.each(MATH_LOCALES)(
+      '%s has the words for highlights and for the group of parts',
+      (locale) => {
+        const lex = LEXICONS[locale];
+        expect(lex.highlighted).toBeTruthy();
+        expect(lex.end.highlighted).toContain(lex.highlighted);
+        expect(lex.marksGroup).toBeTruthy();
+      },
+    );
 
     it('has no leading article before the German phrases that follow "von" or "aus"', () => {
       // "Sinus von die Quadratwurzel" would be a case error.

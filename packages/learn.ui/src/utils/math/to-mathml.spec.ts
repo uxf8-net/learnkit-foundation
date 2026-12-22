@@ -12,6 +12,17 @@ const ml = (input: string): string => {
   return out.slice(MATH_OPEN.length, -'</math>'.length);
 };
 
+/** The markup without the wrapper rows of marks. */
+function withoutMarks(markup: string): string {
+  const stack: boolean[] = [];
+  return markup.replace(/<(\/?)([a-z]+)([^>]*)>/g, (tag, closing: string, _name, attrs: string) => {
+    if (closing) return stack.pop() ? '' : tag;
+    const isMark = attrs.includes('data-mark=');
+    stack.push(isMark);
+    return isMark ? '' : tag;
+  });
+}
+
 const IT = '<mo>⁢</mo>';
 const AF = (rspace: string) => `<mo lspace="0" rspace="${rspace}">⁡</mo>`;
 
@@ -345,15 +356,51 @@ describe('toMathML', () => {
   });
 
   describe('marks', () => {
-    // Until marks are drawn (they are in the next step), a mark is its content.
+    it('wraps the content in one row that carries the id', () => {
+      expect(ml('@a(x)')).toBe('<mrow class="mark" data-mark="a"><mi>x</mi></mrow>');
+      expect(ml('@disc(b^2 - 4ac)')).toBe(
+        `<mrow class="mark" data-mark="disc"><mrow><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mrow><mn>4</mn>${IT}<mi>a</mi>${IT}<mi>c</mi></mrow></mrow></mrow>`,
+      );
+    });
+
+    it('draws nested marks and repeated ids', () => {
+      expect(ml('@a(x + @b(y))')).toBe(
+        '<mrow class="mark" data-mark="a"><mrow><mi>x</mi><mo>+</mo><mrow class="mark" data-mark="b"><mi>y</mi></mrow></mrow></mrow>',
+      );
+      expect(ml('@x(a) + @x(b)').match(/data-mark="x"/g)).toHaveLength(2);
+    });
+
+    it('escapes the id', () => {
+      // The tokenizer only allows letters, digits, `_` and `-`; the renderer must not rely on it.
+      const out = toMathML({
+        type: 'mark',
+        id: 'a"><b',
+        content: { type: 'variable', name: 'x' },
+        source: 'x',
+      });
+      expect(out).toContain('data-mark="a&quot;&gt;&lt;b"');
+    });
+
+    // A mark must change nothing about how the formula is laid out, so the markup of a marked formula
+    // is the one of the plain formula plus the wrapper rows. (Checked in real browsers with the
+    // widths of the rendered formulas; see the end-to-end suite.)
     it.each([
-      ['@a(x)', 'x'],
-      ['sqrt(@d(b^2 - 4ac))', 'sqrt(b^2 - 4ac)'],
-      ['@a(x) + @b(y)', 'x + y'],
-      ['@lhs(f(x)) = @rhs(2x)', 'f(x) = 2x'],
-      ['@m(x)^2/@n(y)', 'x^2/y'],
-    ])('draws %j like %j', (marked, plain) => {
-      expect(ml(marked)).toBe(ml(plain));
+      ['@a(x) + y', 'x + y'],
+      ['x + @a(y)', 'x + y'],
+      ['x - @a(-y)', 'x - -y'],
+      ['@a(-x) + y', '-x + y'],
+      ['@a(n!) + 1', 'n! + 1'],
+      ['@a(50%) + 1', '50% + 1'],
+      ['x = (-b +- sqrt(@d(b^2 - 4ac))) / (2a)', 'x = (-b +- sqrt(b^2 - 4ac)) / (2a)'],
+      ['@n(-b +- sqrt(b^2 - 4ac)) / @den(2a)', '(-b +- sqrt(b^2 - 4ac)) / (2a)'],
+      ['@m(x)^@e(2) + @i(sum(i=1..n) a_i)', 'x^2 + sum(i=1..n) a_i'],
+      ['@a(x) @b(y) + 2@c(z)', 'x y + 2z'],
+      ['sin @m(x) + @f(f(x))', 'sin x + f(x)'],
+      ['@l(1) * @r(2) mod @q(3)', '1 * 2 mod 3'],
+      ['@v(vec(v)) + @mm(mat(1,2;3,4))', 'vec(v) + mat(1,2;3,4)'],
+      ['@a(|x|) + |@b(y)|', '|x| + |y|'],
+    ])('draws %j as %j with wrappers', (marked, plain) => {
+      expect(withoutMarks(ml(marked))).toBe(ml(plain));
     });
   });
 

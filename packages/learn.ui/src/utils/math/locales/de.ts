@@ -156,5 +156,9 @@ export const de: Lexicon = {
     binom: 'Ende Binomialkoeffizient',
     vector: 'Ende Vektor',
     matrix: 'Ende Matrix',
+    highlighted: 'Ende hervorgehoben',
   },
+
+  highlighted: 'hervorgehoben',
+  marksGroup: 'Teile der Formel',
 };
