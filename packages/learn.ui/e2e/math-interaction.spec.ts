@@ -222,6 +222,42 @@ test.describe('how a highlight looks', () => {
     }
   });
 
+  test('keeps the text readable on every tint: 4.5:1 for every tone, in both themes', async ({
+    page,
+  }) => {
+    const tones = ['accent', 'success', 'warning', 'error', 'info', 'muted'];
+    await mount(
+      page,
+      tones.map((t) => `<lk-math expression="@m(2a)" highlight="m:${t}"></lk-math>`).join(' '),
+    );
+    for (const theme of ['light', 'dark']) {
+      await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
+      // [text, tint] of each tone as the browser computed them
+      const colors = await page.locator('lk-math').evaluateAll((hosts) =>
+        hosts.map((host) => {
+          const style = getComputedStyle(host.shadowRoot?.querySelector('[data-mark]') as Element);
+          return [style.color, style.backgroundColor];
+        }),
+      );
+      const channels = (css: string) =>
+        (css.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number) as [number, number, number];
+      const luminance = ([r, g, b]: [number, number, number]) => {
+        const [lr, lg, lb] = [r, g, b].map((v) => {
+          const c = v / 255;
+          return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        }) as [number, number, number];
+        return 0.2126 * lr + 0.7152 * lg + 0.0722 * lb;
+      };
+      colors.forEach(([text, tint], i) => {
+        const [hi, lo] = [
+          luminance(channels(text as string)),
+          luminance(channels(tint as string)),
+        ].sort((a, b) => b - a) as [number, number];
+        expect((hi + 0.05) / (lo + 0.05), `${tones[i]} in ${theme}`).toBeGreaterThanOrEqual(4.5);
+      });
+    }
+  });
+
   test('is a dashed outline under forced colors, and the focus a solid one', async ({
     page,
     tab,
