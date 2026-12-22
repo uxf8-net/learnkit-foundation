@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
-import { expect, waitFor } from 'storybook/test';
+import { expect, userEvent, waitFor } from 'storybook/test';
 import { parse } from '../../../utils/math/parser';
 import { toSpeech } from '../../../utils/math/to-speech';
 
@@ -48,6 +48,8 @@ interface Args {
   display: 'inline' | 'block';
   locale: '' | 'en' | 'de';
   label: string;
+  highlight: string;
+  interactive: boolean;
 }
 
 const meta: Meta<Args> = {
@@ -69,19 +71,33 @@ const meta: Meta<Args> = {
       control: 'text',
       description: 'Replaces the generated spoken form as the accessible name.',
     },
+    highlight: {
+      control: 'text',
+      description:
+        'Ids of the marks (`@id(...)` in the expression) to light up, separated by spaces: `disc`, or with a tone `disc:success`. Tones: accent, success, warning, error, info, muted.',
+    },
+    interactive: {
+      control: 'boolean',
+      description:
+        'Makes the marks activatable: a click on one fires `lk-mark-activate`, and a hidden list of buttons does the same for the keyboard.',
+    },
   },
   args: {
-    expression: 'x = (-b +- sqrt(b^2 - 4ac)) / (2a)',
+    expression: 'x = (-b +- sqrt(@disc(b^2 - 4ac))) / @den(2a)',
     display: 'block',
     locale: '',
     label: '',
+    highlight: '',
+    interactive: false,
   },
-  render: ({ expression, display, locale, label }) =>
+  render: ({ expression, display, locale, label, highlight, interactive }) =>
     html`<lk-math
       expression=${expression}
       display=${display}
       locale=${locale || undefined}
       label=${label || undefined}
+      highlight=${highlight || undefined}
+      ?interactive=${interactive}
     ></lk-math>`,
 };
 export default meta;
@@ -250,5 +266,201 @@ export const InvalidExpression: Story = {
       <lk-math expression="mat(1, 2; 3)"></lk-math>,
       <lk-math expression="(x + 1"></lk-math>
     </lk-paragraph>
+  `,
+};
+
+/** The marks of a formula as drawn, in order. */
+const marks = (host: HTMLElement) => [
+  ...(host.shadowRoot?.querySelectorAll<HTMLElement>('[data-mark]') ?? []),
+];
+
+/** The background of a mark, which is transparent unless it is lit. */
+const tint = (mark: HTMLElement) => getComputedStyle(mark).backgroundColor;
+const UNLIT = 'rgba(0, 0, 0, 0)';
+
+export const Highlighted: Story = {
+  play: async ({ canvasElement }) => {
+    const hosts = await formulas(canvasElement);
+    expect(hosts).toHaveLength(7);
+    // Drawn with a tint: a lit mark is not transparent, an unlit one is.
+    const [accent, ...others] = hosts as [HTMLElement, ...HTMLElement[]];
+    expect(tint(marks(accent)[0] as HTMLElement)).not.toBe(UNLIT);
+    expect(tint(marks(accent)[1] as HTMLElement)).toBe(UNLIT);
+    // Every tone has its own look, and the lit part is announced too.
+    const tints = new Set(others.slice(0, 5).map((host) => tint(marks(host)[0] as HTMLElement)));
+    expect(tints.size).toBe(5);
+    expect(part(accent, 'math')?.getAttribute('aria-label')).toContain(
+      'highlighted: b squared minus 4 a c, end highlighted',
+    );
+    // The line under the highlight is more than color.
+    expect(getComputedStyle(marks(accent)[0] as HTMLElement).boxShadow).not.toBe('none');
+    // Highlighting moves nothing: the formula is as wide as the same formula with no marks.
+    const plain = hosts[6] as HTMLElement;
+    const width = (host: HTMLElement) =>
+      host.shadowRoot?.querySelector('math')?.getBoundingClientRect().width;
+    expect(width(accent)).toBeCloseTo(width(plain) as number, 1);
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Parts of a formula are named in the expression, `@id(...)`, and `highlight` lights them up. `id:tone` picks the color: `accent` (the default), `success`, `warning`, `error`, `info` or `muted`. A highlight is a tint and a line under the part, so it does not rest on color alone, and it is part of the spoken form. The last formula has no marks and is there for comparison: the two have the same width.',
+      },
+    },
+  },
+  render: () => html`
+    <lk-math
+      display="block"
+      expression="x = (-b +- sqrt(@disc(b^2 - 4ac))) / @den(2a)"
+      highlight="disc"
+    ></lk-math>
+    ${(['success', 'warning', 'error', 'info', 'muted'] as const).map(
+      (tone) => html`
+        <lk-paragraph variant="small"><code>highlight="disc:${tone}"</code></lk-paragraph>
+        <lk-math
+          display="block"
+          expression="x = (-b +- sqrt(@disc(b^2 - 4ac))) / @den(2a)"
+          highlight="disc:${tone}"
+        ></lk-math>
+      `,
+    )}
+    <lk-paragraph variant="small">No marks</lk-paragraph>
+    <lk-math display="block" expression="x = (-b +- sqrt(b^2 - 4ac)) / (2a)"></lk-math>
+  `,
+};
+
+/** Solving 2x + 6 = 14, one expression per step, each with the part it is about. */
+const STEPS: Array<[expression: string, highlight: string]> = [
+  ['2x + @six(6) = 14', 'six'],
+  ['2x + 6 - @s(6) = 14 - @s(6)', 's'],
+  ['@l(2x) = @r(8)', 'l:success r:success'],
+  ['x = @q(8 / 2)', 'q:warning'],
+  ['x = @ans(4)', 'ans:success'],
+];
+
+const SOLUTION = 'f(x) = x^2 - @first(3x) + @second(2x) - 6';
+
+export const SolutionSteps: Story = {
+  play: async ({ canvasElement }) => {
+    const [host] = await formulas(canvasElement);
+    const lk = host as HTMLElement & { highlight: string };
+    const first = marks(lk)[0] as HTMLElement;
+    expect(tint(first)).not.toBe(UNLIT);
+    // Moving the highlight does not draw the formula again: it is the same element, repainted.
+    lk.highlight = 'second';
+    await waitFor(() => expect(tint(marks(lk)[1] as HTMLElement)).not.toBe(UNLIT));
+    expect(marks(lk)[0]).toBe(first);
+    await waitFor(() => expect(tint(first)).toBe(UNLIT));
+    expect(part(lk, 'math')?.getAttribute('aria-label')).toBe(
+      toSpeech(parse(SOLUTION), 'en', new Set(['second'])),
+    );
+    // A repeated id lights every place, so both sides of a step can be shown at once.
+    const step = (await formulas(canvasElement))[2] as HTMLElement;
+    expect(marks(step).map((mark) => tint(mark) !== UNLIT)).toEqual([true, true]);
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A solution is a series of expressions, each pointing at a part. Within one expression `highlight` moves from one mark to the next without drawing the formula again, and the lit part is drawn and announced; the fade follows the motion tokens and is off for people who asked for reduced motion. A mark wraps a whole operand (`3x`, not `- 3x`), and an id used twice lights both places. Below, the steps of a solution as separate expressions.',
+      },
+    },
+  },
+  render: () => html`
+    <lk-math display="block" expression=${SOLUTION} highlight="first"></lk-math>
+    <lk-paragraph variant="small">Each step with its own highlight:</lk-paragraph>
+    ${STEPS.map(
+      ([expression, highlight]) => html`
+        <lk-math display="block" expression=${expression} highlight=${highlight}></lk-math>
+      `,
+    )}
+  `,
+};
+
+export const Interactive: Story = {
+  play: async ({ canvasElement }) => {
+    const [host] = await formulas(canvasElement);
+    const lk = host as HTMLElement;
+    const log = canvasElement.querySelector('output') as HTMLOutputElement;
+    const [disc, den] = marks(lk) as [HTMLElement, HTMLElement];
+
+    // A click on a mark.
+    await userEvent.click(disc);
+    await waitFor(() => expect(log.textContent).toBe('disc (pointer): b^2 - 4ac'));
+    // A real tab stop for each mark, named by what it says, with the focus drawn on the mark.
+    expect(lk.shadowRoot?.querySelector('fieldset')?.getAttribute('aria-label')).toBe(
+      'Parts of the formula',
+    );
+    const buttons = [...(lk.shadowRoot?.querySelectorAll('button') ?? [])];
+    expect(buttons.map((b) => b.textContent)).toEqual(['b squared minus 4 a c', '2 a']);
+    // (The testing library can't Tab into a shadow root: the real keyboard is in the Playwright suite.)
+    (buttons[0] as HTMLElement).focus();
+    expect(lk.shadowRoot?.activeElement).toBe(buttons[0]);
+    expect(getComputedStyle(disc).outlineStyle).toBe('solid');
+    expect(getComputedStyle(den).outlineStyle).toBe('none');
+    (buttons[1] as HTMLElement).focus();
+    expect(getComputedStyle(disc).outlineStyle).toBe('none');
+    expect(getComputedStyle(den).outlineStyle).toBe('solid');
+    (buttons[1] as HTMLElement).click();
+    await waitFor(() => expect(log.textContent).toBe('den (keyboard): 2a'));
+    (buttons[1] as HTMLElement).blur();
+    expect(getComputedStyle(den).outlineStyle).toBe('none');
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '`interactive` makes the marks activatable. A click on a mark fires `lk-mark-activate`, with the `id`, the `source` and the `spoken` words of the mark and its `origin`. As the drawing is hidden from assistive technology, the keyboard gets a real button for each mark, which fires the same event; focus on a button is drawn on the formula. The component keeps no selection: the page decides what an activation does, here it only writes it down.',
+      },
+    },
+  },
+  render: () => html`
+    <lk-math
+      display="block"
+      interactive
+      expression="x = (-b +- sqrt(@disc(b^2 - 4ac))) / @den(2a)"
+      @lk-mark-activate=${(event: CustomEvent) => {
+        const { id, origin, source } = event.detail;
+        const log = (event.currentTarget as HTMLElement).parentElement?.querySelector('output');
+        if (log) log.textContent = `${id} (${origin}): ${source}`;
+      }}
+    ></lk-math>
+    <lk-paragraph variant="small">Last activated: <output>nothing yet</output></lk-paragraph>
+  `,
+};
+
+export const InteractiveNested: Story = {
+  play: async ({ canvasElement }) => {
+    const [host] = await formulas(canvasElement);
+    const lk = host as HTMLElement;
+    const log = canvasElement.querySelector('output') as HTMLOutputElement;
+    const [outer, , inner] = marks(lk) as [HTMLElement, HTMLElement, HTMLElement];
+    // The innermost mark under the pointer wins; the outer one has its own button.
+    await userEvent.click(inner);
+    await waitFor(() => expect(log.textContent).toBe('inner'));
+    expect(
+      [...(lk.shadowRoot?.querySelectorAll('button') ?? [])].map((b) => b.textContent),
+    ).toEqual(['x plus y plus z', 'x', 'y', 'x']);
+    expect(outer.contains(inner)).toBe(true);
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Marks can nest, and one id can mark several places (here `x`). A click takes the innermost mark; every mark, the outer ones too, has a button, one per place.',
+      },
+    },
+  },
+  render: () => html`
+    <lk-math
+      display="block"
+      interactive
+      expression="@outer(@x(x) + @inner(y) + z) = @x(x)"
+      @lk-mark-activate=${(event: CustomEvent) => {
+        const log = (event.currentTarget as HTMLElement).parentElement?.querySelector('output');
+        if (log) log.textContent = event.detail.id;
+      }}
+    ></lk-math>
+    <lk-paragraph variant="small">Last activated: <output>nothing yet</output></lk-paragraph>
   `,
 };

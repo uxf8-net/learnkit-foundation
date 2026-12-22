@@ -230,6 +230,44 @@ In a matrix, commas separate the cells of a row and semicolons separate the rows
   </tbody>
 </table>
 
+## Named parts: highlighting and clicking
+
+`@id(...)` gives a part of the formula a name. The brackets only delimit the part, they are not drawn,
+and a marked formula looks and reads exactly like the same formula without the marks. The names are
+for the page to use: the `highlight` property lights marks up (`highlight="disc"`, or with a color,
+`highlight="disc:success den:error"`; colors are `accent`, `success`, `warning`, `error`, `info` and
+`muted`), and the `interactive` property turns a click on a mark into a `lk-mark-activate` event.
+
+```html
+<lk-math
+  display="block"
+  expression="x = (-b +- sqrt(@disc(b^2 - 4ac))) / @den(2a)"
+  highlight="disc"
+  interactive
+></lk-math>
+```
+
+- A mark is a whole operand, like a bracketed group. `@m(a + b) + c`, `2@m(x)`, `@m(x)^2` and
+  `sqrt(@m(x))` work; a sign or an operator on its own does not belong inside: write `x - @m(3x)`, not
+  `x @m(- 3x)`, which would be a product. A mark adds no brackets; to show some, write them inside:
+  `@m((a + b))`.
+- The id is a letter followed by letters, digits, `_` or `-`, and the `(` follows it directly.
+- Marks can sit inside marks. One id can be used in several places, and then `highlight` lights all of them.
+- A mark that is lit is announced in the spoken form: "highlighted: b squared minus 4 a c, end highlighted".
+
+<table>
+  <thead><tr><th>Write</th><th>Shown</th></tr></thead>
+  <tbody>
+    <tr><td><code>@a(x) + @b(y)</code></td><td><lk-math expression="@a(x) + @b(y)"></lk-math></td></tr>
+    <tr><td><code>@m(x)^2/@n(2y)</code></td><td><lk-math expression="@m(x)^2/@n(2y)"></lk-math></td></tr>
+    <tr><td><code>sqrt(@d(b^2 - 4ac))</code></td><td><lk-math expression="sqrt(@d(b^2 - 4ac))"></lk-math></td></tr>
+    <tr><td><code>@a(x + @b(y))</code></td><td><lk-math expression="@a(x + @b(y))"></lk-math></td></tr>
+    <tr><td><code>@m((a + b))c</code></td><td><lk-math expression="@m((a + b))c"></lk-math></td></tr>
+    <tr><td><code>@x(a) + @x(b)</code> with <code>highlight="x"</code></td><td><lk-math expression="@x(a) + @x(b)" highlight="x"></lk-math></td></tr>
+    <tr><td><code>@a(x) + @b(y)</code> with <code>highlight="b:warning"</code></td><td><lk-math expression="@a(x) + @b(y)" highlight="b:warning"></lk-math></td></tr>
+  </tbody>
+</table>
+
 ## When a formula can't be read
 
 It is shown as typed, with the reason as a tooltip, and the console warns with the position. A few
@@ -243,7 +281,10 @@ typos are caught on purpose rather than guessed at:
     <tr><td><code>x_1_2</code></td><td><lk-math expression="x_1_2"></lk-math></td></tr>
     <tr><td><code>mat(1, 2; 3)</code></td><td><lk-math expression="mat(1, 2; 3)"></lk-math></td></tr>
     <tr><td><code>(x + 1</code></td><td><lk-math expression="(x + 1"></lk-math></td></tr>
-    <tr><td><code>x @ y</code></td><td><lk-math expression="x @ y"></lk-math></td></tr>
+    <tr><td><code>x $ y</code></td><td><lk-math expression="x $ y"></lk-math></td></tr>
+    <tr><td><code>@a x</code></td><td><lk-math expression="@a x"></lk-math></td></tr>
+    <tr><td><code>@a()</code></td><td><lk-math expression="@a()"></lk-math></td></tr>
+    <tr><td><code>@(x)</code></td><td><lk-math expression="@(x)"></lk-math></td></tr>
   </tbody>
 </table>
 
@@ -257,4 +298,5 @@ over 2". It follows the page's `lang` (English and German so far; other language
   end root, over 2". There is no cue where nothing does.
 - A letter directly followed by brackets is a function if it is `f g h F G H`, a greek letter, has
   several arguments, or carries a subscript or prime: `f(x)` is "f of x", but `a(b+c)` is "a times ...".
+- A highlighted part is announced, "highlighted: ..., end highlighted", and always closed, also at the end of the formula.
 - A decimal point is read as a comma in German: `0.5` is "0,5".

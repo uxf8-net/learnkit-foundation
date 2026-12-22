@@ -15,6 +15,7 @@
 
 import type { CallNode, FunctionNode, MathNode } from './ast';
 import { LEXICONS, type Lexicon, type MathLocale } from './locales';
+import { stripMarks } from './marks';
 
 /**
  * Letters that, written with a bracket right after them, are taken to be functions: `f(x)`.
@@ -23,13 +24,23 @@ import { LEXICONS, type Lexicon, type MathLocale } from './locales';
  */
 const FUNCTION_LETTERS: ReadonlySet<string> = new Set(['f', 'g', 'h', 'F', 'G', 'H']);
 
+const NONE: ReadonlySet<string> = new Set();
+
 const ATOMS: ReadonlySet<string> = new Set(['number', 'variable', 'greek', 'constant']);
 
-const isAtom = (node: MathNode): boolean => ATOMS.has(node.type);
+/**
+ * What a highlighted mark stands for: its content. The checks below ask what kind of thing a node
+ * is, and a mark must not change the answer (a highlighted `x` is as short as an `x`).
+ */
+const plain = (node: MathNode): MathNode => (node.type === 'mark' ? plain(node.content) : node);
+
+const isAtom = (node: MathNode): boolean => ATOMS.has(plain(node).type);
 
 /** A number, letter or constant, with or without a sign. */
-const isAtomish = (node: MathNode): boolean =>
-  isAtom(node) || (node.type === 'unary' && isAtom(node.operand));
+const isAtomish = (node: MathNode): boolean => {
+  const inner = plain(node);
+  return isAtom(inner) || (inner.type === 'unary' && isAtom(inner.operand));
+};
 
 function isFunctionCall(node: CallNode): boolean {
   const { callee } = node;
@@ -40,6 +51,8 @@ function isFunctionCall(node: CallNode): boolean {
 /** Whether the writing starts with a letter, which can follow another factor without a "times". */
 function startsWithLetter(node: MathNode): boolean {
   switch (node.type) {
+    case 'mark':
+      return startsWithLetter(node.content);
     case 'variable':
     case 'greek':
     case 'constant':
@@ -71,8 +84,9 @@ class Speaker {
   /** Short enough to say next to an "over" without a cue: `x`, `-1`, `x^2`. */
   private isSimple(node: MathNode): boolean {
     if (isAtomish(node)) return true;
-    if (node.type !== 'script' || !isAtom(node.base) || node.sub) return false;
-    const sup = node.sup;
+    const inner = plain(node);
+    if (inner.type !== 'script' || !isAtom(inner.base) || inner.sub) return false;
+    const sup = inner.sup;
     return sup?.type === 'number' && (sup.value === '2' || (sup.value === '3' && !!this.lex.cubed));
   }
 
@@ -105,7 +119,8 @@ class Speaker {
     return cue ? `${text}, ${this.lex.end.sub}` : text;
   }
 
-  private needsTimes(previous: MathNode, next: MathNode): boolean {
+  private needsTimes(marked: MathNode, next: MathNode): boolean {
+    const previous = plain(marked);
     // These end in something an adjacent letter would read as part of.
     if (previous.type === 'fraction' || previous.type === 'function' || previous.type === 'binom') {
       return true;
@@ -169,9 +184,8 @@ class Speaker {
       case 'script': {
         // `f(x)^2` would otherwise be "f of x squared", which reads as f(x²).
         const base = this.say(node.base, false);
-        const parts = [
-          node.base.type === 'call' || node.base.type === 'function' ? `${base},` : base,
-        ];
+        const baseType = plain(node.base).type;
+        const parts = [baseType === 'call' || baseType === 'function' ? `${base},` : base];
         if (node.sub) {
           const complex = !isAtomish(node.sub);
           parts.push(this.subPhrase(node.sub, complex && (!!node.sup || !tail)));
@@ -274,6 +288,10 @@ class Speaker {
         const cols = node.rows[0]?.length ?? 0;
         return this.closed(lex.matrix(node.rows.length, cols, rows), lex.end.matrix, tail);
       }
+      case 'mark':
+        // Only the highlighted marks are still in the tree. The cues are always said, also at the
+        // end of the formula: a screen reader user can't see where the highlight stops.
+        return `${lex.highlighted}: ${this.say(node.content, true)}, ${lex.end.highlighted}`;
     }
   }
 }
@@ -285,7 +303,18 @@ class Speaker {
  * toSpeech(parse('f(x) = x^2/2'), 'en'); // "f of x equals x squared over 2"
  * toSpeech(parse('f(x) = x^2/2'), 'de'); // "f von x gleich x zum Quadrat durch 2"
  * ```
+ *
+ * A mark (`@id(...)`) is not spoken, with one exception: the ids in `highlighted` are announced, as
+ * "highlighted: b squared minus 4 a c, end highlighted", so that what is emphasized on the screen
+ * is not lost to someone who can't see it. Apart from the cues the text is the same as without marks.
  */
-export function toSpeech(node: MathNode, locale: MathLocale = 'en'): string {
-  return new Speaker(LEXICONS[locale]).say(node, true).replace(/\s+/g, ' ').trim();
+export function toSpeech(
+  node: MathNode,
+  locale: MathLocale = 'en',
+  highlighted: ReadonlySet<string> = NONE,
+): string {
+  return new Speaker(LEXICONS[locale])
+    .say(stripMarks(node, highlighted), true)
+    .replace(/\s+/g, ' ')
+    .trim();
 }

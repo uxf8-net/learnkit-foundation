@@ -318,19 +318,41 @@ describe('tokenize', () => {
     });
   });
 
+  describe('marks', () => {
+    it.each([
+      ['@a(x)', ['mark:a', 'open:(', 'variable:x', 'close:)']],
+      ['@disc', ['mark:disc']],
+      ['@step-2 @a_1 @B', ['mark:step-2', 'mark:a_1', 'mark:B']],
+      // The id stops before a trailing `-` or `_`, which then is an operator.
+      ['@a-(x)', ['mark:a', 'operator:-', 'open:(', 'variable:x', 'close:)']],
+      ['@a_', ['mark:a', 'operator:_']],
+      ['@a+b', ['mark:a', 'operator:+', 'variable:b']],
+    ])('reads %j', (input, expected) => {
+      expect(lex(input)).toEqual(expected);
+    });
+
+    it('records where the mark starts and ends', () => {
+      expect(tokenize('x + @disc(y)')[2]).toMatchObject({ type: 'mark', start: 4, end: 9 });
+    });
+
+    it.each([['@'], ['@1'], ['@ a'], ['@(x)'], ['@_a'], ['x @']])('rejects %j', (input) => {
+      expect(() => tokenize(input)).toThrow('Expected a name after "@"');
+    });
+  });
+
   describe('errors', () => {
-    it.each(['@', '$', '#', '&', '\\', '?', 'x = 1 $ 2'])('rejects %j', (input) => {
+    it.each(['$', '#', '&', '\\', '?', 'x = 1 $ 2'])('rejects %j', (input) => {
       expect(() => tokenize(input)).toThrow(MathSyntaxError);
     });
 
     it('says which character it stopped at, and where', () => {
       try {
-        tokenize('x + @');
+        tokenize('x + $');
         expect.unreachable();
       } catch (error) {
         expect(error).toBeInstanceOf(MathSyntaxError);
         expect((error as MathSyntaxError).position).toBe(4);
-        expect((error as MathSyntaxError).message).toBe('Unexpected character "@" at position 4');
+        expect((error as MathSyntaxError).message).toBe('Unexpected character "$" at position 4');
         expect((error as MathSyntaxError).name).toBe('MathSyntaxError');
       }
     });

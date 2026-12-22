@@ -172,6 +172,20 @@ export interface MatrixNode {
   rows: MathNode[][];
 }
 
+/**
+ * `@disc(b^2 - 4ac)`: a part of the formula with a name, so that it can be highlighted and clicked.
+ *
+ * A mark draws and reads exactly as its content does and adds no brackets; write them inside
+ * (`@m((a + b))`) to show them. It is an operand, like a group.
+ */
+export interface MarkNode {
+  type: 'mark';
+  id: string;
+  content: MathNode;
+  /** The content as written, without the surrounding whitespace: `b^2 - 4ac`. */
+  source: string;
+}
+
 export type MathNode =
   | NumberNode
   | VariableNode
@@ -194,4 +208,5 @@ export type MathNode =
   | LimitNode
   | BinomNode
   | VectorNode
-  | MatrixNode;
+  | MatrixNode
+  | MarkNode;

@@ -56,6 +56,8 @@ function show(node: MathNode | undefined): string {
       return `(binom ${show(node.top)} ${show(node.bottom)})`;
     case 'vector':
       return `(vec ${show(node.operand)})`;
+    case 'mark':
+      return `(@${node.id} ${show(node.content)})`;
     case 'matrix':
       return `(mat${node.brackets} ${node.rows.map((row) => `[${row.map(show).join(' ')}]`).join(' ')})`;
   }
@@ -555,6 +557,80 @@ describe('parse', () => {
     });
   });
 
+  describe('marks', () => {
+    it.each([
+      ['@a(x)', '(@a x)'],
+      ['@disc(b^2 - 4ac)', '(@disc (- (^ b 2) (& 4 a c)))'],
+      ['x = @r(1/2)', '(= x (@r (frac 1 2)))'],
+      ['@lhs(f(x)) = @rhs(2x)', '(= (@lhs (call f x)) (@rhs (& 2 x)))'],
+      // A mark is an operand: it takes part in products, powers, fractions and arguments.
+      ['2@m(x)', '(& 2 (@m x))'],
+      ['@m(x)^2', '(^ (@m x) 2)'],
+      ['x^@m(2)', '(^ x (@m 2))'],
+      ['@m(x)/@n(y)', '(frac (@m x) (@n y))'],
+      ['sqrt(@d(b^2 - 4ac))', '(sqrt (@d (- (^ b 2) (& 4 a c))))'],
+      ['sin @m(x)', '(fn sin sub=- sup=- (@m x))'],
+      ['sum(i=1..n) @t(a_i)', '(sum (= i 1) n (@t (_ a i)))'],
+      ['f(@m(x), y)', '(call f (@m x) y)'],
+      // Several marks, nested marks and one id twice.
+      ['@a(x) + @b(y)', '(+ (@a x) (@b y))'],
+      ['@a(x + @b(y))', '(@a (+ x (@b y)))'],
+      ['@x(a) + @x(b)', '(+ (@x a) (@x b))'],
+      // A mark holds anything a bracket holds, a list included.
+      ['@m(a, b)', '(@m (list a b))'],
+      ['@m(a = b)', '(@m (= a b))'],
+      ['@m( x )', '(@m x)'],
+    ])('reads %j', (input, expected) => {
+      expect(tree(input)).toBe(expected);
+    });
+
+    it('adds no brackets: they are written inside', () => {
+      expect(tree('@m((a + b))')).toBe('(@m (grp () (+ a b)))');
+    });
+
+    it('keeps the content as written', () => {
+      const node = parse('x = @d(  b^2 - 4ac )');
+      expect(node.type === 'relation' && node.right.type === 'mark' && node.right.source).toBe(
+        'b^2 - 4ac',
+      );
+    });
+
+    it('takes ids with digits, underscores and hyphens', () => {
+      expect(tree('@step-2(x) + @a_1(y) + @B(z)')).toBe('(+ (+ (@step-2 x) (@a_1 y)) (@B z))');
+    });
+
+    it.each([
+      ['@a', 'Expected "(" right after "@a" at position 2'],
+      ['@a x', 'Expected "(" right after "@a" at position 2'],
+      ['@a (x)', 'Expected "(" right after "@a" at position 2'],
+      ['@a[x]', 'Expected "(" right after "@a" at position 2'],
+      ['@a()', 'The mark "@a" is empty at position 0'],
+      ['x + @a()', 'The mark "@a" is empty at position 4'],
+      ['@a(x', 'Missing ")" at the end of the expression'],
+      ['@a(x]', 'Expected ")" but found "]" at position 4'],
+      ['@a(x))', 'Unexpected ")" at position 5'],
+      ['@(x)', 'Expected a name after "@" at position 0'],
+      ['@1(x)', 'Expected a name after "@" at position 0'],
+      ['x @', 'Expected a name after "@" at position 2'],
+      ['@a-(x)', 'Expected "(" right after "@a" at position 2'],
+    ])('rejects %j', (input, message) => {
+      expect(() => parse(input)).toThrow(message);
+    });
+
+    it('reports the position of an empty mark', () => {
+      try {
+        parse('x + @a()');
+        expect.unreachable();
+      } catch (error) {
+        expect((error as MathSyntaxError).position).toBe(4);
+      }
+    });
+
+    it('parses a formula without marks to the tree it always did', () => {
+      expect(JSON.stringify(parse('f(x) = 0.5x^2 + 2x - 1/2'))).not.toContain('"mark"');
+    });
+  });
+
   describe('errors', () => {
     it.each([
       ['+', 'Unexpected end of expression'],
@@ -573,7 +649,8 @@ describe('parse', () => {
     });
 
     it('passes on the tokenizer error for an unknown character', () => {
-      expect(() => parse('x @ y')).toThrow('Unexpected character "@" at position 2');
+      expect(() => parse('x $ y')).toThrow('Unexpected character "$" at position 2');
+      expect(() => parse('x @ y')).toThrow('Expected a name after "@" at position 2');
     });
 
     it('reports the position', () => {

@@ -10,7 +10,7 @@
 //   quotient     cluster ('/' cluster)*                          a/b, 3x/2
 //   cluster      factor factor*   (no space between them)        2ab, 3(x+1), n(n+1)
 //   factor       primary (('^'|'_') script | POSTFIX | call)*    x^2, a_n, n!, f(x)
-//   primary      number, letter, group, |x|, function, command
+//   primary      number, letter, group, |x|, function, command, mark   @disc(b^2 - 4ac)
 //
 // Two rules decide most of what authors will wonder about:
 //
@@ -30,6 +30,7 @@ import type {
   CallNode,
   FunctionNode,
   GroupNode,
+  MarkNode,
   MathNode,
   RelationNode,
   ScriptNode,
@@ -47,6 +48,7 @@ const NUMERIC_START: ReadonlySet<string> = new Set([
   'constant',
   'function',
   'command',
+  'mark',
   'open',
 ]);
 
@@ -403,6 +405,8 @@ class Parser {
         return this.parseFunction();
       case 'command':
         return this.parseCommand();
+      case 'mark':
+        return this.parseMark();
       default:
         return this.fail(token);
     }
@@ -417,6 +421,34 @@ class Parser {
       open: open.value as GroupNode['open'],
       close: close.value as GroupNode['close'],
       content,
+    };
+  }
+
+  /** `@id(...)`: the bracket must follow the id directly, and the content can't be empty. */
+  private parseMark(): MarkNode {
+    const mark = this.next();
+    const open = this.peek();
+    if (open.type !== 'open' || open.value !== '(' || open.start !== mark.end) {
+      throw new MathSyntaxError(
+        `Expected "(" right after "@${mark.value}" at position ${mark.end}`,
+        mark.end,
+      );
+    }
+    this.next();
+    const first = this.peek();
+    if (first.type === 'close' && first.value === ')') {
+      throw new MathSyntaxError(
+        `The mark "@${mark.value}" is empty at position ${mark.start}`,
+        mark.start,
+      );
+    }
+    const content = this.isolate(() => this.parseList());
+    const close = this.expectClose([')']);
+    return {
+      type: 'mark',
+      id: mark.value,
+      content,
+      source: this.input.slice(open.end, close.start).trim(),
     };
   }
 

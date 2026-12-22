@@ -17,6 +17,8 @@ export interface EndCues {
   binom: string;
   vector: string;
   matrix: string;
+  /** Closes a highlighted part, always said, as the part is announced as one. */
+  highlighted: string;
 }
 
 export interface Lexicon {
@@ -83,4 +85,9 @@ export interface Lexicon {
   matrix: (rows: number, cols: number, rowTexts: string[]) => string;
 
   end: EndCues;
+
+  /** Opens a highlighted part of the formula: "highlighted: b squared minus 4 a c, end highlighted". */
+  highlighted: string;
+  /** The label of the group of buttons for the parts of the formula, when it is interactive. */
+  marksGroup: string;
 }

@@ -12,6 +12,17 @@ const ml = (input: string): string => {
   return out.slice(MATH_OPEN.length, -'</math>'.length);
 };
 
+/** The markup without the wrapper rows of marks. */
+function withoutMarks(markup: string): string {
+  const stack: boolean[] = [];
+  return markup.replace(/<(\/?)([a-z]+)([^>]*)>/g, (tag, closing: string, _name, attrs: string) => {
+    if (closing) return stack.pop() ? '' : tag;
+    const isMark = attrs.includes('data-mark=');
+    stack.push(isMark);
+    return isMark ? '' : tag;
+  });
+}
+
 const IT = '<mo>⁢</mo>';
 const AF = (rspace: string) => `<mo lspace="0" rspace="${rspace}">⁡</mo>`;
 
@@ -344,6 +355,55 @@ describe('toMathML', () => {
     });
   });
 
+  describe('marks', () => {
+    it('wraps the content in one row that carries the id', () => {
+      expect(ml('@a(x)')).toBe('<mrow class="mark" data-mark="a"><mi>x</mi></mrow>');
+      expect(ml('@disc(b^2 - 4ac)')).toBe(
+        `<mrow class="mark" data-mark="disc"><mrow><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mrow><mn>4</mn>${IT}<mi>a</mi>${IT}<mi>c</mi></mrow></mrow></mrow>`,
+      );
+    });
+
+    it('draws nested marks and repeated ids', () => {
+      expect(ml('@a(x + @b(y))')).toBe(
+        '<mrow class="mark" data-mark="a"><mrow><mi>x</mi><mo>+</mo><mrow class="mark" data-mark="b"><mi>y</mi></mrow></mrow></mrow>',
+      );
+      expect(ml('@x(a) + @x(b)').match(/data-mark="x"/g)).toHaveLength(2);
+    });
+
+    it('escapes the id', () => {
+      // The tokenizer only allows letters, digits, `_` and `-`; the renderer must not rely on it.
+      const out = toMathML({
+        type: 'mark',
+        id: 'a"><b',
+        content: { type: 'variable', name: 'x' },
+        source: 'x',
+      });
+      expect(out).toContain('data-mark="a&quot;&gt;&lt;b"');
+    });
+
+    // A mark must change nothing about how the formula is laid out, so the markup of a marked formula
+    // is the one of the plain formula plus the wrapper rows. (Checked in real browsers with the
+    // widths of the rendered formulas; see the end-to-end suite.)
+    it.each([
+      ['@a(x) + y', 'x + y'],
+      ['x + @a(y)', 'x + y'],
+      ['x - @a(-y)', 'x - -y'],
+      ['@a(-x) + y', '-x + y'],
+      ['@a(n!) + 1', 'n! + 1'],
+      ['@a(50%) + 1', '50% + 1'],
+      ['x = (-b +- sqrt(@d(b^2 - 4ac))) / (2a)', 'x = (-b +- sqrt(b^2 - 4ac)) / (2a)'],
+      ['@n(-b +- sqrt(b^2 - 4ac)) / @den(2a)', '(-b +- sqrt(b^2 - 4ac)) / (2a)'],
+      ['@m(x)^@e(2) + @i(sum(i=1..n) a_i)', 'x^2 + sum(i=1..n) a_i'],
+      ['@a(x) @b(y) + 2@c(z)', 'x y + 2z'],
+      ['sin @m(x) + @f(f(x))', 'sin x + f(x)'],
+      ['@l(1) * @r(2) mod @q(3)', '1 * 2 mod 3'],
+      ['@v(vec(v)) + @mm(mat(1,2;3,4))', 'vec(v) + mat(1,2;3,4)'],
+      ['@a(|x|) + |@b(y)|', '|x| + |y|'],
+    ])('draws %j as %j with wrappers', (marked, plain) => {
+      expect(withoutMarks(ml(marked))).toBe(ml(plain));
+    });
+  });
+
   describe('well-formedness', () => {
     const formulas = [
       'f(x) = 0.5x^2 + 2x - 1/2',
@@ -361,6 +421,7 @@ describe('toMathML', () => {
       '|x - 1| <= 2',
       'vec(F) = m vec(a)',
       'binom(n, k) = n! / (k! (n-k)!)',
+      'x = (-b +- sqrt(@d(b^2 - 4ac))) / (2a)',
       'root(3, 27) = 3',
       'x = [0, 1)',
       '50% + 90° mod 360',
