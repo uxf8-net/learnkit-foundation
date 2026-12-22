@@ -1,5 +1,11 @@
 # @uxf8/learn.ui
 
+## 0.2.0
+
+### Minor Changes
+
+- 57db61d: `lk-math`: named parts of a formula can be highlighted and clicked. Write `@id(...)` around a part of the expression (`x = (-b +- sqrt(@disc(b^2 - 4ac))) / (2a)`); the formula looks and reads the same until it is put to use. The new `highlight` prop lights marks up (`"disc"`, or `"disc:success"` with a tone: `accent`, `success`, `warning`, `error`, `info`, `muted`) and the spoken form says which parts are lit. The new `interactive` prop makes the marks activatable: a click fires `lk-mark-activate` (`id`, `source`, `spoken`, `origin`), and a hidden list of buttons, one per mark, does the same for the keyboard and assistive technology, with the focus drawn on the formula. Two new parts, `mark` and `mark-highlighted`.
+
 ## 0.1.0
 
 ### Minor Changes
