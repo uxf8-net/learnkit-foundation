@@ -8,9 +8,11 @@ import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { Span } from "./components/lk-grid-item/lk-grid-item";
 import { Level, Size } from "./components/lk-heading/lk-heading";
 import { MathLocale } from "./utils/math/locales";
+import { MarkActivateDetail } from "./utils/math/marks";
 export { Span } from "./components/lk-grid-item/lk-grid-item";
 export { Level, Size } from "./components/lk-heading/lk-heading";
 export { MathLocale } from "./utils/math/locales";
+export { MarkActivateDetail } from "./utils/math/marks";
 export namespace Components {
     /**
      * A button for triggering actions or submitting forms.
@@ -371,6 +373,12 @@ export namespace Components {
      * The formula is drawn as MathML, which every current browser renders natively, so there is nothing
      * to load. Assistive technology gets a spoken form of the same formula ("f of x equals ...") in the
      * language of the page; set `label` to replace it with your own wording.
+     * Parts of the formula can be named with `@id(...)`, as in `x = (-b +- sqrt(@disc(b^2 - 4ac))) / (2a)`.
+     * A named part, a mark, looks and reads like what is inside it, until it is put to use in one of two
+     * ways. `highlight` lights marks up, for example the part a step of a solution is about, and the
+     * spoken form says which parts are lit. `interactive` lets a mark be activated, by a click on it or
+     * with the keyboard through a list of buttons for the marks that sits next to the formula, which
+     * fires `lk-mark-activate`. What happens then is up to the page.
      * An expression that can't be read is shown as typed, in a monospace font, and a warning naming the
      * position goes to the console. Text inside the element is hidden once the component has loaded, so
      * it can hold the same formula as a fallback for before then. The syntax is described on the
@@ -387,6 +395,15 @@ export namespace Components {
           * @default ''
          */
         "expression": string;
+        /**
+          * The marks to light up, as ids separated by spaces or commas (`"disc rhs"`), or as an array. `id:tone` gives a mark a color: `accent` (the default), `success`, `warning`, `error`, `info` or `muted`, as in `"disc:success rhs:error"`. An id that no mark has is ignored, so a step of a solution can name a part that the next expression doesn't have. It changes what is drawn and announced, not the formula, so setting it again and again is cheap.
+         */
+        "highlight"?: string | string[];
+        /**
+          * Makes the marks activatable: a click on a mark fires `lk-mark-activate`, and a list of buttons with the same effect, one per mark and named by what it contains, is added for the keyboard and assistive technology. Marks that aren't highlighted show a hover cue only. Without marks in the expression there is nothing to activate.
+          * @default false
+         */
+        "interactive": boolean;
         /**
           * Replaces the generated spoken form as the accessible name of the formula.
          */
@@ -724,6 +741,10 @@ export namespace Components {
         "value": string;
     }
 }
+export interface LkMathCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLLkMathElement;
+}
 declare global {
     /**
      * A button for triggering actions or submitting forms.
@@ -846,17 +867,34 @@ declare global {
         prototype: HTMLLkInputElement;
         new (): HTMLLkInputElement;
     };
+    interface HTMLLkMathElementEventMap {
+        "lk-mark-activate": MarkActivateDetail;
+    }
     /**
      * A mathematical expression, typeset from a plain-text formula such as `f(x) = 0.5x^2 + 2x - 1/2`.
      * The formula is drawn as MathML, which every current browser renders natively, so there is nothing
      * to load. Assistive technology gets a spoken form of the same formula ("f of x equals ...") in the
      * language of the page; set `label` to replace it with your own wording.
+     * Parts of the formula can be named with `@id(...)`, as in `x = (-b +- sqrt(@disc(b^2 - 4ac))) / (2a)`.
+     * A named part, a mark, looks and reads like what is inside it, until it is put to use in one of two
+     * ways. `highlight` lights marks up, for example the part a step of a solution is about, and the
+     * spoken form says which parts are lit. `interactive` lets a mark be activated, by a click on it or
+     * with the keyboard through a list of buttons for the marks that sits next to the formula, which
+     * fires `lk-mark-activate`. What happens then is up to the page.
      * An expression that can't be read is shown as typed, in a monospace font, and a warning naming the
      * position goes to the console. Text inside the element is hidden once the component has loaded, so
      * it can hold the same formula as a fallback for before then. The syntax is described on the
      * "Components / Math display / Syntax" page.
      */
     interface HTMLLkMathElement extends Components.LkMath, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLLkMathElementEventMap>(type: K, listener: (this: HTMLLkMathElement, ev: LkMathCustomEvent<HTMLLkMathElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLLkMathElementEventMap>(type: K, listener: (this: HTMLLkMathElement, ev: LkMathCustomEvent<HTMLLkMathElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLLkMathElement: {
         prototype: HTMLLkMathElement;
@@ -1352,6 +1390,12 @@ declare namespace LocalJSX {
      * The formula is drawn as MathML, which every current browser renders natively, so there is nothing
      * to load. Assistive technology gets a spoken form of the same formula ("f of x equals ...") in the
      * language of the page; set `label` to replace it with your own wording.
+     * Parts of the formula can be named with `@id(...)`, as in `x = (-b +- sqrt(@disc(b^2 - 4ac))) / (2a)`.
+     * A named part, a mark, looks and reads like what is inside it, until it is put to use in one of two
+     * ways. `highlight` lights marks up, for example the part a step of a solution is about, and the
+     * spoken form says which parts are lit. `interactive` lets a mark be activated, by a click on it or
+     * with the keyboard through a list of buttons for the marks that sits next to the formula, which
+     * fires `lk-mark-activate`. What happens then is up to the page.
      * An expression that can't be read is shown as typed, in a monospace font, and a warning naming the
      * position goes to the console. Text inside the element is hidden once the component has loaded, so
      * it can hold the same formula as a fallback for before then. The syntax is described on the
@@ -1369,6 +1413,15 @@ declare namespace LocalJSX {
          */
         "expression"?: string;
         /**
+          * The marks to light up, as ids separated by spaces or commas (`"disc rhs"`), or as an array. `id:tone` gives a mark a color: `accent` (the default), `success`, `warning`, `error`, `info` or `muted`, as in `"disc:success rhs:error"`. An id that no mark has is ignored, so a step of a solution can name a part that the next expression doesn't have. It changes what is drawn and announced, not the formula, so setting it again and again is cheap.
+         */
+        "highlight"?: string | string[];
+        /**
+          * Makes the marks activatable: a click on a mark fires `lk-mark-activate`, and a list of buttons with the same effect, one per mark and named by what it contains, is added for the keyboard and assistive technology. Marks that aren't highlighted show a hover cue only. Without marks in the expression there is nothing to activate.
+          * @default false
+         */
+        "interactive"?: boolean;
+        /**
           * Replaces the generated spoken form as the accessible name of the formula.
          */
         "label"?: string;
@@ -1376,6 +1429,10 @@ declare namespace LocalJSX {
           * Language of the spoken form. Defaults to the `lang` of the closest element that has one, up to the document's; languages without a spoken form use English. It is read when the formula renders, so set it explicitly if `lang` changes later.
          */
         "locale"?: MathLocale;
+        /**
+          * Fired when a mark is activated. The detail has the `id` of the mark, its content as written (`source`), its content in words (`spoken`) and the `origin`, `pointer` or `keyboard`. The event bubbles and crosses the shadow boundary; the component keeps no selection of its own, so set `highlight` in the handler to show one.
+         */
+        "onLk-mark-activate"?: (event: LkMathCustomEvent<MarkActivateDetail>) => void;
     }
     /**
      * A paragraph of text with a consistent line length and vertical rhythm.
@@ -1796,6 +1853,8 @@ declare namespace LocalJSX {
         "display": 'inline' | 'block';
         "locale": MathLocale;
         "label": string;
+        "highlight": string | string[];
+        "interactive": boolean;
     }
     interface LkParagraphAttributes {
         "variant": 'body' | 'lead' | 'small';
@@ -1965,6 +2024,12 @@ declare module "@stencil/core" {
              * The formula is drawn as MathML, which every current browser renders natively, so there is nothing
              * to load. Assistive technology gets a spoken form of the same formula ("f of x equals ...") in the
              * language of the page; set `label` to replace it with your own wording.
+             * Parts of the formula can be named with `@id(...)`, as in `x = (-b +- sqrt(@disc(b^2 - 4ac))) / (2a)`.
+             * A named part, a mark, looks and reads like what is inside it, until it is put to use in one of two
+             * ways. `highlight` lights marks up, for example the part a step of a solution is about, and the
+             * spoken form says which parts are lit. `interactive` lets a mark be activated, by a click on it or
+             * with the keyboard through a list of buttons for the marks that sits next to the formula, which
+             * fires `lk-mark-activate`. What happens then is up to the page.
              * An expression that can't be read is shown as typed, in a monospace font, and a warning naming the
              * position goes to the console. Text inside the element is hidden once the component has loaded, so
              * it can hold the same formula as a fallback for before then. The syntax is described on the

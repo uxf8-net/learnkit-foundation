@@ -35,3 +35,98 @@ math {
   font-size: var(--lk-text-sm);
   text-decoration: underline wavy;
 }
+
+// A hidden list of buttons, one per mark, for the keyboard and assistive technology: the typeset
+// formula is aria-hidden, and focusable content can't sit inside it. Focus on a button is drawn on
+// the mark it stands for (`.focus`, below).
+.parts {
+  position: absolute;
+  min-inline-size: 0;
+  border: 0;
+  padding: 0;
+  inline-size: var(--lk-border-width-thin);
+  block-size: var(--lk-border-width-thin);
+  margin: calc(-1 * var(--lk-border-width-thin));
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// A mark is a row around part of the formula. Inline padding with an equal negative margin gives the
+// highlight room to breathe without moving anything: the width is that of the formula without marks.
+// (Not in the block direction: the engines lay out padding and margins on MathML's rows differently
+// there, and a marked formula came out a few pixels shorter or taller than the plain one.)
+.mark {
+  --_pad: var(--lk-space-1);
+  --_bg: var(--lk-color-action-subtle);
+  --_fg: var(--lk-color-action);
+  margin-inline: calc(-1 * var(--_pad));
+  padding-inline: var(--_pad);
+  border-radius: var(--lk-radius-sm);
+  transition:
+    background-color var(--lk-duration-fast) var(--lk-ease-standard),
+    color var(--lk-duration-fast) var(--lk-ease-standard),
+    box-shadow var(--lk-duration-fast) var(--lk-ease-standard);
+}
+
+// Tones are status roles of the theme; every pair is in the contrast tests (`contrast-pairs.ts`).
+.mark[data-tone="muted"] {
+  --_bg: var(--lk-color-surface-subtle);
+  --_fg: var(--lk-color-text-muted);
+}
+
+@each $tone in "success", "warning", "error", "info" {
+  .mark[data-tone="#{$tone}"] {
+    --_bg: var(--lk-color-#{$tone}-surface);
+    --_fg: var(--lk-color-#{$tone});
+  }
+}
+
+// A highlight is a tint and a line along the bottom, so it doesn't rest on color alone. (An
+// underline from `text-decoration` would run through fraction bars and under every glyph on its own.)
+.mark.lit {
+  background-color: var(--_bg);
+  color: var(--_fg);
+  box-shadow: inset 0 calc(-1 * var(--lk-border-width-medium)) 0 currentColor;
+}
+
+// Inline, the element's own box can reach above and below the line at no cost (vertical padding of an
+// inline box does not move the lines), which is the room a click beside a small mark has. A block
+// formula has no such room: padding there would move what is around it.
+:host([interactive]:not([display="block"])) {
+  padding-block: var(--lk-space-2);
+}
+
+// An interactive mark shows that it can be clicked. The hit area reaches past what is drawn too, which
+// the component works out itself on a click (see `onPointer`): it can't be done with the box.
+:host([interactive]) .mark {
+  cursor: pointer;
+}
+
+// Only the innermost mark under the pointer reacts.
+@media (hover: hover) {
+  :host([interactive]) .mark:hover:not(:has(.mark:hover)):not(.lit) {
+    background-color: var(--lk-color-surface-subtle);
+    box-shadow: inset 0 calc(-1 * var(--lk-border-width-thin)) 0 var(--lk-color-border-strong);
+  }
+}
+
+// The focus of a button of the list, shown on the formula.
+.mark.focus {
+  outline: var(--lk-focus-ring-width) solid var(--lk-color-border-focus);
+  outline-offset: var(--lk-focus-ring-offset);
+}
+
+// Forced colors drop backgrounds and shadows: a highlight is a dashed outline, the focus a solid one.
+@media (forced-colors: active) {
+  .mark.lit {
+    background: none;
+    box-shadow: none;
+    outline: var(--lk-border-width-medium) dashed CanvasText;
+    outline-offset: var(--lk-focus-ring-offset);
+  }
+
+  .mark.focus {
+    outline: var(--lk-focus-ring-width) solid Highlight;
+  }
+}
