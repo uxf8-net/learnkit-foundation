@@ -82,12 +82,12 @@ math {
   }
 }
 
-// A highlight is a tint and a line along the bottom, so it doesn't rest on color alone. (An
-// underline from `text-decoration` would run through fraction bars and under every glyph on its own.)
+// A highlight is a tint and the tone's text color (and the spoken form says so). There is no line under it:
+// a line along the bottom of the box sat right under the glyphs and its gap could not be set without
+// changing the height of the formula. To add one, style the part: `::part(mark-highlighted)`.
 .mark.lit {
   background-color: var(--_bg);
   color: var(--_fg);
-  box-shadow: inset 0 calc(-1 * var(--lk-border-width-medium)) 0 currentColor;
 }
 
 // Inline, the element's own box can reach above and below the line at no cost (vertical padding of an

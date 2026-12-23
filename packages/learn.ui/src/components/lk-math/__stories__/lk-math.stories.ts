@@ -292,8 +292,6 @@ export const Highlighted: Story = {
     expect(part(accent, 'math')?.getAttribute('aria-label')).toContain(
       'highlighted: b squared minus 4 a c, end highlighted',
     );
-    // The line under the highlight is more than color.
-    expect(getComputedStyle(marks(accent)[0] as HTMLElement).boxShadow).not.toBe('none');
     // Highlighting moves nothing: the formula is as wide as the same formula with no marks.
     const plain = hosts[6] as HTMLElement;
     const width = (host: HTMLElement) =>

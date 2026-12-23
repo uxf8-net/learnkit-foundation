@@ -206,7 +206,7 @@ test.describe('layout', () => {
 });
 
 test.describe('how a highlight looks', () => {
-  test('is a tint and a line, in both themes', async ({ page }) => {
+  test('is a tint with no line under it, in both themes', async ({ page }) => {
     await mount(
       page,
       `<lk-math display="block" expression="${QUADRATIC}" highlight="disc"></lk-math>`,
@@ -218,7 +218,7 @@ test.describe('how a highlight looks', () => {
         return { background: s.backgroundColor, shadow: s.boxShadow };
       });
       expect(style.background, theme).not.toBe('rgba(0, 0, 0, 0)');
-      expect(style.shadow, theme).not.toBe('none');
+      expect(style.shadow, theme).toBe('none');
     }
   });
 
