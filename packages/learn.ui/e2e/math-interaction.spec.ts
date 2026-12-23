@@ -150,10 +150,23 @@ test.describe('pointer', () => {
     expect(box.width + 16).toBeGreaterThanOrEqual(24);
     expect(box.height + 16).toBeGreaterThanOrEqual(24);
     const middle = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-    await page.mouse.click(box.x - 7, middle.y);
-    await page.mouse.click(box.x + box.width + 7, middle.y);
-    await page.mouse.click(middle.x, box.y - 7);
-    await page.mouse.click(middle.x, box.y + box.height + 7);
+    // Each side on its own, so a failure names the side, with the boxes that decide it (the host's
+    // box, padding included, is as far as a click reaches).
+    const host = (await page.locator('lk-math').boundingBox()) as Box;
+    const sides: Array<[string, number, number]> = [
+      ['left', box.x - 7, middle.y],
+      ['right', box.x + box.width + 7, middle.y],
+      ['above', middle.x, box.y - 7],
+      ['below', middle.x, box.y + box.height + 7],
+    ];
+    for (const [side, x, y] of sides) {
+      const before = (await activations(page)).length;
+      await page.mouse.click(x, y);
+      expect(
+        (await activations(page)).length,
+        `a click 7 px ${side} of the mark; mark ${JSON.stringify(box)}, host ${JSON.stringify(host)}`,
+      ).toBe(before + 1);
+    }
     // Beyond that, nothing: the paragraph's text next to it keeps its clicks.
     await page.mouse.click(box.x - 25, middle.y);
     expect(await activations(page)).toEqual(['a/pointer', 'a/pointer', 'a/pointer', 'a/pointer']);
