@@ -55,7 +55,9 @@ math {
 // A mark is a row around part of the formula. Inline padding with an equal negative margin gives the
 // highlight room to breathe without moving anything: the width is that of the formula without marks.
 // (Not in the block direction: the engines lay out padding and margins on MathML's rows differently
-// there, and a marked formula came out a few pixels shorter or taller than the plain one.)
+// there, and a marked formula came out a few pixels shorter or taller than the plain one: even 2px
+// above and below made a formula with marks in a root or a fraction 14px taller in Chromium and WebKit and
+// 2px in Firefox. A page that wants the room can set `padding-block` on `::part(mark)`, and accepts that.)
 .mark {
   --_pad: var(--lk-space-1);
   --_bg: var(--lk-color-action-subtle);
@@ -65,8 +67,7 @@ math {
   border-radius: var(--lk-radius-sm);
   transition:
     background-color var(--lk-duration-fast) var(--lk-ease-standard),
-    color var(--lk-duration-fast) var(--lk-ease-standard),
-    box-shadow var(--lk-duration-fast) var(--lk-ease-standard);
+    color var(--lk-duration-fast) var(--lk-ease-standard);
 }
 
 // Tones are status roles of the theme; every pair is in the contrast tests (`contrast-pairs.ts`).
@@ -82,12 +83,12 @@ math {
   }
 }
 
-// A highlight is a tint and a line along the bottom, so it doesn't rest on color alone. (An
-// underline from `text-decoration` would run through fraction bars and under every glyph on its own.)
+// A highlight is a tint and the tone's text color (and the spoken form says so). There is no line under it:
+// a line along the bottom of the box sat right under the glyphs and its gap could not be set without
+// changing the height of the formula. To add one, style the part: `::part(mark-highlighted)`.
 .mark.lit {
   background-color: var(--_bg);
   color: var(--_fg);
-  box-shadow: inset 0 calc(-1 * var(--lk-border-width-medium)) 0 currentColor;
 }
 
 // Inline, the element's own box can reach above and below the line at no cost (vertical padding of an
@@ -107,7 +108,6 @@ math {
 @media (hover: hover) {
   :host([interactive]) .mark:hover:not(:has(.mark:hover)):not(.lit) {
     background-color: var(--lk-color-surface-subtle);
-    box-shadow: inset 0 calc(-1 * var(--lk-border-width-thin)) 0 var(--lk-color-border-strong);
   }
 }
 
@@ -121,7 +121,6 @@ math {
 @media (forced-colors: active) {
   .mark.lit {
     background: none;
-    box-shadow: none;
     outline: var(--lk-border-width-medium) dashed CanvasText;
     outline-offset: var(--lk-focus-ring-offset);
   }
