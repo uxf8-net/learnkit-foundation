@@ -1,5 +1,11 @@
 # @uxf8/learn.ui
 
+## 0.2.2
+
+### Patch Changes
+
+- d855a73: `lk-math`: a highlighted part and a hovered part of an interactive formula no longer have a line along their bottom edge; a highlight is the tint and the tone's text color only, and a hover is a light background. A page that wants a line can style `lk-math::part(mark-highlighted)`.
+
 ## 0.2.1
 
 ### Patch Changes
