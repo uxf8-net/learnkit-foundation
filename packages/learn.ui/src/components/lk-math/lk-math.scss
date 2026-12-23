@@ -55,7 +55,9 @@ math {
 // A mark is a row around part of the formula. Inline padding with an equal negative margin gives the
 // highlight room to breathe without moving anything: the width is that of the formula without marks.
 // (Not in the block direction: the engines lay out padding and margins on MathML's rows differently
-// there, and a marked formula came out a few pixels shorter or taller than the plain one.)
+// there, and a marked formula came out a few pixels shorter or taller than the plain one: even 2px
+// above and below made a formula with marks in a root or a fraction 14px taller in Chromium and WebKit and
+// 2px in Firefox. A page that wants the room can set `padding-block` on `::part(mark)`, and accepts that.)
 .mark {
   --_pad: var(--lk-space-1);
   --_bg: var(--lk-color-action-subtle);
