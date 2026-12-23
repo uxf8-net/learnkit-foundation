@@ -65,8 +65,7 @@ math {
   border-radius: var(--lk-radius-sm);
   transition:
     background-color var(--lk-duration-fast) var(--lk-ease-standard),
-    color var(--lk-duration-fast) var(--lk-ease-standard),
-    box-shadow var(--lk-duration-fast) var(--lk-ease-standard);
+    color var(--lk-duration-fast) var(--lk-ease-standard);
 }
 
 // Tones are status roles of the theme; every pair is in the contrast tests (`contrast-pairs.ts`).
@@ -107,7 +106,6 @@ math {
 @media (hover: hover) {
   :host([interactive]) .mark:hover:not(:has(.mark:hover)):not(.lit) {
     background-color: var(--lk-color-surface-subtle);
-    box-shadow: inset 0 calc(-1 * var(--lk-border-width-thin)) 0 var(--lk-color-border-strong);
   }
 }
 
@@ -121,7 +119,6 @@ math {
 @media (forced-colors: active) {
   .mark.lit {
     background: none;
-    box-shadow: none;
     outline: var(--lk-border-width-medium) dashed CanvasText;
     outline-offset: var(--lk-focus-ring-offset);
   }
