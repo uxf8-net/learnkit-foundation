@@ -1,5 +1,11 @@
 # @uxf8/learn.ui
 
+## 0.2.1
+
+### Patch Changes
+
+- No change to the components. This release is published through npm trusted publishing (OIDC) from GitHub Actions, with provenance, instead of with a token.
+
 ## 0.2.0
 
 ### Minor Changes
