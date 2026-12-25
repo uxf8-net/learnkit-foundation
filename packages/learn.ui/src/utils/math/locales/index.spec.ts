@@ -28,3 +28,23 @@ describe('locales', () => {
     expect(Object.keys(LEXICONS).sort()).toEqual([...MATH_LOCALES].sort());
   });
 });
+
+describe('keyboard words', () => {
+  it.each(MATH_LOCALES)('are complete in %s', (locale) => {
+    const { keyboard } = LEXICONS[locale];
+    for (const word of [
+      keyboard.group,
+      keyboard.suggestions,
+      keyboard.cleared,
+      keyboard.bracketsInside,
+    ]) {
+      expect(word).not.toBe('');
+    }
+    for (const word of [...Object.values(keyboard.pages), ...Object.values(keyboard.keys)]) {
+      expect(word).not.toBe('');
+    }
+    expect(keyboard.capital('delta')).toContain('delta'.slice(1));
+    expect(keyboard.deleted('square root')).toContain('square root');
+    expect(keyboard.decimalCommaHint('0.5')).toContain('0.5');
+  });
+});
