@@ -52,6 +52,8 @@ export type KeyWord =
 export interface KeyboardWords {
   /** The label of the whole keyboard. */
   group: string;
+  /** The label of the tabs that switch between the pages of keys. */
+  pagesGroup: string;
   /** The label of the row of suggested keys. */
   suggestions: string;
   pages: Readonly<Record<KeyPageId, string>>;

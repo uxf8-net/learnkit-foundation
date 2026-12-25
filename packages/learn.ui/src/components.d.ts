@@ -9,10 +9,12 @@ import { Span } from "./components/lk-grid-item/lk-grid-item";
 import { Level, Size } from "./components/lk-heading/lk-heading";
 import { MathLocale } from "./utils/math/locales";
 import { MarkActivateDetail } from "./utils/math/marks";
+import { FieldState, KeyPage, KeyPressDetail, LayoutPreset } from "./utils/math/keys";
 export { Span } from "./components/lk-grid-item/lk-grid-item";
 export { Level, Size } from "./components/lk-heading/lk-heading";
 export { MathLocale } from "./utils/math/locales";
 export { MarkActivateDetail } from "./utils/math/marks";
+export { FieldState, KeyPage, KeyPressDetail, LayoutPreset } from "./utils/math/keys";
 export namespace Components {
     /**
      * A button for triggering actions or submitting forms.
@@ -414,6 +416,71 @@ export namespace Components {
         "locale"?: MathLocale;
     }
     /**
+     * A keyboard for math formulas, for typing in the syntax of `lk-math` without knowing it: digits, the
+     * operators, a square root or a fraction as one key, letters, functions, Greek letters, and the keys every
+     * keyboard has. A row of suggested keys follows what has been typed, and a key that would be a mistake at
+     * the caret (a power after a plus sign) is dimmed.
+     * The keyboard has no text of its own. A press fires `lk-key`, and the detail tells what the text and the
+     * selection become, so a field can apply it: give the keyboard the `value` and the selection the field
+     * has, and set them again after every change. `lk-math-input` does all of this. To type into a native
+     * `input` or `textarea` without writing code, set `for` to its id.
+     * It is one tab stop: Tab enters at the last key used, the arrow keys move over the keys, Home and End
+     * go to the ends of a row, and Escape leaves for the field. A polite status line says what a key did
+     * ("deleted square root"). The keys are named in words, in English or German, as the page's `lang` says.
+     */
+    interface LkMathKeyboard {
+        /**
+          * What a press of `keyId` makes of `state`, without pressing: the text, the selection and what was removed.
+         */
+        "apply": (state: FieldState, keyId: string) => Promise<FieldState & { removed: string; }>;
+        /**
+          * Makes every key inert.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Keys to leave out, by id (`"sqrt fraction"`, or an array): they are not shown at all, because a visibly unavailable key would give away that there is something to find. A page left without keys disappears.
+          * @default []
+         */
+        "disabledKeys": string | string[];
+        /**
+          * The id of a native `input` or `textarea` (in the same document or shadow tree) to type into. The keyboard then reads its text and selection and writes every key into it, with the same `input` event as typing, unless a handler of `lk-key` calls `preventDefault`. It does not change the field's `inputmode`.
+         */
+        "for"?: string;
+        /**
+          * Which keys: `numpad` (digits, the point, plus and minus), `basic` (school arithmetic and a few letters), `algebra` (adds functions and relations) or `full` (everything the syntax can say). Set the property to an array of pages (`{ id, label, keys }`, rows of keys) for a layout of your own.
+          * @default 'full'
+         */
+        "layout": LayoutPreset | KeyPage[];
+        /**
+          * Language of the key names and messages. Defaults to the `lang` of the closest element that has one, up to the document's; languages without words here use English.
+         */
+        "locale"?: MathLocale;
+        /**
+          * The id of the page of keys that is shown (`numbers`, `letters`, ...). The first page by default; it changes when a tab is pressed.
+          * @default ''
+         */
+        "page": string;
+        /**
+          * Where the selection ends; the same as `selectionStart` if not set. Not needed with `for`.
+         */
+        "selectionEnd"?: number;
+        /**
+          * Where the caret or the selection starts in `value`; the end of the text if not set. Not needed with `for`.
+         */
+        "selectionStart"?: number;
+        /**
+          * Shows the row of suggested keys above the page.
+          * @default true
+         */
+        "suggestions": boolean;
+        /**
+          * The text the keys are judged against: what the field holds now. Not needed with `for`.
+          * @default ''
+         */
+        "value": string;
+    }
+    /**
      * A paragraph of text with a consistent line length and vertical rhythm.
      * Renders a native `<p>`. Consecutive paragraphs are separated by one spacing step, and the last
      * one has no trailing margin. Override the line length with `--lk-paragraph-measure`.
@@ -745,6 +812,10 @@ export interface LkMathCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLLkMathElement;
 }
+export interface LkMathKeyboardCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLLkMathKeyboardElement;
+}
 declare global {
     /**
      * A button for triggering actions or submitting forms.
@@ -900,6 +971,38 @@ declare global {
         prototype: HTMLLkMathElement;
         new (): HTMLLkMathElement;
     };
+    interface HTMLLkMathKeyboardElementEventMap {
+        "lk-key": KeyPressDetail;
+        "lk-page-change": { page: string };
+        "lk-keyboard-exit": void;
+    }
+    /**
+     * A keyboard for math formulas, for typing in the syntax of `lk-math` without knowing it: digits, the
+     * operators, a square root or a fraction as one key, letters, functions, Greek letters, and the keys every
+     * keyboard has. A row of suggested keys follows what has been typed, and a key that would be a mistake at
+     * the caret (a power after a plus sign) is dimmed.
+     * The keyboard has no text of its own. A press fires `lk-key`, and the detail tells what the text and the
+     * selection become, so a field can apply it: give the keyboard the `value` and the selection the field
+     * has, and set them again after every change. `lk-math-input` does all of this. To type into a native
+     * `input` or `textarea` without writing code, set `for` to its id.
+     * It is one tab stop: Tab enters at the last key used, the arrow keys move over the keys, Home and End
+     * go to the ends of a row, and Escape leaves for the field. A polite status line says what a key did
+     * ("deleted square root"). The keys are named in words, in English or German, as the page's `lang` says.
+     */
+    interface HTMLLkMathKeyboardElement extends Components.LkMathKeyboard, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLLkMathKeyboardElementEventMap>(type: K, listener: (this: HTMLLkMathKeyboardElement, ev: LkMathKeyboardCustomEvent<HTMLLkMathKeyboardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLLkMathKeyboardElementEventMap>(type: K, listener: (this: HTMLLkMathKeyboardElement, ev: LkMathKeyboardCustomEvent<HTMLLkMathKeyboardElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLLkMathKeyboardElement: {
+        prototype: HTMLLkMathKeyboardElement;
+        new (): HTMLLkMathKeyboardElement;
+    };
     /**
      * A paragraph of text with a consistent line length and vertical rhythm.
      * Renders a native `<p>`. Consecutive paragraphs are separated by one spacing step, and the last
@@ -1006,6 +1109,7 @@ declare global {
         "lk-heading": HTMLLkHeadingElement;
         "lk-input": HTMLLkInputElement;
         "lk-math": HTMLLkMathElement;
+        "lk-math-keyboard": HTMLLkMathKeyboardElement;
         "lk-paragraph": HTMLLkParagraphElement;
         "lk-radio": HTMLLkRadioElement;
         "lk-radio-group": HTMLLkRadioGroupElement;
@@ -1435,6 +1539,79 @@ declare namespace LocalJSX {
         "onLk-mark-activate"?: (event: LkMathCustomEvent<MarkActivateDetail>) => void;
     }
     /**
+     * A keyboard for math formulas, for typing in the syntax of `lk-math` without knowing it: digits, the
+     * operators, a square root or a fraction as one key, letters, functions, Greek letters, and the keys every
+     * keyboard has. A row of suggested keys follows what has been typed, and a key that would be a mistake at
+     * the caret (a power after a plus sign) is dimmed.
+     * The keyboard has no text of its own. A press fires `lk-key`, and the detail tells what the text and the
+     * selection become, so a field can apply it: give the keyboard the `value` and the selection the field
+     * has, and set them again after every change. `lk-math-input` does all of this. To type into a native
+     * `input` or `textarea` without writing code, set `for` to its id.
+     * It is one tab stop: Tab enters at the last key used, the arrow keys move over the keys, Home and End
+     * go to the ends of a row, and Escape leaves for the field. A polite status line says what a key did
+     * ("deleted square root"). The keys are named in words, in English or German, as the page's `lang` says.
+     */
+    interface LkMathKeyboard {
+        /**
+          * Makes every key inert.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Keys to leave out, by id (`"sqrt fraction"`, or an array): they are not shown at all, because a visibly unavailable key would give away that there is something to find. A page left without keys disappears.
+          * @default []
+         */
+        "disabledKeys"?: string | string[];
+        /**
+          * The id of a native `input` or `textarea` (in the same document or shadow tree) to type into. The keyboard then reads its text and selection and writes every key into it, with the same `input` event as typing, unless a handler of `lk-key` calls `preventDefault`. It does not change the field's `inputmode`.
+         */
+        "for"?: string;
+        /**
+          * Which keys: `numpad` (digits, the point, plus and minus), `basic` (school arithmetic and a few letters), `algebra` (adds functions and relations) or `full` (everything the syntax can say). Set the property to an array of pages (`{ id, label, keys }`, rows of keys) for a layout of your own.
+          * @default 'full'
+         */
+        "layout"?: LayoutPreset | KeyPage[];
+        /**
+          * Language of the key names and messages. Defaults to the `lang` of the closest element that has one, up to the document's; languages without words here use English.
+         */
+        "locale"?: MathLocale;
+        /**
+          * Fired when a key is pressed that does something at the caret. The detail has the `id` and `name` of the key, its `action`, and the `result`: the `value` and selection the text becomes, and what was `removed`. The event bubbles, crosses the shadow boundary and can be cancelled, which stops the keyboard writing into the field named by `for`.
+         */
+        "onLk-key"?: (event: LkMathKeyboardCustomEvent<KeyPressDetail>) => void;
+        /**
+          * Fired when Escape is pressed on a key: the keyboard is done and focus belongs to the field.
+         */
+        "onLk-keyboard-exit"?: (event: LkMathKeyboardCustomEvent<void>) => void;
+        /**
+          * Fired when another page of keys is shown. The detail is the `page` id.
+         */
+        "onLk-page-change"?: (event: LkMathKeyboardCustomEvent<{ page: string }>) => void;
+        /**
+          * The id of the page of keys that is shown (`numbers`, `letters`, ...). The first page by default; it changes when a tab is pressed.
+          * @default ''
+         */
+        "page"?: string;
+        /**
+          * Where the selection ends; the same as `selectionStart` if not set. Not needed with `for`.
+         */
+        "selectionEnd"?: number;
+        /**
+          * Where the caret or the selection starts in `value`; the end of the text if not set. Not needed with `for`.
+         */
+        "selectionStart"?: number;
+        /**
+          * Shows the row of suggested keys above the page.
+          * @default true
+         */
+        "suggestions"?: boolean;
+        /**
+          * The text the keys are judged against: what the field holds now. Not needed with `for`.
+          * @default ''
+         */
+        "value"?: string;
+    }
+    /**
      * A paragraph of text with a consistent line length and vertical rhythm.
      * Renders a native `<p>`. Consecutive paragraphs are separated by one spacing step, and the last
      * one has no trailing margin. Override the line length with `--lk-paragraph-measure`.
@@ -1856,6 +2033,18 @@ declare namespace LocalJSX {
         "highlight": string | string[];
         "interactive": boolean;
     }
+    interface LkMathKeyboardAttributes {
+        "layout": LayoutPreset | KeyPage[];
+        "disabledKeys": string | string[];
+        "page": string;
+        "suggestions": boolean;
+        "locale": MathLocale;
+        "disabled": boolean;
+        "value": string;
+        "selectionStart": number;
+        "selectionEnd": number;
+        "for": string;
+    }
     interface LkParagraphAttributes {
         "variant": 'body' | 'lead' | 'small';
     }
@@ -1931,6 +2120,7 @@ declare namespace LocalJSX {
         "lk-heading": Omit<LkHeading, keyof LkHeadingAttributes> & { [K in keyof LkHeading & keyof LkHeadingAttributes]?: LkHeading[K] } & { [K in keyof LkHeading & keyof LkHeadingAttributes as `attr:${K}`]?: LkHeadingAttributes[K] } & { [K in keyof LkHeading & keyof LkHeadingAttributes as `prop:${K}`]?: LkHeading[K] };
         "lk-input": Omit<LkInput, keyof LkInputAttributes> & { [K in keyof LkInput & keyof LkInputAttributes]?: LkInput[K] } & { [K in keyof LkInput & keyof LkInputAttributes as `attr:${K}`]?: LkInputAttributes[K] } & { [K in keyof LkInput & keyof LkInputAttributes as `prop:${K}`]?: LkInput[K] };
         "lk-math": Omit<LkMath, keyof LkMathAttributes> & { [K in keyof LkMath & keyof LkMathAttributes]?: LkMath[K] } & { [K in keyof LkMath & keyof LkMathAttributes as `attr:${K}`]?: LkMathAttributes[K] } & { [K in keyof LkMath & keyof LkMathAttributes as `prop:${K}`]?: LkMath[K] };
+        "lk-math-keyboard": Omit<LkMathKeyboard, keyof LkMathKeyboardAttributes> & { [K in keyof LkMathKeyboard & keyof LkMathKeyboardAttributes]?: LkMathKeyboard[K] } & { [K in keyof LkMathKeyboard & keyof LkMathKeyboardAttributes as `attr:${K}`]?: LkMathKeyboardAttributes[K] } & { [K in keyof LkMathKeyboard & keyof LkMathKeyboardAttributes as `prop:${K}`]?: LkMathKeyboard[K] };
         "lk-paragraph": Omit<LkParagraph, keyof LkParagraphAttributes> & { [K in keyof LkParagraph & keyof LkParagraphAttributes]?: LkParagraph[K] } & { [K in keyof LkParagraph & keyof LkParagraphAttributes as `attr:${K}`]?: LkParagraphAttributes[K] } & { [K in keyof LkParagraph & keyof LkParagraphAttributes as `prop:${K}`]?: LkParagraph[K] };
         "lk-radio": Omit<LkRadio, keyof LkRadioAttributes> & { [K in keyof LkRadio & keyof LkRadioAttributes]?: LkRadio[K] } & { [K in keyof LkRadio & keyof LkRadioAttributes as `attr:${K}`]?: LkRadioAttributes[K] } & { [K in keyof LkRadio & keyof LkRadioAttributes as `prop:${K}`]?: LkRadio[K] };
         "lk-radio-group": Omit<LkRadioGroup, keyof LkRadioGroupAttributes> & { [K in keyof LkRadioGroup & keyof LkRadioGroupAttributes]?: LkRadioGroup[K] } & { [K in keyof LkRadioGroup & keyof LkRadioGroupAttributes as `attr:${K}`]?: LkRadioGroupAttributes[K] } & { [K in keyof LkRadioGroup & keyof LkRadioGroupAttributes as `prop:${K}`]?: LkRadioGroup[K] };
@@ -2036,6 +2226,20 @@ declare module "@stencil/core" {
              * "Components / Math display / Syntax" page.
              */
             "lk-math": LocalJSX.IntrinsicElements["lk-math"] & JSXBase.HTMLAttributes<HTMLLkMathElement>;
+            /**
+             * A keyboard for math formulas, for typing in the syntax of `lk-math` without knowing it: digits, the
+             * operators, a square root or a fraction as one key, letters, functions, Greek letters, and the keys every
+             * keyboard has. A row of suggested keys follows what has been typed, and a key that would be a mistake at
+             * the caret (a power after a plus sign) is dimmed.
+             * The keyboard has no text of its own. A press fires `lk-key`, and the detail tells what the text and the
+             * selection become, so a field can apply it: give the keyboard the `value` and the selection the field
+             * has, and set them again after every change. `lk-math-input` does all of this. To type into a native
+             * `input` or `textarea` without writing code, set `for` to its id.
+             * It is one tab stop: Tab enters at the last key used, the arrow keys move over the keys, Home and End
+             * go to the ends of a row, and Escape leaves for the field. A polite status line says what a key did
+             * ("deleted square root"). The keys are named in words, in English or German, as the page's `lang` says.
+             */
+            "lk-math-keyboard": LocalJSX.IntrinsicElements["lk-math-keyboard"] & JSXBase.HTMLAttributes<HTMLLkMathKeyboardElement>;
             /**
              * A paragraph of text with a consistent line length and vertical rhythm.
              * Renders a native `<p>`. Consecutive paragraphs are separated by one spacing step, and the last

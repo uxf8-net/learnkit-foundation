@@ -65,6 +65,24 @@ export interface KeyPage {
   keys: Key[][];
 }
 
+/** The text of a field and its selection, as `lk-math-keyboard` is given it and hands it back. */
+export interface FieldState {
+  value: string;
+  selectionStart: number;
+  selectionEnd: number;
+}
+
+/** What `lk-math-keyboard` tells its listeners about a key press. */
+export interface KeyPressDetail {
+  /** The id of the key, for example `digit-7` or `sqrt`. */
+  id: string;
+  action: KeyAction;
+  /** The accessible name of the key, in the language of the keyboard. */
+  name: string;
+  /** What the text and selection become when the key is applied to the state the keyboard was given. */
+  result: { value: string; selectionStart: number; selectionEnd: number; removed: string };
+}
+
 export type LayoutPreset = 'numpad' | 'basic' | 'algebra' | 'full';
 
 export const LAYOUT_PRESETS: readonly LayoutPreset[] = ['numpad', 'basic', 'algebra', 'full'];
@@ -112,9 +130,9 @@ const keyList: Key[] = [
   key('power3', 'x³', { word: 'power3' }, { type: 'operator', text: '^3' }, 'operator'),
   key('subscript', 'xₙ', { word: 'subscript' }, { type: 'operator', text: '_' }, 'operator'),
   key('fraction', 'a/b', { word: 'fraction' }, { type: 'fraction' }, 'operator'),
-  key('sqrt', '√', { word: 'sqrt' }, snippet('sqrt($1)'), 'operator'),
-  key('root', 'ⁿ√', { word: 'root' }, snippet('root($1, )'), 'operator'),
-  key('abs', '|x|', { word: 'abs' }, snippet('abs($1)'), 'operator'),
+  key('sqrt', '√', { word: 'sqrt' }, snippet('sqrt($1)'), 'function'),
+  key('root', 'ⁿ√', { word: 'root' }, snippet('root($1, )'), 'function'),
+  key('abs', '|x|', { word: 'abs' }, snippet('abs($1)'), 'function'),
   key('parens', '( )', { word: 'parens' }, { type: 'pair', open: '(', close: ')' }, 'operator'),
   key('close-paren', ')', { bracket: ')' }, { type: 'close', text: ')' }, 'operator'),
   key('factorial', 'n!', { lex: 'factorial' }, { type: 'operator', text: '!' }, 'operator'),
@@ -183,7 +201,7 @@ const keyList: Key[] = [
   key('right', '→', { word: 'right' }, { type: 'right' }, 'control'),
   key('backspace', '⌫', { word: 'backspace' }, { type: 'backspace' }, 'control'),
   key('clear', 'C', { word: 'clear' }, { type: 'clear' }, 'control'),
-  key('enter', '↵', { word: 'enter' }, { type: 'enter' }, 'control', 2),
+  key('enter', '↵', { word: 'enter' }, { type: 'enter' }, 'control'),
 ];
 
 /** Every key by id. */
@@ -199,11 +217,12 @@ const rows = (...ids: string[][]): Key[][] => ids.map((row) => row.map((id) => p
 /** The row every page ends with. */
 const CONTROLS = ['left', 'right', 'space', 'backspace', 'enter'];
 
+/** Letters in rows of seven, which is as wide as the widest row of the other pages and fits a phone. */
 const letterRows = (letters: string[]): string[][] => {
   const ids = letters.map((l) => `letter-${l}`);
-  const rowsOfFive: string[][] = [];
-  for (let i = 0; i < ids.length; i += 9) rowsOfFive.push(ids.slice(i, i + 9));
-  return rowsOfFive;
+  const chunks: string[][] = [];
+  for (let i = 0; i < ids.length; i += 7) chunks.push(ids.slice(i, i + 7));
+  return chunks;
 };
 
 const PAGES: Readonly<Record<KeyPageId, (compact: boolean) => KeyPage>> = {
@@ -302,7 +321,12 @@ const NUMPAD: KeyPage = {
     ['digit-4', 'digit-5', 'digit-6', 'minus'],
     ['digit-1', 'digit-2', 'digit-3', 'plus'],
     ['digit-0', 'point', 'left', 'right'],
-  ).concat([[{ ...pick('clear'), span: 2 }, pick('enter')]]),
+  ).concat([
+    [
+      { ...pick('clear'), span: 2 },
+      { ...pick('enter'), span: 2 },
+    ],
+  ]),
 };
 
 /**
@@ -314,12 +338,14 @@ export function resolveLayout(
   layout: LayoutPreset | readonly KeyPage[] | undefined,
   disabledKeys: readonly string[] = [],
 ): KeyPage[] {
+  // A preset name from an attribute can be anything: an unknown one is the full layout.
+  const preset = LAYOUT_PRESETS.find((name) => name === layout) ?? 'full';
   const chosen: readonly KeyPage[] =
     typeof layout === 'object'
       ? layout
-      : layout === 'numpad'
+      : preset === 'numpad'
         ? [NUMPAD]
-        : PRESET_PAGES[layout ?? 'full'].map(([id, compact]) => PAGES[id](compact));
+        : PRESET_PAGES[preset].map(([id, compact]) => PAGES[id](compact));
   const hidden = new Set(disabledKeys);
   return chosen
     .map((page) => ({
@@ -329,6 +355,31 @@ export function resolveLayout(
         .filter((row) => row.length > 0),
     }))
     .filter((page) => page.keys.length > 0);
+}
+
+const PAGE_GLYPHS: Readonly<Record<KeyPageId, string>> = {
+  numbers: '123',
+  letters: 'abc',
+  functions: 'f(x)',
+  greek: 'αβγ',
+  relations: '≤≥',
+  calculus: 'Σ∫',
+};
+
+/**
+ * The name a button is read by, given the text it shows. A glyph made of symbols (`√`, `+`) is not
+ * part of the name; a glyph with letters or digits in it (`x²`, `123`, `a/b`) is, put in front of the
+ * word, so that what a person sees is also what they can say to a voice control (WCAG 2.5.3).
+ */
+export function nameWithGlyph(glyph: string, name: string): string {
+  if (!/[\p{L}\p{N}]/u.test(glyph)) return name;
+  const plain = (text: string) => text.toLowerCase().replace(/\s+/g, '');
+  return plain(name).includes(plain(glyph)) ? name : `${glyph} ${name}`;
+}
+
+/** What a page's tab shows: a short glyph for a preset page, the label for one of your own. */
+export function pageGlyph(page: KeyPage): string {
+  return PAGE_GLYPHS[page.id as KeyPageId] ?? page.label ?? page.id;
 }
 
 /** The label of a page: its own, else the word for a preset page, else its id. */

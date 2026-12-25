@@ -164,6 +164,7 @@ export const de: Lexicon = {
 
   keyboard: {
     group: 'Mathe-Tastatur',
+    pagesGroup: 'Tastaturseiten',
     suggestions: 'Vorgeschlagene Tasten',
     pages: {
       numbers: 'Zahlen',

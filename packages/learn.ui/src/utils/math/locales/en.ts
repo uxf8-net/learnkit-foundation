@@ -169,6 +169,7 @@ export const en: Lexicon = {
 
   keyboard: {
     group: 'Math keyboard',
+    pagesGroup: 'Keyboard pages',
     suggestions: 'Suggested keys',
     pages: {
       numbers: 'Numbers',

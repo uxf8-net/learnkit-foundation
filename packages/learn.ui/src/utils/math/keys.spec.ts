@@ -6,6 +6,7 @@ import {
   type KeyPage,
   keyName,
   LAYOUT_PRESETS,
+  nameWithGlyph,
   pageLabel,
   resolveLayout,
 } from './keys';
@@ -195,5 +196,23 @@ describe('resolveLayout', () => {
     expect(resolveLayout(own)).toEqual(own);
     expect(pageLabel(own[0] as KeyPage, LEXICONS.en)).toBe('My keys');
     expect(pageLabel({ id: 'other', keys: [] }, LEXICONS.en)).toBe('other');
+  });
+});
+
+describe('nameWithGlyph', () => {
+  it('leaves the name alone when the glyph is made of symbols', () => {
+    expect(nameWithGlyph('√', 'square root')).toBe('square root');
+    expect(nameWithGlyph('+', 'plus')).toBe('plus');
+  });
+
+  it('leaves the name alone when it already holds what is shown', () => {
+    expect(nameWithGlyph('7', '7')).toBe('7');
+    expect(nameWithGlyph('sin', 'Sin')).toBe('Sin');
+    expect(nameWithGlyph('d x', 'integral of d x')).toBe('integral of d x');
+  });
+
+  it('puts a glyph with letters or digits in front of the word', () => {
+    expect(nameWithGlyph('x²', 'squared')).toBe('x² squared');
+    expect(nameWithGlyph('123', 'numbers')).toBe('123 numbers');
   });
 });

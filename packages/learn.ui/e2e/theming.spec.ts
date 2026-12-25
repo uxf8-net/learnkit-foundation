@@ -36,6 +36,7 @@ const FULL: Record<string, string> = {
   'lk-grid-item': '<lk-grid-item>One</lk-grid-item>',
   'lk-heading': '<lk-heading>Title</lk-heading>',
   'lk-input': '<lk-input label="Label" hint="Hint" error="Error" required></lk-input>',
+  'lk-math-keyboard': '<lk-math-keyboard value="2" selection-start="1"></lk-math-keyboard>',
   'lk-paragraph': '<lk-paragraph>Text</lk-paragraph>',
   'lk-radio': '<lk-radio label="Label" hint="Hint"></lk-radio>',
   'lk-radio-group':

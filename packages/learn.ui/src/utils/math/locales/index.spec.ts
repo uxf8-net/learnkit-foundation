@@ -34,6 +34,7 @@ describe('keyboard words', () => {
     const { keyboard } = LEXICONS[locale];
     for (const word of [
       keyboard.group,
+      keyboard.pagesGroup,
       keyboard.suggestions,
       keyboard.cleared,
       keyboard.bracketsInside,
