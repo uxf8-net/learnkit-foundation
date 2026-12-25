@@ -8,7 +8,7 @@ import { de } from './de';
 import { en } from './en';
 import type { Lexicon, MathLocale } from './types';
 
-export type { EndCues, Lexicon, MathLocale } from './types';
+export type { EndCues, KeyboardWords, KeyPageId, KeyWord, Lexicon, MathLocale } from './types';
 
 export const MATH_LOCALES: readonly MathLocale[] = ['en', 'de'];
 

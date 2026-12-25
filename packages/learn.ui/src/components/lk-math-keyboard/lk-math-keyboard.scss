@@ -1,0 +1,167 @@
+:host {
+  /**
+   * @prop --lk-math-keyboard-key-height: Minimum height of a key. Defaults to the control height (`--lk-size-control-md`, and `--lk-size-control-lg` for a touch screen).
+   */
+  display: block;
+  // Keys are tapped, not zoomed: no double-tap zoom, and no text selection by a long press.
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+:host([disabled]) {
+  pointer-events: none;
+}
+
+// The groups are fieldsets, which name them for assistive technology; their own look is dropped.
+fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.keyboard {
+  --_key-height: var(--lk-size-control-md);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--lk-space-2);
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding: var(--lk-space-2);
+  border: var(--lk-border-width-thin) solid var(--lk-color-border);
+  border-radius: var(--lk-radius-lg);
+  background: var(--lk-color-surface-subtle);
+  color: var(--lk-color-text);
+  font-family: var(--lk-font-sans);
+  font-size: var(--lk-text-md);
+}
+
+// A touch screen needs bigger keys: WCAG 2.2 asks for 24px at the least, and 44px is the aim.
+@media (pointer: coarse) {
+  .keyboard {
+    --_key-height: var(--lk-size-control-lg);
+  }
+}
+
+.tabs,
+.row {
+  display: flex;
+  gap: var(--lk-space-1);
+}
+
+.tabs {
+  flex-wrap: wrap;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lk-space-1);
+}
+
+// Every row fills the width, so a short row has wider keys. A key can be several cells wide (`--_span`).
+.key,
+.tab {
+  flex: var(--_span, 1) 1 0;
+  box-sizing: border-box;
+  min-block-size: var(--lk-math-keyboard-key-height, var(--_key-height));
+  min-inline-size: 0;
+  padding: 0 var(--lk-space-1);
+  border: var(--lk-border-width-thin) solid var(--lk-color-border-strong);
+  border-radius: var(--lk-radius-md);
+  background: var(--lk-color-surface);
+  color: var(--lk-color-text);
+  font: inherit;
+  font-weight: var(--lk-weight-medium);
+  font-family: var(--lk-font-math, var(--lk-font-sans));
+  line-height: var(--lk-leading-tight);
+  cursor: pointer;
+  transition:
+    background-color var(--lk-duration-fast) var(--lk-ease-standard),
+    color var(--lk-duration-fast) var(--lk-ease-standard);
+
+  &:focus-visible {
+    outline: var(--lk-focus-ring-width) solid var(--lk-color-border-focus);
+    outline-offset: var(--lk-focus-ring-offset);
+  }
+
+  &:hover {
+    background: var(--lk-color-surface-subtle);
+  }
+
+  // A press: a change of surface and of text color, not of color alone, as the key also moves in the
+  // field. (The pair is in the contrast tests.)
+  &:active {
+    background: var(--lk-color-action-subtle);
+    color: var(--lk-color-action);
+  }
+
+  &[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--lk-color-surface);
+    color: var(--lk-color-text);
+  }
+}
+
+.key-control {
+  background: var(--lk-color-surface-subtle);
+}
+
+.key-control:hover {
+  background: var(--lk-color-surface);
+}
+
+// The suggested keys stand out from the page below them.
+.suggestion {
+  border-color: var(--lk-color-action);
+  background: var(--lk-color-action-subtle);
+  color: var(--lk-color-action);
+}
+
+.suggestion:hover {
+  background: var(--lk-color-surface);
+}
+
+// The current page: not by color alone, but by the weight too.
+.tab[aria-current="true"] {
+  background: var(--lk-color-action);
+  border-color: var(--lk-color-action);
+  color: var(--lk-color-on-action);
+  font-weight: var(--lk-weight-bold);
+}
+
+.tab[aria-current="true"]:hover {
+  background: var(--lk-color-action-hover);
+}
+
+// What a key did, for assistive technology only.
+.status {
+  position: absolute;
+  inline-size: var(--lk-border-width-thin);
+  block-size: var(--lk-border-width-thin);
+  margin: calc(-1 * var(--lk-border-width-thin));
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Forced colors replace every author color: the borders keep the keys apart, and the current page is
+// told by a heavier border and an underline.
+@media (forced-colors: active) {
+  .key,
+  .tab {
+    border-color: ButtonText;
+  }
+
+  .tab[aria-current="true"] {
+    border-width: var(--lk-border-width-medium);
+    text-decoration: underline;
+  }
+
+  .key[aria-disabled="true"] {
+    border-style: dashed;
+  }
+}

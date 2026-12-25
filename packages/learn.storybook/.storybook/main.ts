@@ -66,7 +66,7 @@ const config: StorybookConfig = {
         'Tokens',
         'Utilities',
         'Components',
-        ['Overview', 'Layout', 'Typography', 'Forms', 'Math display', '*'],
+        ['Overview', 'Layout', 'Typography', 'Forms', 'Math display', 'Math input', '*'],
         'Theming',
         ['Guide', '*'],
       ],
