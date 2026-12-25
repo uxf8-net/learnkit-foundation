@@ -9,6 +9,7 @@ import {
   State,
   Watch,
 } from '@stencil/core';
+import { LEXICONS, MathSyntaxError, parse, toSpeech } from '@uxf8/learn.expr';
 import {
   defined,
   describedBy,
@@ -18,11 +19,9 @@ import {
   uniqueId,
 } from '../../utils/form-field';
 import { decimalCommaHint } from '../../utils/math/edit';
-import { MathSyntaxError } from '../../utils/math/errors';
+import { KEYBOARD_WORDS } from '../../utils/math/keyboard-words';
 import type { KeyPage, KeyPressDetail, LayoutPreset } from '../../utils/math/keys';
-import { elementLocale, LEXICONS, type MathLocale } from '../../utils/math/locales';
-import { parse } from '../../utils/math/parser';
-import { toSpeech } from '../../utils/math/to-speech';
+import { elementLocale, type MathLocale } from '../../utils/math/locale';
 
 /** What the field knows about its text: how it reads aloud, or why it can't be read. */
 interface Reading {
@@ -270,9 +269,7 @@ export class LkMathInput {
   private commit() {
     this.checked = true;
     const found = decimalCommaHint(this.value);
-    this.decimalHint = found
-      ? LEXICONS[this.locale_()].keyboard.decimalCommaHint(found.example)
-      : '';
+    this.decimalHint = found ? KEYBOARD_WORDS[this.locale_()].decimalCommaHint(found.example) : '';
     if (this.value !== this.committed) {
       this.committed = this.value;
       dispatchChange(this.host, this.value);
@@ -334,7 +331,7 @@ export class LkMathInput {
   render() {
     const disabled = this.disabled || this.formDisabled;
     const reading = this.read();
-    const words = LEXICONS[reading.locale].keyboard;
+    const words = KEYBOARD_WORDS[reading.locale];
     const message = this.error || (this.checked ? (reading.error?.message ?? '') : '');
     const invalid = this.invalid || message !== '';
     const hint = [this.hint, this.decimalHint].filter(Boolean).join(' ');

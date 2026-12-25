@@ -35,9 +35,9 @@ import type {
   RelationNode,
   ScriptNode,
   SignOperator,
-} from './ast';
-import { MathSyntaxError } from './errors';
-import { type Token, tokenize } from './tokenizer';
+} from './ast.ts';
+import { MathSyntaxError } from './errors.ts';
+import { type Token, tokenize } from './tokenizer.ts';
 
 const SIGNS: ReadonlySet<string> = new Set(['+', '-', '±', '∓']);
 const MULTIPLICATIVE: ReadonlySet<string> = new Set(['·', '×', '÷', 'mod']);

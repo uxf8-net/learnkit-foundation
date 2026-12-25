@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { MathNode } from './ast';
-import { MathSyntaxError } from './errors';
-import { parse } from './parser';
+import type { MathNode } from './ast.ts';
+import { MathSyntaxError } from './errors.ts';
+import { parse } from './parser.ts';
 
 /** A compact S-expression of a tree, so a case reads as "input → structure". */
 function show(node: MathNode | undefined): string {

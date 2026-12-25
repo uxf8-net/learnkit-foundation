@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { LEXICONS, MATH_LOCALES } from './locales';
-import { parse } from './parser';
-import { toSpeech } from './to-speech';
-import { FUNCTIONS, GREEK_LETTERS } from './tokenizer';
+import { LEXICONS, MATH_LOCALES } from './locales/index.ts';
+import { parse } from './parser.ts';
+import { toSpeech } from './to-speech.ts';
+import { FUNCTIONS, GREEK_LETTERS } from './tokenizer.ts';
 
 const say = (input: string, locale: 'en' | 'de') => toSpeech(parse(input), locale);
 

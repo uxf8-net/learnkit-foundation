@@ -31,17 +31,11 @@
     "!loader/cdn.js",
     "!dist/types/stories",
     "!dist/types/**/__stories__",
-    "!dist/types/**/__tests__",
-    "!dist/collection/stories",
-    "!dist/collection/**/__stories__",
-    "!dist/collection/**/__tests__",
-    "!dist/collection/**/*.spec.*"
+    "!dist/types/**/__tests__"
   ],
   "main": "./dist/index.cjs.js",
   "module": "./dist/index.js",
   "types": "./dist/types/components.d.ts",
-  "collection": "./dist/collection/collection-manifest.json",
-  "collection:main": "./dist/collection/index.js",
   "unpkg": "./dist/learn-ui/learn-ui.esm.js",
   "exports": {
     ".": {
@@ -91,6 +85,7 @@
     "@storybook/addon-docs": "catalog:",
     "@storybook/web-components-vite": "catalog:",
     "@types/node": "catalog:",
+    "@uxf8/learn.expr": "workspace:*",
     "@uxf8/tsconfig": "workspace:*",
     "@vitest/coverage-v8": "catalog:",
     "lit": "catalog:",

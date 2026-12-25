@@ -1,5 +1,5 @@
+import { parse } from '@uxf8/learn.expr';
 import { describe, expect, it } from 'vitest';
-import { parse } from './parser';
 import { toMathML } from './to-mathml';
 
 const MATH_OPEN = '<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">';

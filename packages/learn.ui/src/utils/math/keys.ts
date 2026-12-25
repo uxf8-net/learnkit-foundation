@@ -4,9 +4,9 @@
 // A layout is data. A key's `action` is one of the small set in `KeyAction`, and `edit.ts` knows how to
 // apply each of them to a text and a selection, so a page that needs its own layout writes keys, not code.
 
-import type { KeyPageId, KeyWord, Lexicon } from './locales/types';
+import type { KeyPageId, KeyWord } from './keyboard-words';
 
-export type { KeyPageId, KeyWord } from './locales/types';
+export type { KeyPageId, KeyWord } from './keyboard-words';
 
 /** What a key does to the text. `edit.ts` applies it. */
 export type KeyAction =
@@ -380,25 +380,4 @@ export function nameWithGlyph(glyph: string, name: string): string {
 /** What a page's tab shows: a short glyph for a preset page, the label for one of your own. */
 export function pageGlyph(page: KeyPage): string {
   return PAGE_GLYPHS[page.id as KeyPageId] ?? page.label ?? page.id;
-}
-
-/** The label of a page: its own, else the word for a preset page, else its id. */
-export function pageLabel(page: KeyPage, lexicon: Lexicon): string {
-  return page.label ?? lexicon.keyboard.pages[page.id as KeyPageId] ?? page.id;
-}
-
-/** The accessible name of a key in a language: a button is read by this, never by its glyph. */
-export function keyName(k: Key, lexicon: Lexicon): string {
-  const { name } = k;
-  if ('text' in name) return name.text;
-  if ('operator' in name) return lexicon.operators[name.operator] ?? name.operator;
-  if ('relation' in name) return lexicon.relations[name.relation] ?? name.relation;
-  if ('fn' in name) return lexicon.functions[name.fn] ?? name.fn;
-  if ('greek' in name) {
-    const spoken = lexicon.greek[name.greek] ?? name.greek;
-    return name.capital ? lexicon.keyboard.capital(spoken) : spoken;
-  }
-  if ('bracket' in name) return lexicon.brackets[name.bracket];
-  if ('word' in name) return lexicon.keyboard.keys[name.word];
-  return lexicon[name.lex];
 }

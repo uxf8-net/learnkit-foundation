@@ -11,25 +11,24 @@ import {
   State,
   Watch,
 } from '@stencil/core';
+import { LEXICONS, parse, toSpeech } from '@uxf8/learn.expr';
 import { applyToField } from '../../utils/field-edit';
 import { applyKey, type EditState, isEnabled } from '../../utils/math/edit';
+import { keyName, pageLabel } from '../../utils/math/key-names';
+import { KEYBOARD_WORDS } from '../../utils/math/keyboard-words';
 import {
   type FieldState,
   KEYS,
   type Key,
   type KeyPage,
   type KeyPressDetail,
-  keyName,
   type LayoutPreset,
   nameWithGlyph,
   pageGlyph,
-  pageLabel,
   resolveLayout,
 } from '../../utils/math/keys';
-import { elementLocale, LEXICONS, type MathLocale } from '../../utils/math/locales';
-import { parse } from '../../utils/math/parser';
+import { elementLocale, type MathLocale } from '../../utils/math/locale';
 import { suggest } from '../../utils/math/suggest';
-import { toSpeech } from '../../utils/math/to-speech';
 
 /** Where the keyboard's focus is, as a roving tab stop: one id for the tabs, the suggestions and the keys. */
 type StopId = string;
@@ -255,7 +254,7 @@ export class LkMathKeyboard {
 
   /** What the status line says about a key that has just been pressed. */
   private describe(key: Key, removed: string): string {
-    const words = LEXICONS[this.currentLocale()].keyboard;
+    const words = KEYBOARD_WORDS[this.currentLocale()];
     switch (key.action.type) {
       case 'clear':
         return words.cleared;
@@ -265,7 +264,7 @@ export class LkMathKeyboard {
       case 'pair':
         return words.bracketsInside;
       default:
-        return keyName(key, LEXICONS[this.currentLocale()]);
+        return keyName(key, LEXICONS[this.currentLocale()], KEYBOARD_WORDS[this.currentLocale()]);
     }
   }
 
@@ -296,7 +295,7 @@ export class LkMathKeyboard {
     const detail: KeyPressDetail = {
       id: key.id,
       action: key.action,
-      name: keyName(key, LEXICONS[this.currentLocale()]),
+      name: keyName(key, LEXICONS[this.currentLocale()], KEYBOARD_WORDS[this.currentLocale()]),
       result: {
         value: result.value,
         selectionStart: result.start,
@@ -384,7 +383,7 @@ export class LkMathKeyboard {
 
   render() {
     const lexicon = LEXICONS[this.currentLocale()];
-    const words = lexicon.keyboard;
+    const words = KEYBOARD_WORDS[this.currentLocale()];
     const pages = this.pages();
     const page = this.currentPage(pages);
     const state = this.state();
@@ -418,7 +417,7 @@ export class LkMathKeyboard {
           data-stop={id}
           data-key={key.id}
           tabIndex={stop === id ? 0 : -1}
-          aria-label={nameWithGlyph(key.label, keyName(key, lexicon))}
+          aria-label={nameWithGlyph(key.label, keyName(key, lexicon, words))}
           aria-disabled={enabled ? undefined : 'true'}
           style={{ '--_span': String(key.span ?? 1) }}
           onClick={() => this.press(key)}
@@ -441,7 +440,7 @@ export class LkMathKeyboard {
                   part="page-tab"
                   data-stop={`tab:${p.id}`}
                   tabIndex={stop === `tab:${p.id}` ? 0 : -1}
-                  aria-label={nameWithGlyph(pageGlyph(p), pageLabel(p, lexicon))}
+                  aria-label={nameWithGlyph(pageGlyph(p), pageLabel(p, words))}
                   aria-current={p.id === shown ? 'true' : undefined}
                   onClick={() => this.showPage(p)}
                 >
@@ -461,7 +460,7 @@ export class LkMathKeyboard {
             </fieldset>
           )}
           {page && (
-            <fieldset class="page" part="page" aria-label={pageLabel(page, lexicon)}>
+            <fieldset class="page" part="page" aria-label={pageLabel(page, words)}>
               {page.keys.map((row, index) => (
                 // The rows of a page are fixed by the layout, so the position is a stable key.
                 <div

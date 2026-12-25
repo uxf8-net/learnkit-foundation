@@ -1,7 +1,7 @@
+import { parse } from '@uxf8/learn.expr';
 import { describe, expect, it } from 'vitest';
 import { applyKey, decimalCommaHint, type EditState, isEnabled } from './edit';
 import { KEYS, type KeyAction } from './keys';
-import { parse } from './parser';
 import { toMathML } from './to-mathml';
 
 // A state in one string: `‸` is the caret, `«…»` a selection.
