@@ -15,7 +15,9 @@
   // Chromium allows a line break between an inline math box and the text right behind it, which
   // strands punctuation ("..., where m is...") at the start of a line. Inside a no-wrap box it
   // doesn't. (A word joiner, in `::after` or in the markup, does not help: tested.) The formula
-  // can't wrap inside anyway, and the text around it is not affected.
+  // can't wrap inside anyway, and the text around it is not affected. (Safari still breaks there, in
+  // a window of a few pixels of width; nothing in the markup stops it: tested with no-wrap, inline-block,
+  // inline-flex, a word joiner and a zero width no-break space.)
   white-space: nowrap;
 }
 
