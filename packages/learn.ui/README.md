@@ -86,7 +86,7 @@ enable `skipLibCheck` (as most projects do), as Stencil's generated declarations
 ## Components
 
 `lk-button`, `lk-card`, `lk-checkbox`, `lk-checkbox-group`, `lk-container`, `lk-grid`, `lk-grid-item`,
-`lk-heading`, `lk-input`, `lk-math`, `lk-paragraph`, `lk-radio`, `lk-radio-group`, `lk-select`, `lk-stack`, `lk-textarea`.
+`lk-heading`, `lk-input`, `lk-math`, `lk-math-input`, `lk-math-keyboard`, `lk-paragraph`, `lk-radio`, `lk-radio-group`, `lk-select`, `lk-stack`, `lk-textarea`.
 Each one's props, events, slots, CSS parts and custom properties are documented in its `readme.md` in the
 [repository](https://github.com/uxf8-net/learnkit/tree/main/packages/learn.ui/src/components), and shown in
 the Storybook.

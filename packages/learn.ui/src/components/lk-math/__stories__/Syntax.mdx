@@ -300,3 +300,38 @@ over 2". It follows the page's `lang` (English and German so far; other language
   several arguments, or carries a subscript or prime: `f(x)` is "f of x", but `a(b+c)` is "a times ...".
 - A highlighted part is announced, "highlighted: ..., end highlighted", and always closed, also at the end of the formula.
 - A decimal point is read as a comma in German: `0.5` is "0,5".
+
+## Typing it on the keyboard
+
+`lk-math-keyboard` and `lk-math-input` write exactly the syntax on this page, so a formula typed with the keys and
+one typed on a hardware keyboard are the same text. The keys do the fiddly parts: they close brackets, put the caret
+where the next thing goes, and keep a join like `x` and `i` from becoming one letter (`x i`). A key that makes no
+sense at the caret, such as `x²` right after a `(`, is dimmed and does nothing.
+
+<table>
+  <thead><tr><th>Key</th><th>Page</th><th>Writes</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td><code>0</code> to <code>9</code>, <code>.</code></td><td>Numbers</td><td><code>3.5</code></td><td>The keypad has a point only. A learner who writes <code>0,5</code> gets a hint on leaving the field, because the syntax reads it as the list "0, 5".</td></tr>
+    <tr><td><code>+</code> <code>−</code> <code>×</code> <code>÷</code> <code>±</code></td><td>Numbers, Relations</td><td><code>a + b</code>, <code>a × b</code></td><td>The glyph is written, which the syntax reads like the plain-text spelling.</td></tr>
+    <tr><td><code>a/b</code></td><td>Numbers, Sums and integrals</td><td><code>3x/2</code></td><td>After a number, letter or bracket it makes that the numerator and puts the caret after the slash. With a selection it writes <code>(selection)/()</code>. On its own it writes <code>frac(, )</code> with the caret in the first slot.</td></tr>
+    <tr><td><code>x²</code> <code>x³</code> <code>xⁿ</code></td><td>Numbers</td><td><code>x^2</code>, <code>x^3</code>, <code>x^</code></td><td>Only after something that can have a power. <code>xⁿ</code> leaves the caret after the <code>^</code>.</td></tr>
+    <tr><td><code>xₙ</code></td><td>Letters</td><td><code>x_</code></td><td>A subscript, with the caret after the <code>_</code>.</td></tr>
+    <tr><td><code>( )</code> and <code>)</code></td><td>Numbers</td><td><code>(‸)</code></td><td>The pair key writes both brackets with the caret inside, or wraps the selection. <code>)</code> is only on when a bracket is open, and steps over a <code>)</code> that is already there.</td></tr>
+    <tr><td><code>√</code></td><td>Numbers, Functions</td><td><code>sqrt(‸)</code></td><td>A template: the caret is inside the brackets.</td></tr>
+    <tr><td><code>ⁿ√</code></td><td>Functions</td><td><code>root(‸, )</code></td><td></td></tr>
+    <tr><td><code>|x|</code></td><td>Functions</td><td><code>abs(‸)</code></td><td></td></tr>
+    <tr><td><code>sin</code> <code>cos</code> <code>tan</code> <code>arcsin</code> <code>arccos</code> <code>arctan</code> <code>ln</code> <code>log</code> <code>lg</code> <code>exp</code> <code>min</code> <code>max</code></td><td>Functions</td><td><code>sin(‸)</code></td><td></td></tr>
+    <tr><td><code>n!</code> <code>′</code> <code>°</code> <code>%</code> <code>∞</code></td><td>Functions</td><td><code>n!</code>, <code>f'</code>, <code>90°</code>, <code>5%</code>, <code>inf</code></td><td></td></tr>
+    <tr><td><code>a</code> to <code>z</code></td><td>Letters</td><td><code>x</code></td><td></td></tr>
+    <tr><td><code>α</code> <code>β</code> <code>π</code> <code>Σ</code> …</td><td>Greek letters</td><td><code>alpha</code>, <code>beta</code>, <code>pi</code>, <code>Sigma</code></td><td>The name is written, so it can also be typed by hand; a capital key writes the capitalized name.</td></tr>
+    <tr><td><code>=</code> <code>≠</code> <code>&lt;</code> <code>&gt;</code> <code>≤</code> <code>≥</code> <code>≈</code> <code>→</code> <code>⇒</code> <code>⇔</code> <code>:=</code></td><td>Numbers, Relations</td><td><code>a ≤ b</code></td><td></td></tr>
+    <tr><td><code>Σ</code> <code>Π</code></td><td>Sums and integrals</td><td><code>sum(i=1..n) ‸</code>, <code>prod(i=1..n) ‸</code></td><td>The limits are written for you to change.</td></tr>
+    <tr><td><code>∫</code></td><td>Sums and integrals</td><td><code>int(0..1) ‸ dx</code></td><td></td></tr>
+    <tr><td><code>lim</code></td><td>Sums and integrals</td><td><code>lim(x-&gt;0) ‸</code></td><td></td></tr>
+    <tr><td><code>C(n,k)</code></td><td>Sums and integrals</td><td><code>binom(‸, )</code></td><td></td></tr>
+    <tr><td><code>⌫</code> <code>←</code> <code>→</code> <code>␣</code> <code>C</code> <code>↵</code></td><td>every page</td><td></td><td>Delete a whole token (a number loses one digit), move by token, a space, clear all, and Enter (which submits the form of an <code>lk-math-input</code>).</td></tr>
+  </tbody>
+</table>
+
+The row above the keys suggests what usually comes next (after a number: `x`, `a/b`, `x²`, `+`, `×`; after an
+operator: `( )`, `√`, `x`, `−`, `a/b`). It is a shortcut and never the only way to a key.
