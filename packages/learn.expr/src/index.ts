@@ -3,9 +3,19 @@
 //   parse('x^2 + 1')            a syntax tree (see ast.ts), or a `MathSyntaxError` with a position
 //   toSpeech(parse('x^2'), 'en') the spoken form
 //   tokenize(text)               the tokens, for editors and keyboards
+//   evaluate(tree, env)          the value of a formula, exact where possible
+//   equivalent(a, b)             whether two formulas are the same function of their letters
+//   check(text, spec, options)   whether an answer is right, and if not, why
 
 export type * from './ast.ts';
+export type { AnswerSpec, CheckOptions, NumberForm, Reason, Verdict } from './check.ts';
+export { check } from './check.ts';
+export type { Equivalence, EquivalenceOptions } from './equivalent.ts';
+export { equivalent, samplePoints, variablesOf } from './equivalent.ts';
 export { MathSyntaxError } from './errors.ts';
+export type { Environment, EvalResult } from './evaluate.ts';
+export { evaluate } from './evaluate.ts';
+export { isDecimal, isExpanded, isInteger, isLowestTerms, isReducible } from './form.ts';
 export type {
   EndCues,
   Lexicon,
@@ -18,3 +28,5 @@ export { parse } from './parser.ts';
 export { toSpeech } from './to-speech.ts';
 export type { Token, TokenType } from './tokenizer.ts';
 export { COMMANDS, FUNCTIONS, GREEK_LETTERS, tokenize } from './tokenizer.ts';
+export type { Float, Rational, Value } from './value.ts';
+export { float, fromDecimal, ratio, same, toNumber } from './value.ts';
