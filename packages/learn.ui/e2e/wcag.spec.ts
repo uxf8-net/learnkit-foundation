@@ -126,6 +126,14 @@ for (const story of stories) {
           if (!w.__ids.has(el)) w.__ids.set(el, w.__next++);
           return w.__ids.get(el) as number;
         });
+      // Start from the top of the page: a story's `play` may have clicked or focused something, and
+      // the browser's next Tab starts from there.
+      await page.evaluate(() => {
+        const start = document.createElement('span');
+        start.tabIndex = -1;
+        document.body.prepend(start);
+        start.focus();
+      });
       const visited = new Set<number>();
       for (let i = 0; i < stops; i++) {
         await page.keyboard.press('Tab');

@@ -67,6 +67,12 @@ export interface KeyboardWords {
   bracketsInside: string;
   /** The hint for a decimal comma. `example` is the value with a point, such as `0.5`. */
   decimalCommaHint: (example: string) => string;
+  /** The name of the button that opens and closes the keyboard of an input field. */
+  toggle: string;
+  /** The name of the button that gives the field back to the device's own keyboard. */
+  deviceKeyboard: string;
+  /** The description of an input field: what its value is read as. */
+  spoken: (text: string) => string;
 }
 
 export interface Lexicon {

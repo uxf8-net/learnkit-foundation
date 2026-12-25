@@ -92,6 +92,19 @@ Type: `Promise<FieldState & { removed: string; }>`
 | `--lk-math-keyboard-key-height` | Minimum height of a key. Defaults to the control height (`--lk-size-control-md`, and `--lk-size-control-lg` for a touch screen). |
 
 
+## Dependencies
+
+### Used by
+
+ - [lk-math-input](../lk-math-input)
+
+### Graph
+```mermaid
+graph TD;
+  lk-math-input --> lk-math-keyboard
+  style lk-math-keyboard fill:#f9f,stroke:#333,stroke-width:4px
+```
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

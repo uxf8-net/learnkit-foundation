@@ -208,5 +208,8 @@ export const en: Lexicon = {
     bracketsInside: 'brackets, cursor inside',
     decimalCommaHint: (example) =>
       `A comma separates items. For a decimal number, use a point: ${example}`,
+    toggle: 'Keyboard',
+    deviceKeyboard: 'Device keyboard',
+    spoken: (text) => `Reads as: ${text}`,
   },
 };

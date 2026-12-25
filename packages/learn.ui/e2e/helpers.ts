@@ -10,6 +10,17 @@ export async function openStory(page: Page, id: string, theme: Theme = 'light') 
     );
     return elements.length > 0 && elements.every((el) => el.classList.contains('hydrated'));
   });
+  // A story's `play` function may still be typing or clicking: wait until it has finished, so a test
+  // starts from the state the story ends in and not from the middle of it.
+  await page.waitForFunction(() => {
+    const preview = (
+      window as unknown as { __STORYBOOK_PREVIEW__?: { currentRender?: { phase?: string } } }
+    ).__STORYBOOK_PREVIEW__;
+    const phase = preview?.currentRender?.phase;
+    return (
+      phase === undefined || phase === 'finished' || phase === 'errored' || phase === 'aborted'
+    );
+  });
 }
 
 /** The state of the first form on the page: validity and what would be submitted. */

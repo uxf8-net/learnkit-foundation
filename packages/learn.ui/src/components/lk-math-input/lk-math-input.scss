@@ -1,0 +1,119 @@
+@use "../../styles/form-field";
+
+@include form-field.styles;
+
+:host {
+  display: block;
+}
+
+// The toggle and the panel sit below the field.
+.panel {
+  margin-block-start: var(--lk-space-2);
+}
+
+.preview {
+  min-block-size: var(--lk-size-control-sm, var(--lk-space-6));
+  padding: var(--lk-space-2) var(--lk-space-3);
+  border-radius: var(--lk-radius-md);
+  background: var(--lk-color-surface-subtle);
+  color: var(--lk-color-text);
+  font-size: var(--lk-text-md);
+  overflow-wrap: anywhere;
+
+  // A formula that can't be read yet: the last one that could be, quieter.
+  &.is-stale {
+    color: var(--lk-color-text-muted);
+  }
+
+  // The text as typed, with the part the parser stopped at marked by more than its color.
+  &.is-raw {
+    font-family: var(--lk-font-mono, monospace);
+    white-space: pre-wrap;
+  }
+}
+
+.at {
+  color: var(--lk-color-error);
+  text-decoration: underline wavy;
+  text-decoration-thickness: var(--lk-border-width-thin);
+  text-underline-offset: var(--lk-space-1);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--lk-space-2);
+
+  lk-math-keyboard {
+    inline-size: 100%;
+  }
+}
+
+.toggle {
+  box-sizing: border-box;
+  margin-block-start: var(--lk-space-2);
+  min-block-size: var(--lk-size-control-md);
+  padding: 0 var(--lk-space-3);
+  border: var(--lk-border-width-thin) solid var(--lk-color-border-strong);
+  border-radius: var(--lk-radius-md);
+  background: var(--lk-color-surface);
+  color: var(--lk-color-text);
+  font: inherit;
+  font-family: var(--lk-font-sans);
+  font-size: var(--lk-text-sm);
+  font-weight: var(--lk-weight-medium);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--lk-color-surface-subtle);
+  }
+
+  &:focus-visible {
+    outline: var(--lk-focus-ring-width) solid var(--lk-color-border-focus);
+    outline-offset: var(--lk-focus-ring-offset);
+  }
+
+  &[aria-pressed="true"],
+  &[aria-expanded="true"] {
+    background: var(--lk-color-action-subtle);
+    border-color: var(--lk-color-action);
+    color: var(--lk-color-action);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// Inside the panel the gap of the panel spaces it.
+.panel .toggle {
+  margin-block-start: 0;
+}
+
+.spoken {
+  position: absolute;
+  inline-size: var(--lk-border-width-thin);
+  block-size: var(--lk-border-width-thin);
+  margin: calc(-1 * var(--lk-border-width-thin));
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .toggle,
+  .preview {
+    border: var(--lk-border-width-thin) solid ButtonText;
+  }
+
+  .toggle[aria-pressed="true"],
+  .toggle[aria-expanded="true"] {
+    border-width: var(--lk-border-width-medium);
+  }
+
+  .at {
+    text-decoration-style: solid;
+  }
+}

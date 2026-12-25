@@ -26,12 +26,7 @@ import {
   pageLabel,
   resolveLayout,
 } from '../../utils/math/keys';
-import {
-  LEXICONS,
-  MATH_LOCALES,
-  type MathLocale,
-  resolveMathLocale,
-} from '../../utils/math/locales';
+import { elementLocale, LEXICONS, type MathLocale } from '../../utils/math/locales';
 import { parse } from '../../utils/math/parser';
 import { suggest } from '../../utils/math/suggest';
 import { toSpeech } from '../../utils/math/to-speech';
@@ -223,9 +218,7 @@ export class LkMathKeyboard {
   };
 
   private currentLocale(): MathLocale {
-    const lang = this.el.closest('[lang]')?.getAttribute('lang') ?? document.documentElement.lang;
-    // An attribute can hold anything (`locale=""`): a language without words here is read from `lang`.
-    return MATH_LOCALES.find((l) => l === this.locale) ?? resolveMathLocale(lang);
+    return elementLocale(this.el, this.locale);
   }
 
   /** The text and selection the keys are judged against. */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LEXICONS, MATH_LOCALES, resolveMathLocale } from './index';
+import { elementLocale, LEXICONS, MATH_LOCALES, resolveMathLocale } from './index';
 
 describe('resolveMathLocale', () => {
   it.each([
@@ -38,6 +38,8 @@ describe('keyboard words', () => {
       keyboard.suggestions,
       keyboard.cleared,
       keyboard.bracketsInside,
+      keyboard.toggle,
+      keyboard.deviceKeyboard,
     ]) {
       expect(word).not.toBe('');
     }
@@ -47,5 +49,27 @@ describe('keyboard words', () => {
     expect(keyboard.capital('delta')).toContain('delta'.slice(1));
     expect(keyboard.deleted('square root')).toContain('square root');
     expect(keyboard.decimalCommaHint('0.5')).toContain('0.5');
+    expect(keyboard.spoken('x squared')).toContain('x squared');
+  });
+});
+
+describe('elementLocale', () => {
+  const el = (lang?: string) => {
+    const host = document.createElement('div');
+    if (lang !== undefined) host.setAttribute('lang', lang);
+    return host;
+  };
+
+  it('prefers its own locale', () => {
+    expect(elementLocale(el('en'), 'de')).toBe('de');
+  });
+
+  it('reads lang when the locale is empty, unknown or missing', () => {
+    for (const locale of [undefined, '', 'xx'])
+      expect(elementLocale(el('de-AT'), locale)).toBe('de');
+  });
+
+  it('falls back to English', () => {
+    expect(elementLocale(el('fr'))).toBe('en');
   });
 });

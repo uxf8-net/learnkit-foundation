@@ -54,6 +54,19 @@ it can hold the same formula as a fallback for before then. The syntax is descri
 | `"raw"`              | The formula as typed, shown when it can't be read. |
 
 
+## Dependencies
+
+### Used by
+
+ - [lk-math-input](../lk-math-input)
+
+### Graph
+```mermaid
+graph TD;
+  lk-math-input --> lk-math
+  style lk-math fill:#f9f,stroke:#333,stroke-width:4px
+```
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*
