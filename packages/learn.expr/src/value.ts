@@ -166,3 +166,13 @@ export function same(a: Value, b: Value, tolerance = 1e-9): boolean {
   const y = toNumber(b);
   return Math.abs(x - y) <= tolerance * Math.max(1, Math.abs(x), Math.abs(y));
 }
+
+/**
+ * A value as text in the syntax of `lk-math`: `7`, `-3`, `3/4`, `-1/2`. A float is written as JavaScript writes
+ * it (`1.4142135623730951`), which the parser reads back, except for very large and very small numbers
+ * (`1e-7`), which it does not.
+ */
+export function formatValue(v: Value): string {
+  if (v.kind === 'float') return String(v.value);
+  return v.d === 1n ? String(v.n) : `${v.n}/${v.d}`;
+}

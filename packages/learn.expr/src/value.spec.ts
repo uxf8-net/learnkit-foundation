@@ -3,6 +3,7 @@ import {
   add,
   divide,
   float,
+  formatValue,
   fromDecimal,
   isInteger,
   multiply,
@@ -162,5 +163,21 @@ describe('isInteger', () => {
     expect(isInteger(ratio(4, 2))).toBe(true);
     expect(isInteger(ratio(1, 2))).toBe(false);
     expect(isInteger(float(2))).toBe(false);
+  });
+});
+
+describe('formatValue', () => {
+  it.each([
+    [7, 1, '7'],
+    [-3, 1, '-3'],
+    [0, 1, '0'],
+    [3, 4, '3/4'],
+    [-1, 2, '-1/2'],
+  ])('writes %i/%i as %s', (n, d, expected) => {
+    expect(formatValue(ratio(n, d))).toBe(expected);
+  });
+
+  it('writes a float the way JavaScript does', () => {
+    expect(formatValue(float(1.5))).toBe('1.5');
   });
 });
