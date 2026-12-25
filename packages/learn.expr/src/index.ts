@@ -29,4 +29,16 @@ export { toSpeech } from './to-speech.ts';
 export type { Token, TokenType } from './tokenizer.ts';
 export { COMMANDS, FUNCTIONS, GREEK_LETTERS, tokenize } from './tokenizer.ts';
 export type { Float, Rational, Value } from './value.ts';
-export { float, fromDecimal, ratio, same, toNumber } from './value.ts';
+export {
+  add,
+  divide,
+  float,
+  formatValue,
+  fromDecimal,
+  multiply,
+  negate,
+  ratio,
+  same,
+  subtract,
+  toNumber,
+} from './value.ts';
