@@ -145,26 +145,28 @@ test.describe('pointer', () => {
     );
     await recordActivations(page);
     const box = (await mark(page, 'a').boundingBox()) as Box;
-    // The area a click counts for: the mark's box and 8 px beyond it (as far as the element reaches,
-    // which inline is a little above and below the line too).
+    // The area a click counts for: the mark's box and up to 8 px beyond it, as far as the element reaches.
+    // Inline, that is the line box plus 8 px above and below, and where the mark sits in the line differs
+    // by platform (on Linux Chromium it has 14 px above and only 7 below). So the vertical probes use 6 px,
+    // what a 12 px tall letter needs to reach 24 px, not the full 8.
     expect(box.width + 16).toBeGreaterThanOrEqual(24);
     expect(box.height + 16).toBeGreaterThanOrEqual(24);
     const middle = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
     // Each side on its own, so a failure names the side, with the boxes that decide it (the host's
     // box, padding included, is as far as a click reaches).
     const host = (await page.locator('lk-math').boundingBox()) as Box;
-    const sides: Array<[string, number, number]> = [
-      ['left', box.x - 7, middle.y],
-      ['right', box.x + box.width + 7, middle.y],
-      ['above', middle.x, box.y - 7],
-      ['below', middle.x, box.y + box.height + 7],
+    const sides: Array<[string, number, number, number]> = [
+      ['left', box.x - 7, middle.y, 7],
+      ['right', box.x + box.width + 7, middle.y, 7],
+      ['above', middle.x, box.y - 6, 6],
+      ['below', middle.x, box.y + box.height + 6, 6],
     ];
-    for (const [side, x, y] of sides) {
+    for (const [side, x, y, distance] of sides) {
       const before = (await activations(page)).length;
       await page.mouse.click(x, y);
       expect(
         (await activations(page)).length,
-        `a click 7 px ${side} of the mark; mark ${JSON.stringify(box)}, host ${JSON.stringify(host)}`,
+        `a click ${distance} px ${side} the mark; mark ${JSON.stringify(box)}, host ${JSON.stringify(host)}`,
       ).toBe(before + 1);
     }
     // Beyond that, nothing: the paragraph's text next to it keeps its clicks.
