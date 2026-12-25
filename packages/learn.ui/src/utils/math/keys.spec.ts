@@ -1,17 +1,9 @@
+import { LEXICONS, MATH_LOCALES, parse } from '@uxf8/learn.expr';
 import { describe, expect, it } from 'vitest';
 import { applyKey } from './edit';
-import {
-  KEYS,
-  type Key,
-  type KeyPage,
-  keyName,
-  LAYOUT_PRESETS,
-  nameWithGlyph,
-  pageLabel,
-  resolveLayout,
-} from './keys';
-import { LEXICONS, MATH_LOCALES } from './locales';
-import { parse } from './parser';
+import { keyName, pageLabel } from './key-names';
+import { KEYBOARD_WORDS } from './keyboard-words';
+import { KEYS, type Key, type KeyPage, LAYOUT_PRESETS, nameWithGlyph, resolveLayout } from './keys';
 
 const k = (id: string): Key => {
   const found = KEYS[id];
@@ -30,25 +22,28 @@ describe('the key table', () => {
       const lexicon = LEXICONS[locale];
       for (const key of Object.values(KEYS)) {
         expect(key.label, key.id).not.toBe('');
-        expect(keyName(key, lexicon), `${key.id} in ${locale}`).not.toBe('');
+        expect(keyName(key, lexicon, KEYBOARD_WORDS[locale]), `${key.id} in ${locale}`).not.toBe(
+          '',
+        );
       }
     }
   });
 
   it('names keys in words, not glyphs', () => {
     const en = LEXICONS.en;
-    expect(keyName(k('sqrt'), en)).toBe('square root');
-    expect(keyName(k('power2'), en)).toBe('squared');
-    expect(keyName(k('divide'), en)).toBe('divided by');
-    expect(keyName(k('backspace'), en)).toBe('delete');
-    expect(keyName(k('close-paren'), en)).toBe('close parenthesis');
-    expect(keyName(k('inf'), en)).toBe('infinity');
-    expect(keyName(k('digit-7'), en)).toBe('7');
-    expect(keyName(k('greek-pi'), en)).toBe('pi');
-    expect(keyName(k('greek-Sigma'), en)).toBe('capital sigma');
-    expect(keyName(k('greek-Sigma'), LEXICONS.de)).toBe('großes Sigma');
-    expect(keyName(k('leq'), LEXICONS.de)).toBe('kleiner gleich');
-    expect(keyName(k('fn-sin'), LEXICONS.de)).toBe('Sinus');
+    const words = KEYBOARD_WORDS.en;
+    expect(keyName(k('sqrt'), en, words)).toBe('square root');
+    expect(keyName(k('power2'), en, words)).toBe('squared');
+    expect(keyName(k('divide'), en, words)).toBe('divided by');
+    expect(keyName(k('backspace'), en, words)).toBe('delete');
+    expect(keyName(k('close-paren'), en, words)).toBe('close parenthesis');
+    expect(keyName(k('inf'), en, words)).toBe('infinity');
+    expect(keyName(k('digit-7'), en, words)).toBe('7');
+    expect(keyName(k('greek-pi'), en, words)).toBe('pi');
+    expect(keyName(k('greek-Sigma'), en, words)).toBe('capital sigma');
+    expect(keyName(k('greek-Sigma'), LEXICONS.de, KEYBOARD_WORDS.de)).toBe('großes Sigma');
+    expect(keyName(k('leq'), LEXICONS.de, KEYBOARD_WORDS.de)).toBe('kleiner gleich');
+    expect(keyName(k('fn-sin'), LEXICONS.de, KEYBOARD_WORDS.de)).toBe('Sinus');
   });
 
   it('puts only keys of the table into the presets, with no key twice on a page', () => {
@@ -64,7 +59,9 @@ describe('the key table', () => {
   it('keeps the names on a page apart, so a screen reader user can tell the keys apart', () => {
     for (const locale of MATH_LOCALES) {
       for (const page of resolveLayout('full')) {
-        const names = page.keys.flat().map((k) => keyName(k, LEXICONS[locale]));
+        const names = page.keys
+          .flat()
+          .map((k) => keyName(k, LEXICONS[locale], KEYBOARD_WORDS[locale]));
         expect(new Set(names).size, `${page.id} in ${locale}: ${names.join(', ')}`).toBe(
           names.length,
         );
@@ -75,7 +72,7 @@ describe('the key table', () => {
   it('has a page label for every preset page, in every language', () => {
     for (const locale of MATH_LOCALES) {
       for (const page of resolveLayout('full')) {
-        expect(pageLabel(page, LEXICONS[locale])).not.toBe(page.id);
+        expect(pageLabel(page, KEYBOARD_WORDS[locale])).not.toBe(page.id);
       }
     }
   });
@@ -91,10 +88,11 @@ describe('keyName', () => {
       kind: 'control',
     });
     const en = LEXICONS.en;
-    expect(keyName(own({ operator: '§' }), en)).toBe('§');
-    expect(keyName(own({ relation: '§' }), en)).toBe('§');
-    expect(keyName(own({ fn: 'zzz' }), en)).toBe('zzz');
-    expect(keyName(own({ greek: 'zzz' }), en)).toBe('zzz');
+    const words = KEYBOARD_WORDS.en;
+    expect(keyName(own({ operator: '§' }), en, words)).toBe('§');
+    expect(keyName(own({ relation: '§' }), en, words)).toBe('§');
+    expect(keyName(own({ fn: 'zzz' }), en, words)).toBe('zzz');
+    expect(keyName(own({ greek: 'zzz' }), en, words)).toBe('zzz');
   });
 });
 
@@ -194,8 +192,8 @@ describe('resolveLayout', () => {
   it('takes a layout of its own, and shows its label', () => {
     const own: KeyPage[] = [{ id: 'mine', label: 'My keys', keys: [[k('digit-1')]] }];
     expect(resolveLayout(own)).toEqual(own);
-    expect(pageLabel(own[0] as KeyPage, LEXICONS.en)).toBe('My keys');
-    expect(pageLabel({ id: 'other', keys: [] }, LEXICONS.en)).toBe('other');
+    expect(pageLabel(own[0] as KeyPage, KEYBOARD_WORDS.en)).toBe('My keys');
+    expect(pageLabel({ id: 'other', keys: [] }, KEYBOARD_WORDS.en)).toBe('other');
   });
 });
 

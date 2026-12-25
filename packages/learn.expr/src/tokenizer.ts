@@ -6,7 +6,7 @@
 // Token values are canonical, so the parser doesn't care how an author spelled something:
 // `<=`, `≤` all give the relation `≤`, and `*`, `cdot` and `·` all give the operator `·`.
 
-import { MathSyntaxError } from './errors';
+import { MathSyntaxError } from './errors.ts';
 
 export type TokenType =
   /** `12`, `0.5`, `.5`. The decimal separator is always a dot; a comma separates arguments. */

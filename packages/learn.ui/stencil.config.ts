@@ -58,6 +58,9 @@ export const config: Config = {
     {
       type: 'dist',
       esmLoaderPath: '../loader',
+      // No `dist/collection` (the un-bundled sources for a consumer's own Stencil build): it would import
+      // `@uxf8/learn.expr`, which is bundled into the other outputs and is not a dependency of the package.
+      collectionDir: null,
     },
     {
       type: 'dist-custom-elements',

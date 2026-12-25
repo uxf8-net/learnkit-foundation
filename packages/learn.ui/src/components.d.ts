@@ -7,13 +7,13 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { Span } from "./components/lk-grid-item/lk-grid-item";
 import { Level, Size } from "./components/lk-heading/lk-heading";
-import { MathLocale } from "./utils/math/locales";
-import { MarkActivateDetail } from "./utils/math/marks";
+import { MathLocale } from "./utils/math/locale";
+import { MarkActivateDetail } from "./utils/math/mark-activate";
 import { FieldState, KeyPage, KeyPressDetail, LayoutPreset } from "./utils/math/keys";
 export { Span } from "./components/lk-grid-item/lk-grid-item";
 export { Level, Size } from "./components/lk-heading/lk-heading";
-export { MathLocale } from "./utils/math/locales";
-export { MarkActivateDetail } from "./utils/math/marks";
+export { MathLocale } from "./utils/math/locale";
+export { MarkActivateDetail } from "./utils/math/mark-activate";
 export { FieldState, KeyPage, KeyPressDetail, LayoutPreset } from "./utils/math/keys";
 export namespace Components {
     /**

@@ -10,18 +10,21 @@ import {
   State,
   Watch,
 } from '@stencil/core';
-import type { MarkNode, MathNode } from '../../utils/math/ast';
-import { MathSyntaxError } from '../../utils/math/errors';
-import { LEXICONS, type MathLocale, resolveMathLocale } from '../../utils/math/locales';
 import {
   collectMarks,
-  type MarkActivateDetail,
+  LEXICONS,
+  type MarkNode,
   type MarkTone,
+  type MathNode,
+  MathSyntaxError,
+  parse,
   parseHighlights,
-} from '../../utils/math/marks';
-import { parse } from '../../utils/math/parser';
+  resolveMathLocale,
+  toSpeech,
+} from '@uxf8/learn.expr';
+import type { MathLocale } from '../../utils/math/locale';
+import type { MarkActivateDetail } from '../../utils/math/mark-activate';
 import { toMathML } from '../../utils/math/to-mathml';
-import { toSpeech } from '../../utils/math/to-speech';
 
 /** How far from a mark, in px, a click still counts as on it (WCAG 2.2's 24 px target for a lone letter). */
 const HIT_SLOP = 8;

@@ -13,9 +13,9 @@
 //
 // All words come from locales/.
 
-import type { CallNode, FunctionNode, MathNode } from './ast';
-import { LEXICONS, type Lexicon, type MathLocale } from './locales';
-import { stripMarks } from './marks';
+import type { CallNode, FunctionNode, MathNode } from './ast.ts';
+import { LEXICONS, type Lexicon, type MathLocale } from './locales/index.ts';
+import { stripMarks } from './marks.ts';
 
 /**
  * Letters that, written with a bracket right after them, are taken to be functions: `f(x)`.

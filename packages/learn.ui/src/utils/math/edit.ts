@@ -8,8 +8,8 @@
 // The text can be anything a person has typed so far, and that is often not valid yet (`x^`, `2.`, `(`),
 // so nothing here throws: where the tokenizer can't read a piece, it is read one character at a time.
 
+import { type Token, tokenize } from '@uxf8/learn.expr';
 import type { KeyAction } from './keys';
-import { type Token, tokenize } from './tokenizer';
 
 /** The text of a field and its selection (`start === end`: a caret). */
 export interface EditState {

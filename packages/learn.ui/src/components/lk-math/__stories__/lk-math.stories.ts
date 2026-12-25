@@ -1,8 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
+import { parse, toSpeech } from '@uxf8/learn.expr';
 import { html } from 'lit';
 import { expect, userEvent, waitFor } from 'storybook/test';
-import { parse } from '../../../utils/math/parser';
-import { toSpeech } from '../../../utils/math/to-speech';
 
 /** The `lk-math` elements in a story, once each has rendered its formula or the text it fell back to. */
 async function formulas(canvas: HTMLElement): Promise<HTMLElement[]> {

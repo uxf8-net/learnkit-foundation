@@ -1,0 +1,34 @@
+{
+  "name": "@uxf8/learn.expr",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The math expression engine of LearnKit: tokenizer, parser, syntax tree and spoken form for the plain-text formula syntax of lk-math",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "!dist/**/*.spec.*"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run --passWithNoTests",
+    "test:coverage": "vitest run --coverage",
+    "lint": "biome check src",
+    "type-check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@uxf8/tsconfig": "workspace:*",
+    "@vitest/coverage-v8": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

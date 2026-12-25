@@ -83,14 +83,16 @@ describe('component sources are framework-agnostic', () => {
     expect(scripts.length).toBeGreaterThan(10);
   });
 
-  it('import nothing but Stencil and local files', () => {
+  // `@uxf8/learn.expr` is our own engine: plain TypeScript without a DOM, bundled into the build (it is a
+  // devDependency, so the published package has no runtime dependency).
+  it('import nothing but Stencil, the math engine and local files', () => {
     for (const { file, text } of scripts) {
       const imports = [...text.matchAll(/^\s*import[\s\S]*?from\s+['"]([^'"]+)['"]/gm)].map(
         (m) => m[1] as string,
       );
       for (const source of imports) {
         expect(
-          source.startsWith('.') || source === '@stencil/core',
+          source.startsWith('.') || source === '@stencil/core' || source === '@uxf8/learn.expr',
           `${file} imports ${source}`,
         ).toBe(true);
       }

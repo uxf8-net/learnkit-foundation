@@ -1,7 +1,7 @@
 // The smart row of the math keyboard: a few keys that fit what comes next, worked out from the text
 // before the caret. Plain rules in one table, so they can be tuned without touching the engine.
 
-import { tokenize } from './tokenizer';
+import { tokenize } from '@uxf8/learn.expr';
 
 const MAX = 5;
 

@@ -16,8 +16,14 @@
 // - Invisible operators carry the meaning that isn't drawn: U+2062 between factors of a product,
 //   U+2061 between a function and its argument. Screen readers use them; nothing is painted.
 
-import type { BigOpNode, BinaryNode, MathNode, PostfixNode, RelationNode } from './ast';
-import { GREEK_LETTERS } from './tokenizer';
+import {
+  type BigOpNode,
+  type BinaryNode,
+  GREEK_LETTERS,
+  type MathNode,
+  type PostfixNode,
+  type RelationNode,
+} from '@uxf8/learn.expr';
 
 export interface MathMLOptions {
   /** `block` is for an equation on its own line (larger fractions and sum limits above and below). */

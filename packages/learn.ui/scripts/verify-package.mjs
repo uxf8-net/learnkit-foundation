@@ -1,7 +1,7 @@
 // Packs @uxf8/learn.ui exactly as `npm publish` would, installs the tarball into an empty project and checks
 // what a consumer gets: every export resolves, the types compile, and the components work in a real browser. Nothing is published. Run `pnpm build` first; `pnpm verify:package` does both.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
@@ -45,6 +45,20 @@ try {
       .filter((f) => /__stories__|__tests__|\.spec\.|\/cjs\/|stories\//.test(f))
       .slice(0, 3)
       .join(', '),
+  );
+
+  // The math engine (@uxf8/learn.expr) is bundled into the build. A bare import of it left in a shipped
+  // script, or in the typings a consumer reads (`components.d.ts` and what it reaches: compiled below
+  // without skipLibCheck), would fail for every consumer, as the package is not a dependency. (Typings of
+  // internal helpers that nothing public reaches do mention it, and are never loaded.)
+  run('tar', ['-xzf', join(work, tgz), '-C', work], work);
+  const leftovers = files
+    .filter((f) => /\.(js|mjs)$|\/components\.d\.ts$/.test(f))
+    .filter((f) => readFileSync(join(work, f), 'utf8').includes('@uxf8/learn.expr'));
+  check(
+    'no shipped file imports @uxf8/learn.expr (it is bundled, not a dependency)',
+    leftovers.length === 0,
+    leftovers.slice(0, 3).join(', '),
   );
 
   // 2. Install it into an empty project.
@@ -136,7 +150,7 @@ try {
     <script type="module">import { defineCustomElement } from '/node_modules/@uxf8/learn.ui/dist/components/lk-button.js'; defineCustomElement();</script></body></html>`,
   );
   const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
-  const { readFileSync, existsSync } = await import('node:fs');
+  const { existsSync } = await import('node:fs');
   const server = createServer((req, res) => {
     const p = join(app, req.url === '/' ? 'index.html' : decodeURIComponent(req.url.split('?')[0]));
     if (!p.startsWith(app) || !existsSync(p)) {

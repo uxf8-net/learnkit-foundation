@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { MathSyntaxError } from './errors';
-import { COMMANDS, FUNCTIONS, GREEK_LETTERS, tokenize } from './tokenizer';
+import { MathSyntaxError } from './errors.ts';
+import { COMMANDS, FUNCTIONS, GREEK_LETTERS, tokenize } from './tokenizer.ts';
 
 /** The tokens as "type:value", without the closing `eof`, which has its own test. */
 const lex = (input: string) =>
