@@ -4,7 +4,7 @@ The math expression engine of LearnKit: the plain-text formula syntax of `lk-mat
 TypeScript without a DOM (it runs in a browser, in Node and in a worker).
 
 **Private, for now.** It is bundled into `@uxf8/learn.ui` (a `devDependency` there), which is why the published
-UI package has no runtime dependency on it. It is not on npm. See `docs/TC_MATH_TRAINER.md` (Milestone 2.1).
+UI package has no runtime dependency on it. It is not on npm. See `docs/archive/2.1-math-trainer.md` (Milestone 2.1).
 
 ## What it has
 

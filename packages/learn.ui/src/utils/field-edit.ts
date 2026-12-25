@@ -4,7 +4,7 @@
 // `execCommand('insertText')`, so the browser's own undo keeps working and the `input` event is the real
 // one. Where a key button has the focus, Firefox and WebKit refuse `execCommand`; then the text is set
 // with `setRangeText` and an `input` event is sent, which native undo does not cover. (The reasons are in
-// `docs/TC_MATH_KEYBOARD.md`, "Step 0 results".)
+// `docs/archive/1.6-math-keyboard.md`, "Step 0 results".)
 
 export interface FieldResult {
   value: string;
