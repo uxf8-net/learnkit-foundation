@@ -416,6 +416,119 @@ export namespace Components {
         "locale"?: MathLocale;
     }
     /**
+     * A form field for a formula or a number: a text field in the `lk-math` syntax, a live preview of
+     * what it says, and an on-screen keyboard for phones and tablets that writes valid syntax.
+     * Form-associated like `lk-input`: the value is submitted with the surrounding `<form>`, the field
+     * takes part in constraint validation (`required`, and the formula must be readable) and follows
+     * `form.reset()` and `<fieldset disabled>`. A formula that can't be read is not an error while it is
+     * being typed (`x^` is on the way to `x^2`): the message shows when the field is left, on Enter and
+     * on submit, and the preview then shows the text as typed with the unreadable part marked. Until
+     * then the preview keeps the last formula that could be read, dimmed. The field is described by
+     * what its value reads as, so a screen reader user can check it without hearing it after every key.
+     * The keyboard is an aid and never a gate: the field always takes a hardware keyboard, paste and
+     * drop. Provide a `label` so the field has an accessible name. The parts of the keyboard
+     * (`keys`, `key`, `status`, ...; see `lk-math-keyboard`) are passed on with `exportparts`.
+     * Events: the native `input` event bubbles out as usual; `change` is re-dispatched from the host
+     * with the new value as `detail` when the field is left or Enter is pressed; `lk-key` bubbles up
+     * from the keyboard.
+     */
+    interface LkMathInput {
+        /**
+          * Disables the field: not focusable, not editable, and not submitted.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Ids of keys to leave out of the keyboard, as in `lk-math-keyboard`.
+          * @default []
+         */
+        "disabledKeys": string | string[];
+        /**
+          * How the preview is typeset, as in `lk-math`.
+          * @default 'inline'
+         */
+        "display": 'inline' | 'block';
+        /**
+          * What the Enter key of the device's own keyboard says. Enter submits the surrounding form.
+          * @default 'done'
+         */
+        "enterkeyhint": 'done' | 'go' | 'next' | 'send';
+        /**
+          * Error message. Setting it marks the field invalid and shows the message.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Helper text shown below the field.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * Marks the field invalid without a message, e.g. when the message is shown elsewhere.
+          * @default false
+         */
+        "invalid": boolean;
+        /**
+          * When the on-screen keyboard shows. `auto`: with a touch screen as the main pointer it is shown and the device's own keyboard stays away; with a mouse it is behind a "Keyboard" button. `always` shows it for both, `never` leaves a plain formula field with a preview.
+          * @default 'auto'
+         */
+        "keyboard": 'auto' | 'always' | 'never';
+        /**
+          * Whether the keyboard is open when `keyboard` is `auto` and the pointer is a mouse. The "Keyboard" button changes it.
+          * @default false
+         */
+        "keyboardOpen": boolean;
+        /**
+          * Visible label. Also the accessible name, so it should always be set.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The keys of the keyboard, as in `lk-math-keyboard`: a preset name, or your own pages as a property.
+          * @default 'full'
+         */
+        "layout": LayoutPreset | KeyPage[];
+        /**
+          * Language of the keyboard, the spoken form and the hints. Defaults to the `lang` of the closest element that has one, up to the document's; languages without words use English.
+         */
+        "locale"?: MathLocale;
+        /**
+          * Name under which the value is submitted with the form. Reflected, because the browser reads the `name` attribute of a form-associated element, so setting the property from code must set it.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Hint shown while the field is empty. Doesn't replace the label.
+          * @default ''
+         */
+        "placeholder": string;
+        /**
+          * Shows the typeset formula below the field.
+          * @default true
+         */
+        "preview": boolean;
+        /**
+          * Makes the value read-only. It stays focusable and is still submitted.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Requires a value before the form can be submitted. Adds an indicator to the label.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Whether the keyboard has its row of suggested keys.
+          * @default true
+         */
+        "suggestions": boolean;
+        /**
+          * Current value: text in the `lk-math` syntax.
+          * @default ''
+         */
+        "value": string;
+    }
+    /**
      * A keyboard for math formulas, for typing in the syntax of `lk-math` without knowing it: digits, the
      * operators, a square root or a fraction as one key, letters, functions, Greek letters, and the keys every
      * keyboard has. A row of suggested keys follows what has been typed, and a key that would be a mistake at
@@ -971,6 +1084,29 @@ declare global {
         prototype: HTMLLkMathElement;
         new (): HTMLLkMathElement;
     };
+    /**
+     * A form field for a formula or a number: a text field in the `lk-math` syntax, a live preview of
+     * what it says, and an on-screen keyboard for phones and tablets that writes valid syntax.
+     * Form-associated like `lk-input`: the value is submitted with the surrounding `<form>`, the field
+     * takes part in constraint validation (`required`, and the formula must be readable) and follows
+     * `form.reset()` and `<fieldset disabled>`. A formula that can't be read is not an error while it is
+     * being typed (`x^` is on the way to `x^2`): the message shows when the field is left, on Enter and
+     * on submit, and the preview then shows the text as typed with the unreadable part marked. Until
+     * then the preview keeps the last formula that could be read, dimmed. The field is described by
+     * what its value reads as, so a screen reader user can check it without hearing it after every key.
+     * The keyboard is an aid and never a gate: the field always takes a hardware keyboard, paste and
+     * drop. Provide a `label` so the field has an accessible name. The parts of the keyboard
+     * (`keys`, `key`, `status`, ...; see `lk-math-keyboard`) are passed on with `exportparts`.
+     * Events: the native `input` event bubbles out as usual; `change` is re-dispatched from the host
+     * with the new value as `detail` when the field is left or Enter is pressed; `lk-key` bubbles up
+     * from the keyboard.
+     */
+    interface HTMLLkMathInputElement extends Components.LkMathInput, HTMLStencilElement {
+    }
+    var HTMLLkMathInputElement: {
+        prototype: HTMLLkMathInputElement;
+        new (): HTMLLkMathInputElement;
+    };
     interface HTMLLkMathKeyboardElementEventMap {
         "lk-key": KeyPressDetail;
         "lk-page-change": { page: string };
@@ -1109,6 +1245,7 @@ declare global {
         "lk-heading": HTMLLkHeadingElement;
         "lk-input": HTMLLkInputElement;
         "lk-math": HTMLLkMathElement;
+        "lk-math-input": HTMLLkMathInputElement;
         "lk-math-keyboard": HTMLLkMathKeyboardElement;
         "lk-paragraph": HTMLLkParagraphElement;
         "lk-radio": HTMLLkRadioElement;
@@ -1537,6 +1674,123 @@ declare namespace LocalJSX {
           * Fired when a mark is activated. The detail has the `id` of the mark, its content as written (`source`), its content in words (`spoken`) and the `origin`, `pointer` or `keyboard`. The event bubbles and crosses the shadow boundary; the component keeps no selection of its own, so set `highlight` in the handler to show one.
          */
         "onLk-mark-activate"?: (event: LkMathCustomEvent<MarkActivateDetail>) => void;
+    }
+    /**
+     * A form field for a formula or a number: a text field in the `lk-math` syntax, a live preview of
+     * what it says, and an on-screen keyboard for phones and tablets that writes valid syntax.
+     * Form-associated like `lk-input`: the value is submitted with the surrounding `<form>`, the field
+     * takes part in constraint validation (`required`, and the formula must be readable) and follows
+     * `form.reset()` and `<fieldset disabled>`. A formula that can't be read is not an error while it is
+     * being typed (`x^` is on the way to `x^2`): the message shows when the field is left, on Enter and
+     * on submit, and the preview then shows the text as typed with the unreadable part marked. Until
+     * then the preview keeps the last formula that could be read, dimmed. The field is described by
+     * what its value reads as, so a screen reader user can check it without hearing it after every key.
+     * The keyboard is an aid and never a gate: the field always takes a hardware keyboard, paste and
+     * drop. Provide a `label` so the field has an accessible name. The parts of the keyboard
+     * (`keys`, `key`, `status`, ...; see `lk-math-keyboard`) are passed on with `exportparts`.
+     * Events: the native `input` event bubbles out as usual; `change` is re-dispatched from the host
+     * with the new value as `detail` when the field is left or Enter is pressed; `lk-key` bubbles up
+     * from the keyboard.
+     */
+    interface LkMathInput {
+        /**
+          * Disables the field: not focusable, not editable, and not submitted.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Ids of keys to leave out of the keyboard, as in `lk-math-keyboard`.
+          * @default []
+         */
+        "disabledKeys"?: string | string[];
+        /**
+          * How the preview is typeset, as in `lk-math`.
+          * @default 'inline'
+         */
+        "display"?: 'inline' | 'block';
+        /**
+          * What the Enter key of the device's own keyboard says. Enter submits the surrounding form.
+          * @default 'done'
+         */
+        "enterkeyhint"?: 'done' | 'go' | 'next' | 'send';
+        /**
+          * Error message. Setting it marks the field invalid and shows the message.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Helper text shown below the field.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * Marks the field invalid without a message, e.g. when the message is shown elsewhere.
+          * @default false
+         */
+        "invalid"?: boolean;
+        /**
+          * When the on-screen keyboard shows. `auto`: with a touch screen as the main pointer it is shown and the device's own keyboard stays away; with a mouse it is behind a "Keyboard" button. `always` shows it for both, `never` leaves a plain formula field with a preview.
+          * @default 'auto'
+         */
+        "keyboard"?: 'auto' | 'always' | 'never';
+        /**
+          * Whether the keyboard is open when `keyboard` is `auto` and the pointer is a mouse. The "Keyboard" button changes it.
+          * @default false
+         */
+        "keyboardOpen"?: boolean;
+        /**
+          * Visible label. Also the accessible name, so it should always be set.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The keys of the keyboard, as in `lk-math-keyboard`: a preset name, or your own pages as a property.
+          * @default 'full'
+         */
+        "layout"?: LayoutPreset | KeyPage[];
+        /**
+          * Language of the keyboard, the spoken form and the hints. Defaults to the `lang` of the closest element that has one, up to the document's; languages without words use English.
+         */
+        "locale"?: MathLocale;
+        /**
+          * Name under which the value is submitted with the form. Reflected, because the browser reads the `name` attribute of a form-associated element, so setting the property from code must set it.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Hint shown while the field is empty. Doesn't replace the label.
+          * @default ''
+         */
+        "placeholder"?: string;
+        /**
+          * Shows the typeset formula below the field.
+          * @default true
+         */
+        "preview"?: boolean;
+        /**
+          * Makes the value read-only. It stays focusable and is still submitted.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Requires a value before the form can be submitted. Adds an indicator to the label.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Whether the keyboard has its row of suggested keys.
+          * @default true
+         */
+        "suggestions"?: boolean;
+        /**
+          * Current value: text in the `lk-math` syntax.
+          * @default ''
+         */
+        "value"?: string;
     }
     /**
      * A keyboard for math formulas, for typing in the syntax of `lk-math` without knowing it: digits, the
@@ -2033,6 +2287,27 @@ declare namespace LocalJSX {
         "highlight": string | string[];
         "interactive": boolean;
     }
+    interface LkMathInputAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "value": string;
+        "placeholder": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "keyboard": 'auto' | 'always' | 'never';
+        "keyboardOpen": boolean;
+        "layout": LayoutPreset | KeyPage[];
+        "disabledKeys": string | string[];
+        "suggestions": boolean;
+        "preview": boolean;
+        "display": 'inline' | 'block';
+        "locale": MathLocale;
+        "enterkeyhint": 'done' | 'go' | 'next' | 'send';
+    }
     interface LkMathKeyboardAttributes {
         "layout": LayoutPreset | KeyPage[];
         "disabledKeys": string | string[];
@@ -2120,6 +2395,7 @@ declare namespace LocalJSX {
         "lk-heading": Omit<LkHeading, keyof LkHeadingAttributes> & { [K in keyof LkHeading & keyof LkHeadingAttributes]?: LkHeading[K] } & { [K in keyof LkHeading & keyof LkHeadingAttributes as `attr:${K}`]?: LkHeadingAttributes[K] } & { [K in keyof LkHeading & keyof LkHeadingAttributes as `prop:${K}`]?: LkHeading[K] };
         "lk-input": Omit<LkInput, keyof LkInputAttributes> & { [K in keyof LkInput & keyof LkInputAttributes]?: LkInput[K] } & { [K in keyof LkInput & keyof LkInputAttributes as `attr:${K}`]?: LkInputAttributes[K] } & { [K in keyof LkInput & keyof LkInputAttributes as `prop:${K}`]?: LkInput[K] };
         "lk-math": Omit<LkMath, keyof LkMathAttributes> & { [K in keyof LkMath & keyof LkMathAttributes]?: LkMath[K] } & { [K in keyof LkMath & keyof LkMathAttributes as `attr:${K}`]?: LkMathAttributes[K] } & { [K in keyof LkMath & keyof LkMathAttributes as `prop:${K}`]?: LkMath[K] };
+        "lk-math-input": Omit<LkMathInput, keyof LkMathInputAttributes> & { [K in keyof LkMathInput & keyof LkMathInputAttributes]?: LkMathInput[K] } & { [K in keyof LkMathInput & keyof LkMathInputAttributes as `attr:${K}`]?: LkMathInputAttributes[K] } & { [K in keyof LkMathInput & keyof LkMathInputAttributes as `prop:${K}`]?: LkMathInput[K] };
         "lk-math-keyboard": Omit<LkMathKeyboard, keyof LkMathKeyboardAttributes> & { [K in keyof LkMathKeyboard & keyof LkMathKeyboardAttributes]?: LkMathKeyboard[K] } & { [K in keyof LkMathKeyboard & keyof LkMathKeyboardAttributes as `attr:${K}`]?: LkMathKeyboardAttributes[K] } & { [K in keyof LkMathKeyboard & keyof LkMathKeyboardAttributes as `prop:${K}`]?: LkMathKeyboard[K] };
         "lk-paragraph": Omit<LkParagraph, keyof LkParagraphAttributes> & { [K in keyof LkParagraph & keyof LkParagraphAttributes]?: LkParagraph[K] } & { [K in keyof LkParagraph & keyof LkParagraphAttributes as `attr:${K}`]?: LkParagraphAttributes[K] } & { [K in keyof LkParagraph & keyof LkParagraphAttributes as `prop:${K}`]?: LkParagraph[K] };
         "lk-radio": Omit<LkRadio, keyof LkRadioAttributes> & { [K in keyof LkRadio & keyof LkRadioAttributes]?: LkRadio[K] } & { [K in keyof LkRadio & keyof LkRadioAttributes as `attr:${K}`]?: LkRadioAttributes[K] } & { [K in keyof LkRadio & keyof LkRadioAttributes as `prop:${K}`]?: LkRadio[K] };
@@ -2226,6 +2502,24 @@ declare module "@stencil/core" {
              * "Components / Math display / Syntax" page.
              */
             "lk-math": LocalJSX.IntrinsicElements["lk-math"] & JSXBase.HTMLAttributes<HTMLLkMathElement>;
+            /**
+             * A form field for a formula or a number: a text field in the `lk-math` syntax, a live preview of
+             * what it says, and an on-screen keyboard for phones and tablets that writes valid syntax.
+             * Form-associated like `lk-input`: the value is submitted with the surrounding `<form>`, the field
+             * takes part in constraint validation (`required`, and the formula must be readable) and follows
+             * `form.reset()` and `<fieldset disabled>`. A formula that can't be read is not an error while it is
+             * being typed (`x^` is on the way to `x^2`): the message shows when the field is left, on Enter and
+             * on submit, and the preview then shows the text as typed with the unreadable part marked. Until
+             * then the preview keeps the last formula that could be read, dimmed. The field is described by
+             * what its value reads as, so a screen reader user can check it without hearing it after every key.
+             * The keyboard is an aid and never a gate: the field always takes a hardware keyboard, paste and
+             * drop. Provide a `label` so the field has an accessible name. The parts of the keyboard
+             * (`keys`, `key`, `status`, ...; see `lk-math-keyboard`) are passed on with `exportparts`.
+             * Events: the native `input` event bubbles out as usual; `change` is re-dispatched from the host
+             * with the new value as `detail` when the field is left or Enter is pressed; `lk-key` bubbles up
+             * from the keyboard.
+             */
+            "lk-math-input": LocalJSX.IntrinsicElements["lk-math-input"] & JSXBase.HTMLAttributes<HTMLLkMathInputElement>;
             /**
              * A keyboard for math formulas, for typing in the syntax of `lk-math` without knowing it: digits, the
              * operators, a square root or a fraction as one key, letters, functions, Greek letters, and the keys every

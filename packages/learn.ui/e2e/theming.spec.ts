@@ -37,6 +37,8 @@ const FULL: Record<string, string> = {
   'lk-heading': '<lk-heading>Title</lk-heading>',
   'lk-input': '<lk-input label="Label" hint="Hint" error="Error" required></lk-input>',
   'lk-math-keyboard': '<lk-math-keyboard value="2" selection-start="1"></lk-math-keyboard>',
+  'lk-math-input':
+    '<lk-math-input label="Label" hint="Hint" error="Error" required value="x^2" keyboard="auto" keyboard-open></lk-math-input>',
   'lk-paragraph': '<lk-paragraph>Text</lk-paragraph>',
   'lk-radio': '<lk-radio label="Label" hint="Hint"></lk-radio>',
   'lk-radio-group':
@@ -54,15 +56,23 @@ function documentedParts(tag: string): string[] {
   return [...section.matchAll(/^\|\s*`"?([a-z-]+)"?`/gm)].map((m) => m[1] as string).sort();
 }
 
+/** Own parts, and the parts of a component inside that the component passes on with `exportparts`. */
 const renderedParts = (page: Page, tag: string) =>
   page
     .locator(tag)
     .first()
     .evaluate((el) => {
-      const names = [...(el.shadowRoot?.querySelectorAll('[part]') ?? [])].flatMap((n) =>
-        (n.getAttribute('part') ?? '').split(/\s+/),
+      const inside = [...(el.shadowRoot?.querySelectorAll('*') ?? [])];
+      const own = inside
+        .flatMap((n) => (n.getAttribute('part') ?? '').split(/\s+/))
+        .filter(Boolean);
+      const passedOn = inside.flatMap((n) =>
+        (n.getAttribute('exportparts') ?? '')
+          .split(',')
+          .map((name) => name.split(':').pop()?.trim() ?? '')
+          .filter(Boolean),
       );
-      return [...new Set(names)].sort();
+      return [...new Set([...own, ...passedOn])].sort();
     });
 
 test.describe('parts', () => {
@@ -90,7 +100,14 @@ test.describe('parts', () => {
         .evaluate((el, names) => {
           const failing: string[] = [];
           for (const name of names) {
-            const target = el.shadowRoot?.querySelector(`[part~="${name}"]`);
+            // A part that is passed on from a component inside is found in that component's tree.
+            const target =
+              el.shadowRoot?.querySelector(`[part~="${name}"]`) ??
+              [...(el.shadowRoot?.querySelectorAll('[exportparts]') ?? [])]
+                .find((inner) =>
+                  (inner.getAttribute('exportparts') ?? '').split(',').includes(name),
+                )
+                ?.shadowRoot?.querySelector(`[part~="${name}"]`);
             const cs = target ? getComputedStyle(target) : null;
             if (cs?.outlineColor !== 'rgb(10, 20, 30)' || cs?.outlineWidth !== '3px')
               failing.push(name);

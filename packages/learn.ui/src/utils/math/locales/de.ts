@@ -203,5 +203,8 @@ export const de: Lexicon = {
     bracketsInside: 'Klammern, Cursor innen',
     decimalCommaHint: (example) =>
       `Ein Komma trennt Einträge. Für eine Dezimalzahl einen Punkt verwenden: ${example}`,
+    toggle: 'Tastatur',
+    deviceKeyboard: 'Gerätetastatur',
+    spoken: (text) => `Gelesen: ${text}`,
   },
 };
