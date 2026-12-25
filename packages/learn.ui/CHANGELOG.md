@@ -1,5 +1,15 @@
 # @uxf8/learn.ui
 
+## 0.3.0
+
+### Minor Changes
+
+- 7a9ed95: Add `lk-math-keyboard` and `lk-math-input`: an on-screen keyboard for formulas, and a form field that uses it.
+
+  `lk-math-keyboard` has pages of keys (`numpad`, `basic`, `algebra`, `full` presets or your own pages), a row of suggested keys, one tab stop with arrow-key navigation, a short status line for screen readers and key names in English and German. It reports each key as a cancelable `lk-key` event, or, with `for="id"`, types into a native `input` or `textarea` without taking its focus, caret or undo history.
+
+  `lk-math-input` is a form-associated field in the `lk-math` syntax with a live preview, the keyboard built in (`keyboard="auto | always | never"`), validation of the formula on change, Enter and submit, the spoken form as the field's description, a hint for a decimal comma, and `form.requestSubmit()` on Enter.
+
 ## 0.2.2
 
 ### Patch Changes
