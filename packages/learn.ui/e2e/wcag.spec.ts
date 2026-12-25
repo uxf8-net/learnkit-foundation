@@ -91,7 +91,10 @@ for (const story of stories) {
 
     test('2.1.2 no keyboard trap: Tab visits every tab stop, one after the other', async ({
       page,
+      browserName,
     }) => {
+      // Safari on macOS only moves focus to text fields with Tab; buttons need Option+Tab.
+      const tab = `${browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+' : ''}Tab`;
       await openStory(page, story.id);
       // The tab stops of the story: focusable, visible, and not taken out of the tab order.
       const stops = await page.evaluate(() => {
@@ -136,7 +139,7 @@ for (const story of stories) {
       });
       const visited = new Set<number>();
       for (let i = 0; i < stops; i++) {
-        await page.keyboard.press('Tab');
+        await page.keyboard.press(tab);
         visited.add(await focusId());
       }
       // Each Tab reached a stop it had not been on before. A trap would repeat one before the rest.
