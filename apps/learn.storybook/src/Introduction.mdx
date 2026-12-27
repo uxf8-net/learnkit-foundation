@@ -28,14 +28,26 @@ switch between the light and the dark theme.
         <code>@uxf8/learn.ui</code>
       </td>
       <td>Design system: design tokens, utility classes and the <code>lk-*</code> web components</td>
-      <td>Documented here</td>
+      <td>On npm, documented here</td>
+    </tr>
+    <tr>
+      <td>
+        <code>@uxf8/learn.expr</code>
+      </td>
+      <td>
+        The math engine behind <code>lk-math</code>: parse the formula syntax, speak it, evaluate it and check
+        answers. Plain TypeScript, no DOM
+      </td>
+      <td>
+        On npm. No components, so no stories of its own: the <strong>Syntax</strong> page (under Math display) documents its syntax
+      </td>
     </tr>
     <tr>
       <td>
         <code>@uxf8/learn.math</code>
       </td>
-      <td>Interactive math trainer (arithmetic, algebra, geometry)</td>
-      <td>Phase 2, not started</td>
+      <td>Interactive math trainer: arithmetic, fractions and linear equations, with spaced repetition</td>
+      <td>Phase 2, Milestone 2.1 built (an application, deployed, not published)</td>
     </tr>
     <tr>
       <td>
@@ -55,5 +67,7 @@ its code, so this Storybook shows exactly what the sources contain.
 - **Getting started** explains how to load the tokens and the utility classes of `@uxf8/learn.ui`.
 - **Components** has a page per component with every prop and state, and the accessibility panel
   shows the axe results of each story.
+- **Math display** and **Math input** cover `lk-math`, `lk-math-keyboard` and `lk-math-input`; the **Syntax**
+  page (under Math display) lists everything the formula syntax understands.
 - **Theming** explains how to restyle the components with tokens and `::part`.
 - **Utilities** documents the global utility classes.

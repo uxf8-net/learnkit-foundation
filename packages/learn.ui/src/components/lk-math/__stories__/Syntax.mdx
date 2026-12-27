@@ -13,6 +13,10 @@ everything it understands. The left column is what you write, the right one what
 <lk-math display="block" expression="x = (-b +- sqrt(b^2 - 4ac)) / (2a)"></lk-math>
 ```
 
+The syntax is implemented by [`@uxf8/learn.expr`](https://www.npmjs.com/package/@uxf8/learn.expr), a package of its own
+that `lk-math` bundles. Use it directly to parse a formula, get its spoken form, evaluate it, compare two formulas or
+check an answer, in a browser, in Node or in a worker.
+
 ## Operators and relations
 
 Write the symbol or its plain-text spelling. Glyphs such as `≤`, `±` or `·` work too, so a formula can be pasted from a textbook.
