@@ -6,7 +6,7 @@ tab icons can change without touching `@uxf8/learn.ui`. The package is private a
 | File                                  | What it is                                                                     |
 | ------------------------------------- | ------------------------------------------------------------------------------ |
 | `assets/app-icon.svg`, `app-icon.png` | The master artwork: full-bleed, 32-unit canvas, 1024×1024 PNG. The OS masks it |
-| `assets/learnkit-mark.svg`            | The logo: the app icon in a squircle plus "uxf8/learnkit", exactly 150×32      |
+| `assets/learnkit-mark.svg`            | The logo: the app icon in a squircle plus the word "Learnkit", exactly 150×32  |
 | `assets/learnkit-favicon.svg`, `.png` | The tab icon: the app icon in a squircle, 64×64 PNG fallback                   |
 
 The logo and the tab icon embed the artwork of `app-icon.svg` (its `<defs>` and layers, unchanged) and clip
