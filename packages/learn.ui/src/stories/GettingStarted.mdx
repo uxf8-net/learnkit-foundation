@@ -7,6 +7,38 @@ import { Meta } from '@storybook/addon-docs/blocks';
 Framework-agnostic Stencil web components for LearnKit. Design tokens are exposed as
 `--lk-*` CSS custom properties.
 
+## Install
+
+```sh
+npm install @uxf8/learn.ui
+```
+
+## Using the components
+
+In an app with a bundler, import the components you use (each is tree-shakeable) and register them:
+
+```js
+import '@uxf8/learn.ui/tokens.css';
+import { defineCustomElement as defineButton } from '@uxf8/learn.ui/components/lk-button';
+
+defineButton();
+```
+
+```html
+<lk-button variant="primary" type="submit">Subscribe</lk-button>
+```
+
+On a page without a build step, load the lazy bundle and the stylesheet (the components download as they are
+used):
+
+```html
+<link rel="stylesheet" href="https://unpkg.com/@uxf8/learn.ui/dist/learn-ui/learn-ui.css" />
+<script type="module" src="https://unpkg.com/@uxf8/learn.ui/dist/learn-ui/learn-ui.esm.js"></script>
+```
+
+Bundlers such as Vite cannot follow the lazy loader, so use the per-component entry points there. The package
+README lists every entry point.
+
 ## Using the tokens
 
 The tokens ship as a standalone stylesheet, usable with or without the components:
