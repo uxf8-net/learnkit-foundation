@@ -1,5 +1,11 @@
 # @uxf8/learn.ui
 
+## 0.3.1
+
+### Patch Changes
+
+- 871c312: The math engine (parser, spoken form, word lists) now lives in its own package, `@uxf8/learn.expr` (published to npm separately), and is bundled into the build: no change to the components or their API, and still no runtime dependency. The un-bundled `dist/collection` output (for building on top of the components with your own Stencil build) is no longer published, because it would import the engine as a package; use `@uxf8/learn.ui/components` or the loader instead.
+
 ## 0.3.0
 
 ### Minor Changes
