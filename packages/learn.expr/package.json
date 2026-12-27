@@ -1,13 +1,32 @@
 {
   "name": "@uxf8/learn.expr",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "The math expression engine of LearnKit: tokenizer, parser, syntax tree and spoken form for the plain-text formula syntax of lk-math",
   "license": "MIT",
+  "keywords": [
+    "math",
+    "expression",
+    "parser",
+    "formula",
+    "speech",
+    "accessibility",
+    "education"
+  ],
+  "homepage": "https://uxf8-net.github.io/learnkit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uxf8-net/learnkit.git",
+    "directory": "packages/learn.expr"
+  },
+  "bugs": {
+    "url": "https://github.com/uxf8-net/learnkit/issues"
+  },
   "type": "module",
   "files": [
     "dist",
-    "!dist/**/*.spec.*"
+    "!dist/**/*.spec.*",
+    "!dist/**/*.map",
+    "CHANGELOG.md"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -18,12 +37,20 @@
     },
     "./package.json": "./package.json"
   },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public",
+    "provenance": true,
+    "registry": "https://registry.npmjs.org/"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run --passWithNoTests",
     "test:coverage": "vitest run --coverage",
     "lint": "biome check src",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "prepack": "pnpm run build",
+    "verify:package": "pnpm build && node scripts/verify-package.mjs"
   },
   "devDependencies": {
     "@uxf8/tsconfig": "workspace:*",

@@ -3,8 +3,13 @@
 The math expression engine of LearnKit: the plain-text formula syntax of `lk-math` as a library, in plain
 TypeScript without a DOM (it runs in a browser, in Node and in a worker).
 
-**Private, for now.** It is bundled into `@uxf8/learn.ui` (a `devDependency` there), which is why the published
-UI package has no runtime dependency on it. It is not on npm. See `docs/archive/2.1-math-trainer.md` (Milestone 2.1).
+The engine behind [`lk-math`](https://github.com/uxf8-net/learnkit) and the LearnKit math trainer. It has no
+dependencies, and `@uxf8/learn.ui` bundles it, so the UI package does not depend on it. The API is `0.x`: it may
+change in a minor version until `1.0.0`, with an entry in the [changelog](CHANGELOG.md).
+
+```bash
+npm install @uxf8/learn.expr
+```
 
 ## What it has
 
