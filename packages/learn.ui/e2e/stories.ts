@@ -10,7 +10,7 @@ export interface Story {
 /** All stories of the built Storybook (docs pages are skipped; `@uxf8/learn.storybook`, which also holds other packages' stories), so tests can be generated per story. */
 export function listStories(): Story[] {
   const file = fileURLToPath(
-    new URL('../../learn.storybook/storybook-static/index.json', import.meta.url),
+    new URL('../../../apps/learn.storybook/storybook-static/index.json', import.meta.url),
   );
   const index = JSON.parse(readFileSync(file, 'utf8')) as {
     entries: Record<string, { type: string; id: string; title: string; name: string }>;

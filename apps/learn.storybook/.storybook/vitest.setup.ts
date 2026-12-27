@@ -7,7 +7,7 @@
 // The glob registers every component, so a new one needs no change here. A further package that ships
 // custom elements adds its own glob below.
 const components = import.meta.glob<{ defineCustomElement: () => void }>(
-  '../../learn.ui/dist/components/lk-*.js',
+  '../../../packages/learn.ui/dist/components/lk-*.js',
   { eager: true },
 );
 

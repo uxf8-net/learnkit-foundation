@@ -14,4 +14,4 @@ it with a squircle. There is no generator: when the app icon changes, copy it in
 
 Use it from a workspace package by adding `"@uxf8/learn.brand": "workspace:*"` and resolving the asset
 directory, e.g. `dirname(fileURLToPath(import.meta.resolve('@uxf8/learn.brand/package.json')))` + `/assets`.
-Storybook serves that directory at `/brand` (see `packages/learn.storybook/.storybook/main.ts`).
+Storybook serves that directory at `/brand` (see `apps/learn.storybook/.storybook/main.ts`).

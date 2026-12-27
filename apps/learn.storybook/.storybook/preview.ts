@@ -1,9 +1,9 @@
 import { type Preview, setCustomElementsManifest } from '@storybook/web-components-vite';
 // The components' documentation (description, properties, slots, parts, CSS properties), generated from
 // the JSDoc of the sources by `stencil build` (see stencil.config.ts). It fills the autodocs pages.
-import customElements from '../../learn.ui/.docs/custom-elements.json';
+import customElements from '../../../packages/learn.ui/.docs/custom-elements.json';
 // Design tokens (--lk-* custom properties) for every story and docs page.
-import '../../learn.ui/src/global/global.scss';
+import '../../../packages/learn.ui/src/global/global.scss';
 
 /** Boolean attributes of the components, serialized by the DOM as `name=""`. */
 const BOOLEAN_ATTRIBUTE =
