@@ -8,8 +8,9 @@ import type { StorybookConfig } from '@storybook/web-components-vite';
 // `src/stories`. To add a package, add its name here (see this package's README).
 const packages = ['learn.ui'];
 
-// `packages/`, and the workspace root above it (where the hoisted node_modules live).
-const root = resolve(import.meta.dirname, '../..');
+// `packages/` (this Storybook is an app, in `apps/`), and the workspace root above it (where the hoisted
+// node_modules live).
+const root = resolve(import.meta.dirname, '../../../packages');
 const workspace = resolve(root, '..');
 
 // The coverage report of a package is a build artifact (gitignored): it exists after
