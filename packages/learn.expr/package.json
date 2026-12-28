@@ -1,6 +1,6 @@
 {
   "name": "@uxf8/learn.expr",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "The math expression engine of LearnKit: tokenizer, parser, syntax tree and spoken form for the plain-text formula syntax of lk-math",
   "license": "MIT",
   "keywords": [
