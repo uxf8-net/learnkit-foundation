@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { equivalent, samplePoints, variablesOf } from './equivalent.ts';
+import { equivalent, equivalentUpToConstant, samplePoints, variablesOf } from './equivalent.ts';
 import type { Environment } from './evaluate.ts';
 import { parse } from './parser.ts';
 
@@ -215,5 +215,60 @@ describe('samplePoints', () => {
 
   it('has one empty point when there are no letters', () => {
     expect(samplePoints([], 12)).toEqual([{}]);
+  });
+});
+
+describe('equivalentUpToConstant', () => {
+  const upTo = (a: string, b: string, constant?: string) =>
+    equivalentUpToConstant(parse(a), parse(b), constant === undefined ? {} : { constant });
+
+  it.each([
+    ['the same formula', 'x^3/3', 'x^3/3'],
+    ['an added number', 'x^3/3 + 7', 'x^3/3'],
+    ['an added fraction', 'x^3/3 - 1/2', 'x^3/3'],
+    ['the constant C', 'x^3/3 + C', 'x^3/3'],
+    ['C on both sides', 'x^3/3 + C', 'x^3/3 + C'],
+    ['another way to write it', '(x^3 + 3)/3', 'x^3/3'],
+    ['two letters', 'x y + 2', 'x y'],
+  ])('is equal for %s', (_what, a, b) => {
+    expect(upTo(a, b).verdict).toBe('equal');
+  });
+
+  it.each([
+    ['another term', 'x^3/3 + x', 'x^3/3'],
+    ['another factor', '2 x^3/3', 'x^3/3'],
+    ['a number that depends on the letter', 'x^3/3 + x/x - x', 'x^3/3'],
+  ])('is different for %s', (_what, a, b) => {
+    expect(upTo(a, b).verdict).toBe('different');
+  });
+
+  it('takes another letter as the constant', () => {
+    expect(upTo('x^3/3 + K', 'x^3/3', 'K').verdict).toBe('equal');
+    // `C` is then an ordinary letter, and the difference depends on it.
+    expect(upTo('x^3/3 + C', 'x^3/3', 'K').verdict).toBe('different');
+  });
+
+  it('skips points where a formula has no value, and says so', () => {
+    const result = upTo('1/x + 5', '1/x');
+    expect(result).toMatchObject({ verdict: 'equal', domainsDiffer: false });
+    expect(result.verdict === 'equal' && result.skipped).toBeGreaterThan(0);
+  });
+
+  it('cannot decide what it cannot evaluate', () => {
+    expect(upTo('sum(i=1..3) i + x', 'x')).toMatchObject({
+      verdict: 'cannot-decide',
+      why: 'unsupported',
+    });
+    expect(upTo('x', 'sum(i=1..3) i + x')).toMatchObject({
+      verdict: 'cannot-decide',
+      why: 'unsupported',
+    });
+  });
+
+  it('cannot decide with too few points', () => {
+    expect(upTo('ln(x^2)', '2 ln(x)')).toMatchObject({
+      verdict: 'cannot-decide',
+      why: 'few-points',
+    });
   });
 });

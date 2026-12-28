@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { isDecimal, isExpanded, isInteger, isLowestTerms, isReducible } from './form.ts';
+import {
+  isCollected,
+  isDecimal,
+  isExpanded,
+  isFactored,
+  isInteger,
+  isLowestTerms,
+  isPrimeFactorisation,
+  isReducible,
+  isVertexForm,
+} from './form.ts';
 import { parse } from './parser.ts';
 
 const yes = (fn: (n: ReturnType<typeof parse>) => boolean, texts: string[]) => {
@@ -95,5 +105,171 @@ describe('isExpanded', () => {
       '(2(x+1))/3',
       'x^(2(x+1))',
     ]);
+  });
+});
+
+describe('isPrimeFactorisation', () => {
+  it.each([
+    '2*2*3*5',
+    '2^2*3*5',
+    '2^2 * 3',
+    '2^3',
+    '7',
+    '(2^2)*3',
+    '2*3',
+    '3*2^2',
+    '2^2·3·5',
+    '2×3',
+  ])('accepts %s', (text) => {
+    expect(isPrimeFactorisation(parse(text))).toBe(true);
+  });
+
+  it.each([
+    '4*3',
+    '60',
+    '1*7',
+    '1',
+    '0',
+    '2^1*3',
+    '2^0',
+    '2^x',
+    '2^2.5',
+    'x*3',
+    '-2*3',
+    '2+3',
+    '(2*3)*5',
+    '2.5*2',
+    '2*3/5',
+    '9007199254740993*2',
+    '2^2_1',
+  ])('rejects %s', (text) => {
+    expect(isPrimeFactorisation(parse(text))).toBe(false);
+  });
+});
+
+describe('isFactored', () => {
+  it.each([
+    'x(x+1)',
+    '2(x+1)',
+    '(x+1)(x+2)',
+    '(x+1)^2',
+    '-(x+1)(x-2)',
+    '2x(x+1)',
+    '(x+1)*(x-1)',
+    'x*(x+1)',
+    '(x^2-1)(x+1)',
+    '@a(x+1) x',
+    '3(x-1)^3',
+    'a(b+c)',
+  ])('accepts %s', (text) => {
+    expect(isFactored(parse(text))).toBe(true);
+  });
+
+  it.each([
+    'x^2+x',
+    '2x+2',
+    'x+1',
+    '(x+1)',
+    '2(x+1)+3',
+    '(x+1)/(x+2)',
+    'x^2',
+    '(x+1)^1',
+    '(x+1)^0',
+    '(x+1)^n',
+    '2*3',
+    'x y',
+    'f(x)',
+    'f(x)(y)',
+    '(x*y)(z)',
+  ])('rejects %s', (text) => {
+    expect(isFactored(parse(text))).toBe(false);
+  });
+});
+
+describe('isCollected', () => {
+  it.each([
+    'x^2-3x+2',
+    '2-3x+x^2',
+    'x',
+    '5',
+    '3x',
+    'x^2+x+1',
+    '1/2 x^2 + 3/4 x',
+    'x^2/2 + x',
+    'x y + x + y',
+    'x^2 y + x y^2',
+    '2 x^2 - x^2 y',
+    '-x',
+    '(x^2) + x',
+    '3·x + 4',
+    '2^3 x + 1',
+    '(2x)·3 + 1',
+  ])('accepts %s', (text) => {
+    expect(isCollected(parse(text))).toBe(true);
+  });
+
+  it.each([
+    'x^2+x^2',
+    'x^2-2x-x+2',
+    '3+4',
+    'x+x',
+    '2x+3x',
+    'x y + y x',
+    'x(x+1)',
+    '(x+1)^2',
+    'x^2+sqrt(x)',
+    'x^n+1',
+    'x/y + 1',
+    'x_1 + 1',
+    '2^x + 1',
+    'x^2+x(x+1)',
+    '1/x',
+  ])('rejects %s', (text) => {
+    expect(isCollected(parse(text))).toBe(false);
+  });
+});
+
+describe('isVertexForm', () => {
+  it.each([
+    '(x-1)^2-4',
+    '-2(x+1)^2-3',
+    '1/2 (x-1)^2+3',
+    '(x-4)^2',
+    '2x^2',
+    'x^2+3',
+    '3+(x-1)^2',
+    '2(3+x)^2',
+    '(x+3)^2/2 - 1',
+    '-(x-1)^2',
+    '0.5(x-2)^2+1',
+    '2·(x-1)^2',
+    '(x-1)^2 - 4',
+    '2(x-1)^2 + 5',
+    '(1/2)(x-1)^2',
+  ])('accepts %s', (text) => {
+    expect(isVertexForm(parse(text))).toBe(true);
+  });
+
+  it.each([
+    'x^2-2x-3',
+    'x^2+2x',
+    '(x-1)^3',
+    '(x-1)^2 + x',
+    '(x-1)^2 + (x+1)^2',
+    '(x-1)(x+1)',
+    '(x-1)^2 + 1 + 2',
+    '(2x-1)^2',
+    '(x-y)^2',
+    'x',
+    '5',
+    '(x-1)^2/y',
+    '(x-1)^x',
+    '(x-1)',
+    '(x+x)^2',
+    '1 - (x)^2 + 3',
+    '(3-x)^2',
+    'y(x-1)^2',
+  ])('rejects %s', (text) => {
+    expect(isVertexForm(parse(text))).toBe(false);
   });
 });

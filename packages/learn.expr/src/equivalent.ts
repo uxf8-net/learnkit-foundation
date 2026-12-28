@@ -14,7 +14,7 @@
 
 import type { MathNode } from './ast.ts';
 import { type Environment, evaluate } from './evaluate.ts';
-import { ratio, same, type Value } from './value.ts';
+import { ratio, same, subtract, type Value } from './value.ts';
 
 export interface EquivalenceOptions {
   /** How many points to try. Default 12. */
@@ -94,20 +94,26 @@ export function samplePoints(names: readonly string[], count: number): Environme
   return points;
 }
 
-export function equivalent(
+function compare(
   a: MathNode,
   b: MathNode,
-  options: EquivalenceOptions = {},
+  options: EquivalenceOptions,
+  /** The letter of a constant that is set to 0 and not sampled, and the sums of both are compared up to it. */
+  constant?: string,
 ): Equivalence {
   const count = options.points ?? 12;
-  const names = [...new Set([...variablesOf(a), ...variablesOf(b)])].sort();
+  const names = [...new Set([...variablesOf(a), ...variablesOf(b)])]
+    .filter((name) => name !== constant)
+    .sort();
   const points = samplePoints(names, count);
   const needed = Math.min(6, points.length);
   let compared = 0;
   let skipped = 0;
   let domainsDiffer = false;
+  let offset: Value | undefined;
 
-  for (const point of points) {
+  for (const sample of points) {
+    const point = constant === undefined ? sample : { ...sample, [constant]: ratio(0) };
     const left = evaluate(a, point);
     const right = evaluate(b, point);
     if (!left.ok && left.reason === 'unsupported') {
@@ -122,9 +128,38 @@ export function equivalent(
       continue;
     }
     compared++;
-    if (!same(left.value, right.value, options.tolerance))
-      return { verdict: 'different', at: point };
+    if (constant === undefined) {
+      if (!same(left.value, right.value, options.tolerance))
+        return { verdict: 'different', at: point };
+    } else {
+      // Equal up to a constant: the difference is the same at every point.
+      const difference = subtract(left.value, right.value);
+      offset ??= difference;
+      if (!same(difference, offset, options.tolerance)) return { verdict: 'different', at: point };
+    }
   }
   if (compared < needed) return { verdict: 'cannot-decide', why: 'few-points' };
   return { verdict: 'equal', compared, skipped, domainsDiffer };
+}
+
+export function equivalent(
+  a: MathNode,
+  b: MathNode,
+  options: EquivalenceOptions = {},
+): Equivalence {
+  return compare(a, b, options);
+}
+
+/**
+ * Whether two formulas differ by a constant: the same function of their letters, up to an added number, as an
+ * antiderivative is (`x^3/3` and `x^3/3 + 7`). A letter named `constant` (default `C`) is not sampled: it
+ * stands for that number and is taken as 0, so `x^3/3 + C` matches `x^3/3`. The result is as for `equivalent`
+ * (`equal` here means: the same up to a constant).
+ */
+export function equivalentUpToConstant(
+  a: MathNode,
+  b: MathNode,
+  options: EquivalenceOptions & { constant?: string } = {},
+): Equivalence {
+  return compare(a, b, options, options.constant ?? 'C');
 }
