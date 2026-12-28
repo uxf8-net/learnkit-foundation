@@ -160,11 +160,43 @@ check('(x+1)^2', { kind: 'expression', value: 'x^2 + 2x + 1', form: 'expanded' }
 
 **What can be asked** (`AnswerSpec`):
 
-| `kind`              | The answer is…                                   | Options                                                                            |
-| ------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------- |
-| `number`            | a number: `3`, `1/2`, `0.5`, `2 sqrt(2)`         | `value`; `form`: `any`, `integer`, `decimal`, `lowestTerms`; `tolerance`           |
-| `equation-solution` | the solution of an equation: `x = 3` or just `3` | `variable`, `value`, `form`, `tolerance`                                           |
-| `expression`        | an expression in letters, equal to `value`       | `value` (a string); `variables` (the letters allowed); `form`: `any` or `expanded` |
+| `kind`              | The answer is…                                                           | Options                                                                                            |
+| ------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| `number`            | a number: `3`, `1/2`, `0.5`, `2 sqrt(2)`                                 | `value`; `form`; `decimals` (round to this many places); `tolerance`                               |
+| `equation-solution` | the solution of an equation: `x = 3` or just `3`                         | `variable`, `value`, `form`, `decimals`, `tolerance`                                               |
+| `expression`        | an expression in letters, equal to `value`                               | `value` (a string); `variables` (the letters allowed); `form`; `upToConstant`, `constant`          |
+| `solutions`         | all solutions, in any order: `1, -2`, `x = 1, x = -2`, `{1, -2}`         | `values` (empty: "no solution"); `variable`; `form`; `tolerance`                                   |
+| `tuple`             | a point or tuple, in order: `(3, 2)`, `P(3, 2)`, or `x = 3, y = 2`       | `values` (or `'none'`, `'infinite'`); `variables` (for the named form); `label`; `tolerance`       |
+| `interval`          | an interval `(2, 5]`, `]2; 5]`, `[2, inf)` or an inequality `2 < x <= 5` | `from`, `to` (`null`: unbounded), `fromClosed`, `toClosed`; `variable`; `notation`                 |
+| `limit`             | a number, `inf`, `-inf` (or `∞`), or "does not exist"                    | `value` (a number, `'inf'`, `'-inf'` or `'none'`)                                                  |
+| `quantity`          | a number and a unit: `12 cm`, `3.5 m^2`, `80 km/h`, `12,50 €`            | `value`, `unit`; `convert` (accept another unit of the same kind); `form`, `decimals`, `tolerance` |
+| `comparison`        | one of `<`, `=`, `>`                                                     | `value`                                                                                            |
+
+The forms: for a number, `any`, `integer`, `decimal`, `lowestTerms`, `primeFactors` (`2^2 * 3 * 5`) and `periodic`
+(`0.8(3)`: the digits in brackets repeat, and a finite decimal is fine; for `number` and `quantity`). For an
+expression, `any`, `expanded`, `factored` (`x(x+1)`, `(x+1)^2`), `standard` (expanded and collected, `x^2 - 3x + 2`)
+and `vertex` (`a(x-d)^2 + e`).
+
+```ts
+import { check, ratio } from '@uxf8/learn.expr';
+
+check('-2, 1', { kind: 'solutions', values: [1, -2] }); // { ok: true }
+check('1', { kind: 'solutions', values: [1, -2] }); // { ok: false, reason: 'incomplete', detail: '1 missing' }
+check('x = 3, y = 2', { kind: 'tuple', values: [3, 2], variables: ['x', 'y'] }); // { ok: true }
+check(']2; 5]', { kind: 'interval', from: 2, to: 5, toClosed: true }); // { ok: true }: German brackets
+check('2 < x <= 5', { kind: 'interval', from: 2, to: 5, toClosed: true }); // { ok: true }
+check('-inf', { kind: 'limit', value: '-inf' }); // { ok: true }
+check('0.12 m', { kind: 'quantity', value: 12, unit: 'cm', convert: true }); // { ok: true }
+check('0.12 m', { kind: 'quantity', value: 12, unit: 'cm' });
+// { ok: false, reason: 'wrong-unit', detail: 'another unit' }
+check('3.1416', { kind: 'number', value: Math.PI, decimals: 2 }); // { ok: false, reason: 'not-rounded' }
+check('x^3/3 + C', { kind: 'expression', value: 'x^3/3', upToConstant: true }); // { ok: true }
+```
+
+Several answers in one text are separated by a comma or, in a German interface, by a semicolon (`1,5; 2`, which
+leaves the comma free as a decimal comma). `∅`, `{}`, `none`, `no solution` and `keine Lösung` are read as "no
+solution". What none of these cover yet: a union of intervals, a domain written as a set (ℝ without a point), a
+list of pairs.
 
 **What comes back** (`Verdict`): `{ ok: true, readAs? }` or `{ ok: false, reason, detail? }`, where `reason` is one of:
 
@@ -174,14 +206,20 @@ check('(x+1)^2', { kind: 'expression', value: 'x^2 + 2x + 1', form: 'expanded' }
 | `unreadable`     | not a formula (`detail` has the parser's message and position)                        |
 | `not-a-number`   | a formula, but not a number where one was asked (`x`, `1, 2`)                         |
 | `unsupported`    | uses something the evaluator does not do (`detail` says what)                         |
-| `wrong-value`    | readable, evaluates, and is wrong                                                     |
+| `wrong-value`    | readable, evaluates, and is wrong (`detail` may say which item, or "open or closed")  |
 | `not-simplified` | the value is right and a fraction can be reduced                                      |
 | `wrong-form`     | the value is right and it is not in the requested form                                |
+| `incomplete`     | every item is right and some are missing (`solutions`)                                |
+| `not-rounded`    | right up to rounding, and not rounded as asked (too many places, or a fraction)       |
+| `missing-unit`   | a number without the unit that was asked for                                          |
+| `wrong-unit`     | an unknown unit, one that measures something else, or another one than asked for      |
 | `cannot-decide`  | the checker could not decide: a problem of the exercise, not a mistake of the learner |
 
 The first five are about _reading_ the answer and the rest about _judging_ it; an application usually treats the
-reading problems as "try again" and counts only a judged answer. The form predicates are exported too:
-`isInteger`, `isDecimal`, `isLowestTerms`, `isReducible`, `isExpanded` (they judge the tree the learner wrote).
+reading problems as "try again" and counts only a judged answer. The helpers are exported too: the form predicates
+`isInteger`, `isDecimal`, `isLowestTerms`, `isReducible`, `isExpanded`, `isFactored`, `isCollected`, `isVertexForm`,
+`isPrimeFactorisation` (they judge the tree the learner wrote), `equivalentUpToConstant`, `roundTo`,
+`parsePeriodic`, and `parseUnit` with `sameDimension` for units.
 
 ## Good to know
 
