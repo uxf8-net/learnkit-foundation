@@ -50,6 +50,10 @@
       "types": "./dist/components/index.d.ts",
       "default": "./dist/components/index.js"
     },
+    "./components/*.js": {
+      "types": "./dist/components/*.d.ts",
+      "default": "./dist/components/*.js"
+    },
     "./components/*": {
       "types": "./dist/components/*.d.ts",
       "default": "./dist/components/*.js"
@@ -64,7 +68,7 @@
     "provenance": true
   },
   "scripts": {
-    "build": "stencil build && pnpm run build:tokens",
+    "build": "stencil build && node scripts/type-extensions.mjs && pnpm run build:tokens",
     "build:tokens": "sass --no-source-map --style=compressed src/global/tokens.scss dist/tokens.css",
     "build:docs": "stencil build --docs",
     "start": "stencil build --dev --watch --serve",
@@ -80,6 +84,7 @@
     "@axe-core/playwright": "catalog:",
     "@playwright/test": "catalog:",
     "@stencil/core": "catalog:",
+    "@stencil/react-output-target": "catalog:",
     "@stencil/sass": "catalog:",
     "@stencil/vitest": "catalog:",
     "@storybook/addon-docs": "catalog:",

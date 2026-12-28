@@ -57,15 +57,20 @@ visually hidden); `tokens.css` is the tokens alone.
 > bundlers such as Vite cannot follow: use the per-component entry points there. To register every component
 > in a bundled app, call each component's `defineCustomElement()`.
 
+### In a React app
+
+Use [`@uxf8/learn.ui-react`](https://www.npmjs.com/package/@uxf8/learn.ui-react): the same components as typed React
+components (`<LkButton variant="primary">`), with no registration code.
+
 ## Entry points
 
-| Import                             | What it is                                                                            |
-| ---------------------------------- | ------------------------------------------------------------------------------------- |
-| `@uxf8/learn.ui/components/<name>` | One component, e.g. `lk-button`: `defineCustomElement()` and its class (bundler apps) |
-| `@uxf8/learn.ui/tokens.css`        | The design tokens                                                                     |
-| `@uxf8/learn.ui/learn-ui.css`      | The tokens and the utility classes                                                    |
-| `@uxf8/learn.ui`                   | The lazy bundle (script tag), and the TypeScript types                                |
-| `@uxf8/learn.ui/loader`            | `defineCustomElements()` for the lazy loader                                          |
+| Import                             | What it is                                                                                                   |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `@uxf8/learn.ui/components/<name>` | One component, e.g. `lk-button`: `defineCustomElement()` and its class (bundler apps); `<name>.js` works too |
+| `@uxf8/learn.ui/tokens.css`        | The design tokens                                                                                            |
+| `@uxf8/learn.ui/learn-ui.css`      | The tokens and the utility classes                                                                           |
+| `@uxf8/learn.ui`                   | The lazy bundle (script tag), and the TypeScript types                                                       |
+| `@uxf8/learn.ui/loader`            | `defineCustomElements()` for the lazy loader                                                                 |
 
 ## TypeScript
 
@@ -80,8 +85,8 @@ const props: Components.LkButton = {
 };
 ```
 
-The `JSX` namespace is exported for typing the elements in JSX and TSX. With `moduleResolution: "nodenext"`,
-enable `skipLibCheck` (as most projects do), as Stencil's generated declarations use extensionless imports.
+The `JSX` namespace is exported for typing the elements in JSX and TSX. The declarations import each other with
+explicit extensions, so `moduleResolution: "nodenext"` and `"bundler"` both resolve every type (from the release after 0.3.1).
 
 ## Components
 
