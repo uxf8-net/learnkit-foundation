@@ -12,7 +12,7 @@ const dark = window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? fals
 addons.setConfig({
   theme: create({
     base: dark ? 'dark' : 'light',
-    brandTitle: 'Learnkit',
+    brandTitle: 'LearnKit',
     // The logo links to Storybook's own entry point. Relative, so it also works from a sub-path (GitHub Pages).
     brandUrl: './',
     brandImage: './brand/learnkit-mark.svg',
