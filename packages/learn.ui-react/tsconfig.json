@@ -1,0 +1,9 @@
+{
+  "extends": "@uxf8/tsconfig/base",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "types": [],
+    "noEmit": true
+  },
+  "include": ["src"]
+}

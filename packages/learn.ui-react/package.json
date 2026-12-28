@@ -1,0 +1,66 @@
+{
+  "name": "@uxf8/learn.ui-react",
+  "version": "0.0.0",
+  "description": "React components for @uxf8/learn.ui: the web components of LearnKit as typed React wrappers",
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "web-components",
+    "stencil",
+    "design-system",
+    "accessibility",
+    "wcag"
+  ],
+  "homepage": "https://uxf8-net.github.io/learnkit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uxf8-net/learnkit.git",
+    "directory": "packages/learn.ui-react"
+  },
+  "bugs": {
+    "url": "https://github.com/uxf8-net/learnkit/issues"
+  },
+  "type": "module",
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "biome check src",
+    "type-check": "tsc --noEmit",
+    "prepack": "pnpm run build",
+    "verify:package": "pnpm build && node scripts/verify-package.mjs"
+  },
+  "dependencies": {
+    "@stencil/react-output-target": "catalog:"
+  },
+  "peerDependencies": {
+    "@uxf8/learn.ui": "workspace:^",
+    "react": "^18 || ^19",
+    "react-dom": "^18 || ^19"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@uxf8/learn.ui": "workspace:*",
+    "@uxf8/tsconfig": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "catalog:"
+  }
+}
