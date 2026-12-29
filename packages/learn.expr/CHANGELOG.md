@@ -1,5 +1,11 @@
 # @uxf8/learn.expr
 
+## 0.2.1
+
+### Patch Changes
+
+- 394f067: Published from the public repository, with a provenance statement on the npm page that links each version to its source commit and workflow run. No change to the code of the libraries; the `learn.expr` README no longer mentions an application.
+
 ## 0.2.0
 
 ### Minor Changes

@@ -7,7 +7,7 @@ to send the change.
 
 ## Reporting a problem
 
-Open an issue with the package and version (`@uxf8/learn.ui@0.3.2`), what you did, what you expected, and what happened.
+Open an issue with the package and version (`@uxf8/learn.ui@0.3.3`), what you did, what you expected, and what happened.
 For a component, a link to a [Storybook](https://uxf8-net.github.io/learnkit-foundation/) story that shows it, or a minimal HTML
 snippet, helps most. **A security problem is not an issue:** see [`SECURITY.md`](SECURITY.md).
 
