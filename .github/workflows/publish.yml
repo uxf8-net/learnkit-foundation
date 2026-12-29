@@ -12,7 +12,7 @@ name: Publish to npm
 # One-time setup (not done by this workflow):
 #   1. GitHub: Settings → Environments → New environment `npm`, add yourself as a required reviewer.
 #   2. npm: package `@uxf8/learn.ui` (and the same for `@uxf8/learn.expr` and `@uxf8/learn.ui-react`) → Settings → Trusted publisher → GitHub Actions, organization `uxf8-net`,
-#      repository `learnkit`, workflow `publish.yml`, environment `npm`. (Each field must match exactly; the
+#      repository `learnkit-foundation`, workflow `publish.yml`, environment `npm`. (Each field must match exactly; the
 #      package exists since 0.1.0, which was published by hand. The entry must also allow publishing from
 #      GitHub Actions: with that setting off, npm answers 403 "OIDC permission denied for this action".) No
 #      token is needed or stored: `setup-node` only writes the registry into `.npmrc`, and npm 11.5.1 or newer

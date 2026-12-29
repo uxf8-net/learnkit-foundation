@@ -11,14 +11,14 @@
     "accessibility",
     "wcag"
   ],
-  "homepage": "https://uxf8-net.github.io/learnkit/",
+  "homepage": "https://uxf8-net.github.io/learnkit-foundation/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/uxf8-net/learnkit.git",
+    "url": "git+https://github.com/uxf8-net/learnkit-foundation.git",
     "directory": "packages/learn.ui"
   },
   "bugs": {
-    "url": "https://github.com/uxf8-net/learnkit/issues"
+    "url": "https://github.com/uxf8-net/learnkit-foundation/issues"
   },
   "type": "module",
   "files": [

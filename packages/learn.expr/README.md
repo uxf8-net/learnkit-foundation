@@ -1,7 +1,7 @@
 # @uxf8/learn.expr
 
 **Read, speak, evaluate and check school-level math written as plain text.** The engine behind
-[`lk-math`](https://github.com/uxf8-net/learnkit) and for checking answers in learning applications, as a small library in TypeScript:
+[`lk-math`](https://github.com/uxf8-net/learnkit-foundation) and for checking answers in learning applications, as a small library in TypeScript:
 no DOM, no dependencies, ESM only. It runs in browsers, Node and workers.
 
 ```ts
@@ -41,7 +41,7 @@ You write a formula the way you would type it in a message. No markup to learn.
 | `@disc(b^2 - 4ac)`                                          | a **mark**: a named part of a formula (see [Marks](#marks))                                        |
 
 The full list, with each form typeset, is the **Syntax** page of the
-[LearnKit Storybook](https://uxf8-net.github.io/learnkit/) (Components → Math display → Syntax).
+[LearnKit Storybook](https://uxf8-net.github.io/learnkit-foundation/) (Components → Math display → Syntax).
 
 ## Parsing
 
@@ -244,7 +244,7 @@ Version `0.x`: the API may change in a minor version until `1.0.0`; every change
 
 ## Development
 
-This package lives in the [LearnKit monorepo](https://github.com/uxf8-net/learnkit) (`packages/learn.expr`).
+This package lives in the [LearnKit monorepo](https://github.com/uxf8-net/learnkit-foundation) (`packages/learn.expr`).
 
 ```bash
 pnpm --filter @uxf8/learn.expr build          # tsc to dist/ (what learn.ui reads; build it before learn.ui's tests)
