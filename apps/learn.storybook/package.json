@@ -20,6 +20,7 @@
     "@types/node": "catalog:",
     "@uxf8/learn.brand": "workspace:*",
     "@uxf8/learn.ui": "workspace:*",
+    "@uxf8/learn.ui-react": "workspace:*",
     "@uxf8/tsconfig": "workspace:*",
     "@vitest/browser": "catalog:",
     "@vitest/browser-playwright": "catalog:",

@@ -55,12 +55,15 @@
     "react-dom": "^18 || ^19"
   },
   "devDependencies": {
+    "@storybook/addon-docs": "catalog:",
+    "@storybook/web-components-vite": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@uxf8/learn.ui": "workspace:*",
     "@uxf8/tsconfig": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:",
+    "storybook": "catalog:",
     "typescript": "catalog:"
   }
 }

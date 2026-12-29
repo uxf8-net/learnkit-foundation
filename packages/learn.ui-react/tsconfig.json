@@ -3,7 +3,8 @@
   "compilerOptions": {
     "jsx": "react-jsx",
     "types": [],
-    "noEmit": true
+    "noEmit": true,
+    "paths": { "@uxf8/learn.ui-react": ["./src/index.ts"] }
   },
   "include": ["src"]
 }

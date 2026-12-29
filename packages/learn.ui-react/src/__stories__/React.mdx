@@ -1,0 +1,50 @@
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks';
+import * as Example from './React.stories';
+import source from '../__examples__/QuestionDemo.tsx?raw';
+
+<Meta title="React/Guide" />
+
+# Using learn.ui in React
+
+`@uxf8/learn.ui-react` wraps every component of `@uxf8/learn.ui` as a React component. The wrappers are generated
+from the components when `learn.ui` is built, so props and refs are typed and cannot drift from them.
+
+## Install
+
+```sh
+npm install @uxf8/learn.ui-react @uxf8/learn.ui react react-dom
+```
+
+`@uxf8/learn.ui` is a peer dependency: a page has one copy of the components, and you choose its version.
+
+## Use
+
+Load the tokens once, then import what you use. Importing a wrapper defines its element; there is no registration
+code.
+
+```tsx
+import '@uxf8/learn.ui/tokens.css';
+import { LkButton } from '@uxf8/learn.ui-react';
+
+export const Save = () => <LkButton variant="primary">Save</LkButton>;
+```
+
+## A complete example
+
+<Canvas of={Example.Question} />
+
+<Source code={source} language="tsx" />
+
+## Good to know
+
+- **Props are typed.** `variant="nope"` does not compile. Standard React props (`className`, `onClick`, `id`,
+  `aria-*`, `ref`) work as usual.
+- **A `ref` is the element**, with its methods and properties: `useRef<ComponentRef<typeof LkMathInput>>(null)`.
+- **Form fields send a bubbling `change` event.** Use `onChange` and read `event.currentTarget.value`. (Events
+  declared with `@Event`, such as `lk-key` of the math keyboard, are typed props of the wrapper.)
+- **Server rendering and static export work.** The components render as plain tags on the server and become
+  interactive in the browser. Every wrapper starts with `'use client'` for the Next.js App Router.
+- **Focus after adding a component:** a component draws itself a moment after it is in the page and is then marked
+  with the class `hydrated`. Wait for the class before calling `focus()` on a newly added one.
+- **Versions go together.** A new component or property in `learn.ui` arrives in a new version of
+  `@uxf8/learn.ui-react`.
