@@ -1,6 +1,6 @@
 {
   "name": "@uxf8/learn.ui-react",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "React components for @uxf8/learn.ui: the web components of LearnKit as typed React wrappers",
   "license": "MIT",
   "keywords": [
