@@ -45,6 +45,7 @@ learnkit-foundation/
 ├── tooling/
 │   └── tsconfig/          # Shared TypeScript configs (base, stencil)
 ├── AGENTS.md              # AI assistant instructions (commands, arch decisions, gotchas)
+├── CLAUDE.md              # Short entry point for Claude Code, points to AGENTS.md
 ├── CONTRIBUTING.md        # How to propose a change
 ├── SECURITY.md            # How to report a vulnerability
 ├── biome.json             # Shared linter + formatter config

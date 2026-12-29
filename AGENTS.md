@@ -91,6 +91,7 @@ learnkit-foundation/
 ├── tooling/
 │   └── tsconfig/          # @uxf8/tsconfig — shared TS configs (base, stencil)
 ├── AGENTS.md              # this file
+├── CLAUDE.md              # short entry point for Claude Code: points here and repeats the key rules
 ├── CONTRIBUTING.md        # how to propose a change
 ├── SECURITY.md            # how to report a vulnerability
 ├── biome.json             # single Biome config for the whole repo
@@ -181,6 +182,7 @@ packages/learn.ui/
 - pnpm 12 fails on dependency build scripts that are neither allowed nor denied; decide them in `allowBuilds` in `pnpm-workspace.yaml`.
 - Generated files (`components.d.ts`, component `readme.md`, `.turbo`) are ignored by Biome; don't hand-edit them.
 - Changeset files (`.changeset/*.md`) are ignored by Biome on purpose: its Markdown formatter rewrites the `---` frontmatter into a heading and breaks them. Don't run Biome formatting over them.
+- `CLAUDE.md` is a short pointer to this file plus the most important rules; put conventions here, and change `CLAUDE.md` only if one of those key rules changes.
 - Never push directly to `main` — it is protected. Use feature branches and PRs.
 
 ## Publishing the package
