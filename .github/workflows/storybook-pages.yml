@@ -2,7 +2,7 @@ name: Storybook (GitHub Pages)
 
 # Manual only. Builds Storybook for the chosen ref ("Use workflow from"). With "deploy" off (the default)
 # it only builds and uploads the site as a downloadable artifact, so nothing is published. Turn "deploy"
-# on, and run it on `main`, to publish to https://uxf8-net.github.io/learnkit/.
+# on, and run it on `main`, to publish to https://uxf8-net.github.io/learnkit-foundation/.
 #
 # One-time repository setup before the first deploy: Settings → Pages → Build and deployment → Source:
 # "GitHub Actions".
@@ -44,7 +44,7 @@ jobs:
         env:
           STORYBOOK_DISABLE_TELEMETRY: "1"
 
-      # Pages serves the site from /learnkit/; no server-side routing is wanted on top of the static files.
+      # Pages serves the site from /learnkit-foundation/; no server-side routing is wanted on top of the static files.
       - name: Disable Jekyll processing
         run: touch packages/learn.storybook/storybook-static/.nojekyll
 

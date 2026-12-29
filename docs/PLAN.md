@@ -26,7 +26,7 @@ documentation and their release pipeline.
 ## Repository Structure
 
 ```
-learnkit/
+learnkit-foundation/
 ├── .changeset/            # Changesets config and pending changelog entries
 ├── .github/
 │   ├── dependabot.yml     # weekly updates of the dependencies and the actions

@@ -5,7 +5,7 @@ themeable web components with the `lk-` prefix, built with [Stencil](https://ste
 framework, or in none.
 
 - **Accessible by design.** Built for WCAG 2.1 AA; see the
-  [accessibility statement](https://github.com/uxf8-net/learnkit/blob/main/docs/ACCESSIBILITY.md) for what is verified, and how.
+  [accessibility statement](https://github.com/uxf8-net/learnkit-foundation/blob/main/docs/ACCESSIBILITY.md) for what is verified, and how.
 - **Themeable.** Every color, size and space is a `--lk-*` token, with light and dark themes.
 - **Form-ready.** The form controls take part in `<form>` submission, validation and reset.
 - **Typed.** Every component's props and events are typed.
@@ -93,7 +93,7 @@ explicit extensions, so `moduleResolution: "nodenext"` and `"bundler"` both reso
 `lk-button`, `lk-card`, `lk-checkbox`, `lk-checkbox-group`, `lk-container`, `lk-grid`, `lk-grid-item`,
 `lk-heading`, `lk-input`, `lk-math`, `lk-math-input`, `lk-math-keyboard`, `lk-paragraph`, `lk-radio`, `lk-radio-group`, `lk-select`, `lk-stack`, `lk-textarea`.
 Each one's props, events, slots, CSS parts and custom properties are documented in its `readme.md` in the
-[repository](https://github.com/uxf8-net/learnkit/tree/main/packages/learn.ui/src/components), and shown in
+[repository](https://github.com/uxf8-net/learnkit-foundation/tree/main/packages/learn.ui/src/components), and shown in
 the Storybook.
 
 ## Theming

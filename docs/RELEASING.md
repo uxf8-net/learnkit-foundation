@@ -66,7 +66,7 @@ not open. That is expected, and it does not change what the packages contain.
 
 1. GitHub environments: `npm` with required reviewers, and `github-pages` (Settings → Environments).
 2. On npm, for **each** of the three packages: Settings → Trusted publisher → GitHub Actions, organization `uxf8-net`,
-   repository `learnkit`, workflow `publish.yml`, environment `npm`, publishing from GitHub Actions allowed. The
+   repository `learnkit-foundation`, workflow `publish.yml`, environment `npm`, publishing from GitHub Actions allowed. The
    fields must match exactly. With the setting that allows publishing off, npm answers `403 OIDC permission denied`.
 3. Settings → Actions → General: workflow permissions read-only by default, approval for workflows of first-time
    contributors. Settings → Code security: secret scanning with push protection, private vulnerability reporting.
@@ -91,7 +91,7 @@ maintainer's machine, without provenance (which only CI can create):
 
 ## The Storybook on GitHub Pages (`storybook-pages.yml`)
 
-Publishes to <https://uxf8-net.github.io/learnkit/>. Run it on `main` with `deploy` on after a change to the
+Publishes to <https://uxf8-net.github.io/learnkit-foundation/>. Run it on `main` with `deploy` on after a change to the
 components, their stories or the documentation pages. A bad deploy is replaced by running the workflow again on a
 fixed `main`.
 

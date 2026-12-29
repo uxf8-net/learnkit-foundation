@@ -18,7 +18,7 @@ plain HTML, or any other environment without change; React 19 gets typed wrapper
 
 Each is on [npm](https://www.npmjs.com/org/uxf8) with its source, tests and release workflow in this repository, and the
 npm page shows where and how a version was built (provenance). The components are documented, with every variant as a
-story, in the Storybook: <https://uxf8-net.github.io/learnkit/>.
+story, in the Storybook: <https://uxf8-net.github.io/learnkit-foundation/>.
 
 Private workspace packages that support this repository: `learn.storybook` (the documentation site, not published) and
 `learn.brand` (the logo and icons for it; see its README for their licence).
@@ -101,7 +101,7 @@ pnpm --filter @uxf8/learn.expr test
 ## Repository Structure
 
 ```
-learnkit/
+learnkit-foundation/
 ├── .changeset/                # Changesets config and pending changelog entries
 ├── .github/
 │   ├── dependabot.yml         # weekly updates of the dependencies and the actions
