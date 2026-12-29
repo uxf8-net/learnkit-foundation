@@ -1,0 +1,196 @@
+name: Publish to npm
+
+# Manual only. Publishes `@uxf8/learn.ui`, `@uxf8/learn.ui-react` or `@uxf8/learn.expr` (the "package" input) to npm with provenance, using
+# npm trusted publishing (OIDC), so no npm token is stored in the repository. With "publish" off (the default) it
+# runs the checks for that package and an `npm publish --dry-run` and nothing is released. The checks depend on
+# the package: `learn.ui` runs everything (Chromium, the whole workspace build); `learn.expr` only its own;
+# `learn.ui-react` builds `learn.ui` first (that is what generates its wrappers) and verifies the packed wrappers.
+#
+# Release steps: merge the release PR (`release/...`, it holds `pnpm version-packages` output) into `main`,
+# then run this workflow on `main` with "publish" on, once per package that PR bumped. The run waits for approval of the `npm` environment.
+#
+# One-time setup (not done by this workflow):
+#   1. GitHub: Settings → Environments → New environment `npm`, add yourself as a required reviewer.
+#   2. npm: package `@uxf8/learn.ui` (and the same for `@uxf8/learn.expr` and `@uxf8/learn.ui-react`) → Settings → Trusted publisher → GitHub Actions, organization `uxf8-net`,
+#      repository `learnkit`, workflow `publish.yml`, environment `npm`. (Each field must match exactly; the
+#      package exists since 0.1.0, which was published by hand. The entry must also allow publishing from
+#      GitHub Actions: with that setting off, npm answers 403 "OIDC permission denied for this action".) No
+#      token is needed or stored: `setup-node` only writes the registry into `.npmrc`, and npm 11.5.1 or newer
+#      logs in with the job's OIDC identity.
+#   3. A package that is not on npm yet cannot have a trusted publisher: its first version is published by hand
+#      (see docs/RELEASING.md), then the entry is added and this workflow takes over.
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: "The package to release"
+        type: choice
+        options:
+          - "@uxf8/learn.ui"
+          - "@uxf8/learn.expr"
+          - "@uxf8/learn.ui-react"
+        default: "@uxf8/learn.ui"
+      publish:
+        description: "Publish to npm (off: checks and a dry run only, nothing is released)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+env:
+  PACKAGE: ${{ inputs.package }}
+  PACKAGE_DIR: ${{ inputs.package == '@uxf8/learn.expr' && 'packages/learn.expr' || inputs.package == '@uxf8/learn.ui-react' && 'packages/learn.ui-react' || 'packages/learn.ui' }}
+
+jobs:
+  check:
+    name: Check the release
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      published: ${{ steps.meta.outputs.published }}
+
+    steps:
+      - name: Publishing is only allowed from main
+        if: ${{ inputs.publish && github.ref != 'refs/heads/main' }}
+        run: |
+          echo "::error::Publish from main (merge the release branch first). This run is on ${{ github.ref }}."
+          exit 1
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: ".node-version"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # `learn.ui` is a browser component library: its tests need Chromium and the whole workspace build.
+      - name: Install Playwright browser
+        if: ${{ inputs.package == '@uxf8/learn.ui' }}
+        run: pnpm --filter @uxf8/learn.ui exec playwright install --with-deps chromium
+
+      - name: Biome check, type-check and tests
+        if: ${{ inputs.package == '@uxf8/learn.ui' }}
+        run: |
+          pnpm check
+          pnpm type-check
+          pnpm test:coverage
+
+      - name: Verify the packed packages as a consumer
+        if: ${{ inputs.package == '@uxf8/learn.ui' }}
+        run: pnpm verify:package
+
+      # `learn.expr` has no DOM and no dependencies: no browser, no Stencil build, only its own checks (Biome is
+      # fast and covers the whole repository). `verify:package` builds it, packs it and uses the tarball.
+      - name: Biome check, type-check and tests (learn.expr)
+        if: ${{ inputs.package == '@uxf8/learn.expr' }}
+        run: |
+          pnpm check
+          pnpm --filter "${PACKAGE}" type-check
+          pnpm --filter "${PACKAGE}" test:coverage
+
+      - name: Verify the packed package as a consumer (learn.expr)
+        if: ${{ inputs.package == '@uxf8/learn.expr' }}
+        run: pnpm --filter "${PACKAGE}" verify:package
+
+      # `learn.ui-react` wraps the components of `learn.ui`: its checks build `learn.ui` first, run the wrapper tests
+      # (real Chromium, 90% coverage gate) and `verify:package` packs both and renders and type-checks as a consumer.
+      - name: Biome check, build, test, type-check and verify (learn.ui-react)
+        if: ${{ inputs.package == '@uxf8/learn.ui-react' }}
+        run: |
+          pnpm check
+          pnpm --filter "${PACKAGE}..." build
+          pnpm --filter "${PACKAGE}" exec playwright install --with-deps chromium
+          pnpm --filter "${PACKAGE}" test:coverage
+          pnpm --filter "${PACKAGE}" type-check
+          pnpm --filter "${PACKAGE}" verify:package
+
+      - name: What Changesets would release
+        run: pnpm changeset status --verbose
+
+      - name: Read the version and look it up on npm
+        id: meta
+        run: |
+          version=$(node -p "require('./${PACKAGE_DIR}/package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          # `npm view pkg@version` exits 0 and prints nothing for a version that does not exist (only a missing
+          # package is an error), so the exit code says nothing: the version is published when it prints one.
+          found=$(npm view "${PACKAGE}@${version}" version 2>/dev/null || true)
+          if [ "$found" = "$version" ]; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::${PACKAGE}@${version} is already on npm; nothing to publish."
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Only the changesets of the package being released count: a pending changeset of the other package
+      # belongs to its own release and must not block this one.
+      - name: No pending changesets for this package
+        if: ${{ inputs.publish }}
+        run: |
+          pending=$(grep -lF "\"${PACKAGE}\":" /dev/null $(ls .changeset/*.md | grep -v README.md) 2>/dev/null || true)
+          if [ -n "$pending" ]; then
+            echo "::error::Unreleased changesets for ${PACKAGE} are left: ${pending}. Run pnpm version-packages on the release branch first."
+            exit 1
+          fi
+
+      - name: npm publish --dry-run
+        run: pnpm publish --dry-run --no-git-checks --access public
+        working-directory: ${{ env.PACKAGE_DIR }}
+
+  publish:
+    name: Publish to npm
+    needs: check
+    if: ${{ inputs.publish && needs.check.outputs.published == 'false' }}
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: write # the git tag and GitHub release
+      id-token: write # npm trusted publishing and provenance
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: ".node-version"
+          cache: "pnpm"
+          registry-url: "https://registry.npmjs.org"
+
+      # Trusted publishing needs npm 11.5.1 or newer.
+      - name: Check the npm version
+        run: |
+          npm --version
+          node -e "const [a,b,c]=process.argv[1].split('.').map(Number); if (a<11||(a===11&&(b<5||(b===5&&c<1)))) { console.error('npm >= 11.5.1 is required'); process.exit(1); }" "$(npm --version)"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # The `...` suffix builds the package's workspace dependencies first (learn.ui bundles learn.expr, which must
+      # be built before Stencil can resolve it); a plain `--filter "${PACKAGE}"` builds only the package itself.
+      - name: Build
+        run: pnpm --filter "${PACKAGE}..." build
+
+      - name: Publish
+        run: pnpm publish --no-git-checks --access public
+        working-directory: ${{ env.PACKAGE_DIR }}
+
+      - name: Tag and create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          # The release notes are this version's section of the changelog.
+          awk -v v="$VERSION" '$0 == "## " v {on=1; next} /^## / {on=0} on' "${PACKAGE_DIR}/CHANGELOG.md" > notes.md
+          gh release create "${PACKAGE}@${VERSION}" --target "$GITHUB_SHA" --title "${PACKAGE} ${VERSION}" --notes-file notes.md

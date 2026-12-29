@@ -1,7 +1,7 @@
 # @uxf8/learn.expr
 
 **Read, speak, evaluate and check school-level math written as plain text.** The engine behind
-[`lk-math`](https://github.com/uxf8-net/learnkit) and the LearnKit math trainer, as a small library in TypeScript:
+[`lk-math`](https://github.com/uxf8-net/learnkit) and for checking answers in learning applications, as a small library in TypeScript:
 no DOM, no dependencies, ESM only. It runs in browsers, Node and workers.
 
 ```ts

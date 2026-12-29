@@ -1,0 +1,35 @@
+packages:
+  - packages/*
+  - tooling/*
+
+allowBuilds:
+  "@parcel/watcher": true
+  esbuild: false
+catalog:
+  "@axe-core/playwright": 4.14.1
+  "@biomejs/biome": 2.6.9
+  "@changesets/cli": 3.2.0
+  "@playwright/test": 1.66.0
+  "@stencil/core": 4.45.6
+  "@stencil/sass": 3.3.4
+  "@stencil/vitest": 1.16.2
+  "@storybook/addon-a11y": 11.0.7
+  "@storybook/addon-docs": 11.0.7
+  "@storybook/addon-vitest": 11.0.7
+  "@storybook/web-components-vite": 11.0.7
+  "@types/node": 24.4.0
+  "@types/react": 19.3.0
+  "@types/react-dom": 19.3.0
+  "@vitest/browser": 4.1.12
+  "@vitest/browser-playwright": 4.1.12
+  "@vitest/coverage-v8": 4.1.12
+  lit: 3.3.1
+  react: 19.3.1
+  react-dom: 19.3.1
+  playwright: 1.66.0
+  sass: 1.108.2
+  storybook: 11.0.7
+  turbo: 2.11.13
+  typescript: 5.9.3
+  vite: 8.4.2
+  vitest: 4.1.12

@@ -1,0 +1,64 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+www/
+loader/
+hydrate/
+.stencil/
+
+# Generated documentation data for Storybook (custom-elements.json)
+.docs/
+
+# Turborepo
+.turbo/
+
+# Storybook
+storybook-static/
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# TypeScript
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Changesets
+# (keep .changeset/ directory itself, ignore nothing there)
+
+# Chromatic / Storybook cloud
+.chromatic/
+
+# Playwright
+playwright-report/
+test-results/
+
+# Local npm settings (the @uxf8 registry line for publishing by hand, see docs/RELEASING.md); never commit
+.npmrc
+
+# Browser test output of learn.ui-react
+.vitest-attachments/
+__screenshots__/

@@ -1,0 +1,59 @@
+name: End-to-end tests
+
+# Manual only (not part of CI). Run it from the Actions tab with "Run workflow" and pick the branch or
+# tag in "Use workflow from", or from a terminal: `gh workflow run e2e.yml --ref <branch-or-tag>`.
+# The job checks out and tests exactly that ref.
+on:
+  workflow_dispatch:
+    inputs:
+      all_browsers:
+        description: "Also run Firefox and WebKit (Safari's engine), not just Chromium"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    name: End-to-end (${{ inputs.all_browsers && 'Chromium · Firefox · WebKit' || 'Chromium' }})
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: ".node-version"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright browsers
+        run: pnpm --filter @uxf8/learn.ui exec playwright install --with-deps ${{ inputs.all_browsers && 'chromium firefox webkit' || 'chromium' }}
+
+      # Every story of every package rendered, and its play function run, in Chromium (Vitest browser mode,
+      # in @uxf8/learn.storybook). The Chromium installed above is shared by both test runners.
+      - name: Run story tests
+        run: pnpm test:storybook
+        env:
+          STORYBOOK_DISABLE_TELEMETRY: "1"
+
+      # Builds Storybook first (turbo dependency), then runs the Playwright tests against it.
+      - name: Run end-to-end tests
+        run: pnpm test:e2e
+        env:
+          STORYBOOK_DISABLE_TELEMETRY: "1"
+          E2E_ALL_BROWSERS: ${{ inputs.all_browsers && '1' || '' }}
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: playwright-report
+          path: |
+            packages/learn.ui/playwright-report
+          retention-days: 7

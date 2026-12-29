@@ -1,0 +1,80 @@
+name: Storybook (GitHub Pages)
+
+# Manual only. Builds Storybook for the chosen ref ("Use workflow from"). With "deploy" off (the default)
+# it only builds and uploads the site as a downloadable artifact, so nothing is published. Turn "deploy"
+# on, and run it on `main`, to publish to https://uxf8-net.github.io/learnkit/.
+#
+# One-time repository setup before the first deploy: Settings → Pages → Build and deployment → Source:
+# "GitHub Actions".
+on:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Deploy to GitHub Pages (off: build only, nothing is published)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build Storybook
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: ".node-version"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Storybook
+        run: pnpm build-storybook
+        env:
+          STORYBOOK_DISABLE_TELEMETRY: "1"
+
+      # Pages serves the site from /learnkit/; no server-side routing is wanted on top of the static files.
+      - name: Disable Jekyll processing
+        run: touch packages/learn.storybook/storybook-static/.nojekyll
+
+      - name: Upload the site as a Pages artifact
+        if: ${{ inputs.deploy }}
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: packages/learn.storybook/storybook-static
+
+      - name: Upload the site for download (build only)
+        if: ${{ !inputs.deploy }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: storybook-static
+          path: packages/learn.storybook/storybook-static
+          retention-days: 7
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: ${{ inputs.deploy }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+  "assist": { "actions": { "source": { "organizeImports": "on" } } },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended"
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["packages/learn.ui/src/**/*.tsx"],
+      "linter": { "rules": { "correctness": { "noUnusedImports": "off" } } }
+    },
+    {
+      "includes": ["packages/*/src/**/*.spec.ts"],
+      "linter": { "rules": { "complexity": { "useLiteralKeys": "off" } } }
+    }
+  ],
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "trailingCommas": "all",
+      "semicolons": "always"
+    }
+  },
+  "markdown": {
+    "formatter": {
+      "enabled": true,
+      "lineWidth": 100,
+      "proseWrap": "preserve"
+    }
+  },
+  "files": {
+    "includes": [
+      "**",
+      "!**/dist",
+      "!**/www",
+      "!**/loader",
+      "!**/hydrate",
+      "!**/.stencil",
+      "!**/.turbo",
+      "!**/test-results",
+      "!**/playwright-report",
+      "!.changeset/*.md",
+      "!**/coverage",
+      "!**/components.d.ts",
+      "!packages/*/src/components/**/readme.md",
+      "!**/storybook-static",
+      "!**/.docs",
+      "!**/node_modules",
+      "!**/pnpm-lock.yaml"
+    ]
+  }
+}

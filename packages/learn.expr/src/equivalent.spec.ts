@@ -7,7 +7,7 @@ const valueAt = (p: Environment, name: string) => p[name];
 
 type Expected = 'equal' | 'different' | 'cannot-decide';
 
-// The pairs of Step 0 of docs/archive/2.1-math-trainer.md, written by hand.
+// The pairs the equivalence check was designed against, written by hand.
 const PAIRS: [string, string, Expected][] = [
   // numbers
   ['3/6', '1/2', 'equal'],

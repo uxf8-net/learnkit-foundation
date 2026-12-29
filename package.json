@@ -1,0 +1,33 @@
+{
+  "name": "learnkit",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "build": "turbo build",
+    "storybook": "pnpm --filter @uxf8/learn.storybook storybook",
+    "build-storybook": "turbo build-storybook",
+    "test": "turbo test",
+    "test:coverage": "turbo test:coverage",
+    "test:storybook": "turbo test:storybook",
+    "test:e2e": "turbo test:e2e",
+    "lint": "turbo lint",
+    "type-check": "turbo type-check",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "check": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "verify:package": "pnpm --workspace-concurrency=1 --filter @uxf8/learn.ui --filter @uxf8/learn.expr --filter @uxf8/learn.ui-react verify:package"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "catalog:",
+    "@changesets/cli": "catalog:",
+    "turbo": "catalog:",
+    "typescript": "catalog:"
+  },
+  "engines": {
+    "node": ">=24",
+    "pnpm": ">=10"
+  },
+  "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871"
+}
