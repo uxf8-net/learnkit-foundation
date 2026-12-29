@@ -7,7 +7,7 @@ package-wide pages in `src/stories`). The design is in `docs/archive/1.4-storybo
 
 ```bash
 pnpm storybook          # dev server on http://localhost:6006 (builds learn.ui first)
-pnpm build-storybook    # static build into apps/learn.storybook/storybook-static
+pnpm build-storybook    # static build into packages/learn.storybook/storybook-static
 pnpm test:storybook     # every story of every package, rendered and its play function run, in Chromium
 ```
 

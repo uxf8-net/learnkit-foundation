@@ -6,7 +6,7 @@ import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(
-  fileURLToPath(new URL('../../../apps/learn.storybook/storybook-static', import.meta.url)),
+  fileURLToPath(new URL('../../../packages/learn.storybook/storybook-static', import.meta.url)),
 );
 const port = Number(process.env.PORT ?? 6100);
 
