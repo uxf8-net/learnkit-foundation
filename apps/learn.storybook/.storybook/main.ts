@@ -6,7 +6,7 @@ import type { StorybookConfig } from '@storybook/web-components-vite';
 // Every package whose stories this Storybook shows (directory names under `packages/`). Stories stay in
 // the package, next to the code they document: `src/**/__stories__/*.stories.ts`, package-wide pages in
 // `src/stories`. To add a package, add its name here (see this package's README).
-const packages = ['learn.ui'];
+const packages = ['learn.ui', 'learn.ui-react'];
 
 // `packages/` (this Storybook is an app, in `apps/`), and the workspace root above it (where the hoisted
 // node_modules live).
@@ -43,6 +43,12 @@ const config: StorybookConfig = {
     config.server ??= {};
     config.server.fs ??= {};
     config.server.fs.allow = [...(config.server.fs.allow ?? []), workspace];
+    // The React examples import the package by its name, as a reader's code does; here it is the source.
+    config.resolve ??= {};
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      '@uxf8/learn.ui-react': resolve(root, 'learn.ui-react/src/index.ts'),
+    };
     return config;
   },
   // The web-components preset turns the docgen server on, which makes the Code panel show a story's source
@@ -64,6 +70,7 @@ const config: StorybookConfig = {
       order: [
         'Introduction',
         'Getting started',
+        'React',
         'Tokens',
         'Utilities',
         'Components',

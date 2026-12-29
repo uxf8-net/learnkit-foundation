@@ -52,6 +52,8 @@ export function Question() {
 - A component draws itself a moment after it is in the page and is then marked with the class `hydrated`. To move
   focus to one right after it was added, wait for that class.
 
+The Storybook has a live React example and a guide (**React** in the sidebar).
+
 ## Versions
 
 The wrappers are generated for a version of `@uxf8/learn.ui` and released with it: a new component or property in
