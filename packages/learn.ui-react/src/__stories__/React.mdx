@@ -6,8 +6,8 @@ import source from '../__examples__/QuestionDemo.tsx?raw';
 
 # Using learn.ui in React
 
-`@uxf8/learn.ui-react` wraps every component of `@uxf8/learn.ui` as a React component. The wrappers are generated
-from the components when `learn.ui` is built, so props and refs are typed and cannot drift from them.
+`@uxf8/learn.ui-react` wraps every component of `@uxf8/learn.ui` as a React component. Props, refs and
+events are typed, and a test checks the wrappers against the components, so they cannot drift from them.
 
 ## Install
 
@@ -40,8 +40,9 @@ export const Save = () => <LkButton variant="primary">Save</LkButton>;
 - **Props are typed.** `variant="nope"` does not compile. Standard React props (`className`, `onClick`, `id`,
   `aria-*`, `ref`) work as usual.
 - **A `ref` is the element**, with its methods and properties: `useRef<ComponentRef<typeof LkMathInput>>(null)`.
-- **Form fields send a bubbling `change` event.** Use `onChange` and read `event.currentTarget.value`. (Events
-  declared with `@Event`, such as `lk-key` of the math keyboard, are typed props of the wrapper.)
+- **Form fields send a bubbling `change` event.** Use `onChange` and read `event.currentTarget.value` or
+  `event.detail`: both are typed. The events a component declares are props named after the event: `onLkKey` listens
+  to `lk-key` of the math keyboard.
 - **Server rendering and static export work.** The components render as plain tags on the server and become
   interactive in the browser. Every wrapper starts with `'use client'` for the Next.js App Router.
 - **Focus after adding a component:** a component draws itself a moment after it is in the page and is then marked

@@ -40,30 +40,35 @@
     "provenance": true
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
     "lint": "biome check src",
     "type-check": "tsc --noEmit",
     "prepack": "pnpm run build",
-    "verify:package": "pnpm build && node scripts/verify-package.mjs"
-  },
-  "dependencies": {
-    "@stencil/react-output-target": "catalog:"
+    "verify:package": "pnpm build && node scripts/verify-package.mjs",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
   },
   "peerDependencies": {
     "@uxf8/learn.ui": "workspace:^",
-    "react": "^18 || ^19",
-    "react-dom": "^18 || ^19"
+    "react": "^19",
+    "react-dom": "^19"
   },
   "devDependencies": {
     "@storybook/addon-docs": "catalog:",
     "@storybook/web-components-vite": "catalog:",
+    "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@uxf8/learn.ui": "workspace:*",
     "@uxf8/tsconfig": "workspace:*",
+    "@vitest/browser": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "playwright": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "storybook": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }
