@@ -144,7 +144,7 @@ learnkit-foundation/
 
 ## Contributing
 
-Issues and pull requests are welcome: see [`CONTRIBUTING.md`](CONTRIBUTING.md). [`AGENTS.md`](AGENTS.md) has the commands,
+Issues are welcome, pull requests are by invitation: see [`CONTRIBUTING.md`](CONTRIBUTING.md). [`AGENTS.md`](AGENTS.md) has the commands,
 the architecture decisions and the gotchas. To report a vulnerability, see [`SECURITY.md`](SECURITY.md).
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): description`
