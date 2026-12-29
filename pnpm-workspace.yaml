@@ -20,7 +20,7 @@ catalog:
   "@types/node": 26.6.12
   "@types/react": 19.3.4
   "@types/react-dom": 19.3.0
-  "@vitest/browser": 4.1.12
+  "@vitest/browser": 5.1.2
   "@vitest/browser-playwright": 4.1.12
   "@vitest/coverage-v8": 4.1.12
   lit: 3.3.3
