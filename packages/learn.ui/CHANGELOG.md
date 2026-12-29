@@ -1,5 +1,11 @@
 # @uxf8/learn.ui
 
+## 0.3.2
+
+### Patch Changes
+
+- 01219cb: The typings under `dist` now import each other with explicit extensions (`from "../types/components.js"`), so a project with `moduleResolution: node16` or `nodenext` gets the real prop types of `@uxf8/learn.ui/components/*` instead of `any`. `@uxf8/learn.ui/components/<name>.js` resolves too (the form that generated code and many bundlers use), next to the existing `@uxf8/learn.ui/components/<name>`.
+
 ## 0.3.1
 
 ### Patch Changes
