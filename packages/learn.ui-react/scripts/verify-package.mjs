@@ -101,13 +101,14 @@ try {
     join(app, 'types.tsx'),
     `
     import { useRef } from 'react';
-    import { LkButton, LkMathInput, LkSelect } from '@uxf8/learn.ui-react';
+    import { LkButton, LkMathInput, LkMathKeyboard, LkSelect } from '@uxf8/learn.ui-react';
     export function Form() {
       const field = useRef<import('react').ComponentRef<typeof LkMathInput>>(null);
       return (
         <form>
           <LkMathInput ref={field} label="Answer" locale="de" keyboard="auto" />
-          <LkSelect label="Length" value="5" onChange={(event) => console.log(event.currentTarget.value)} />
+          <LkSelect label="Length" value="5" onChange={(event) => console.log(event.currentTarget.value, event.detail)} />
+          <LkMathKeyboard onLkKey={(event) => console.log(event.detail.id)} />
           <LkButton type="submit" variant="primary" onClick={() => field.current?.focus()}>Check</LkButton>
         </form>
       );
@@ -116,9 +117,11 @@ try {
   writeFileSync(
     join(app, 'wrong.tsx'),
     `
-    import { LkButton } from '@uxf8/learn.ui-react';
+    import { LkButton, LkSelect } from '@uxf8/learn.ui-react';
     // @ts-expect-error a variant that does not exist must be rejected
-    export const bad = <LkButton variant="nope">Bad</LkButton>;`,
+    export const bad = <LkButton variant="nope">Bad</LkButton>;
+    // @ts-expect-error the value of a select is a string
+    export const badEvent = <LkSelect label="A" onChange={(event: CustomEvent<number>) => event.detail} />;`,
   );
   for (const [label, opts, files] of [
     [

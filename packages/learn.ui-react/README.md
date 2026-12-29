@@ -1,8 +1,9 @@
 # @uxf8/learn.ui-react
 
 The web components of [`@uxf8/learn.ui`](https://www.npmjs.com/package/@uxf8/learn.ui) as React components: typed
-props, typed refs, and no registration code. The wrappers are generated from the components by
-[`@stencil/react-output-target`](https://stenciljs.com/docs/react), so they cannot drift from them.
+props, typed refs, typed events and no registration code. It is a thin layer (one small helper, one short file per
+component, no runtime dependency) on what React 19 does for custom elements, and a test checks it against the
+components, so it cannot drift from them.
 
 ## Install
 
@@ -11,7 +12,8 @@ npm install @uxf8/learn.ui-react @uxf8/learn.ui react react-dom
 ```
 
 `@uxf8/learn.ui` is a **peer dependency**: one copy of the components per page (a custom element can be defined once),
-and you choose its version. This package works with the version range it names. React 18 and 19 are supported.
+and you choose its version. This package works with the version range it names. **React 19** is required: it is the version where React sets the
+properties of a custom element and passes events to it.
 
 ## Use
 
@@ -46,7 +48,11 @@ export function Question() {
 - Props are the properties of the component, typed (`variant="nope"` does not compile). Standard React props
   (`className`, `onClick`, `ref`, `id`, `aria-*`) work as usual.
 - A `ref` is the element, with its methods and properties: `useRef<ComponentRef<typeof LkMathInput>>(null)`.
-- Form fields send a bubbling `change` event whose value is `event.currentTarget.value`; use `onChange`.
+- Form fields send a bubbling `change` event: use `onChange`. It is typed: `event.detail` and
+  `event.currentTarget.value` are the new value (a `string`, a `boolean` for a checkbox or radio, a `string[]` for a
+  checkbox group). The events a component declares are props too, named after the event: `onLkKey` listens to
+  `lk-key` of `LkMathKeyboard`, with a typed `event.detail`.
+- `className` is added to the classes the component keeps on its own element (`hydrated`), not instead of them.
 - The components render on the server as their plain tags and become interactive in the browser, so they work in a
   static export or server rendering. Each wrapper file starts with `'use client'` for the Next.js App Router.
 - A component draws itself a moment after it is in the page and is then marked with the class `hydrated`. To move
@@ -56,16 +62,20 @@ The Storybook has a live React example and a guide (**React** in the sidebar).
 
 ## Versions
 
-The wrappers are generated for a version of `@uxf8/learn.ui` and released with it: a new component or property in
-`learn.ui` arrives in a new version of this package. Use matching versions.
+The props come from the types of a version of `@uxf8/learn.ui`, and a new component or event in `learn.ui` arrives in a
+new version of this package. Use matching versions.
 
 ## Development
 
-The wrappers in `src/components/` are written by `pnpm build` of `learn.ui` (`stencil.config.ts`) and committed, so a
-change to a component shows up in review. CI fails if a build changes them. Do not edit them by hand.
+The wrappers in `src/components/` are written by hand, one file per component, on `createComponent` in
+`src/create-component.ts`. When `learn.ui` gets a component, a form field or an `@Event`, add or change the file;
+`src/wrappers.node.spec.ts` fails until you do (every tag of the built manifest needs a wrapper, every declared event
+a mapping, every field that sends `change` an `onChange`). The browser tests (`src/wrappers.spec.tsx`) run in Chromium
+against the real components.
 
 ```bash
-pnpm --filter @uxf8/learn.ui build   # regenerates the wrappers
+pnpm --filter @uxf8/learn.ui build   # the tests and the types need the built components
+pnpm --filter @uxf8/learn.ui-react test:coverage   # 90% per file, like every package
 pnpm --filter @uxf8/learn.ui-react build
 pnpm --filter @uxf8/learn.ui-react verify:package   # pack, install into an empty project, render, compile types
 ```

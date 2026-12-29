@@ -2,7 +2,6 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import type { Config, JsonDocs } from '@stencil/core';
 import type { ValidatedConfig } from '@stencil/core/compiler';
-import { reactOutputTarget } from '@stencil/react-output-target';
 import { sass } from '@stencil/sass';
 
 /**
@@ -68,14 +67,6 @@ export const config: Config = {
       // Bundle the Stencil runtime, so `@uxf8/learn.ui/components` needs no @stencil/core in the consumer.
       externalRuntime: false,
     },
-    // The React wrappers are generated into their own package, `@uxf8/learn.ui-react` (a separate package keeps
-    // React out of the dependencies of `learn.ui`). They import each component from `@uxf8/learn.ui/components/*`.
-    reactOutputTarget({
-      outDir: '../learn.ui-react/src/components',
-      stencilPackageName: '@uxf8/learn.ui',
-      customElementsDir: 'components',
-      esModules: true,
-    }),
     {
       type: 'docs-readme',
     },
