@@ -1,7 +1,9 @@
 # Contributing
 
-Thank you for wanting to improve LearnKit. Issues and pull requests are welcome. For anything larger than a fix, open
-an issue first so that we can agree on the direction before you spend time on it.
+Thank you for your interest in LearnKit. **Issues are welcome. Pull requests are limited to the maintainers and
+invited collaborators**, so a pull request from anyone else cannot be opened. If you would like to change something,
+open an issue first: describe the problem or the idea, and if we agree on a direction we will either do it or invite you
+to send the change.
 
 ## Reporting a problem
 
@@ -10,6 +12,8 @@ For a component, a link to a [Storybook](https://uxf8-net.github.io/learnkit-fou
 snippet, helps most. **A security problem is not an issue:** see [`SECURITY.md`](SECURITY.md).
 
 ## Changing the code
+
+This section is for maintainers and invited collaborators.
 
 You need Node.js ≥ 24 and pnpm (see [`README.md`](README.md#getting-started)).
 
@@ -43,6 +47,6 @@ Then, depending on what you changed:
 - No `any` without a comment that says why, and no new runtime dependency in a library without a reason in the pull
   request: `learn.ui` and `learn.expr` have none, on purpose.
 
-By contributing you agree that your contribution is licensed under the [MIT license](LICENSE) of the code. There is no
+By contributing (an invited pull request) you agree that your contribution is licensed under the [MIT license](LICENSE) of the code. There is no
 contributor license agreement. The LearnKit name, logo and icons are not part of that license (see
 [`packages/learn.brand`](packages/learn.brand/README.md)).
