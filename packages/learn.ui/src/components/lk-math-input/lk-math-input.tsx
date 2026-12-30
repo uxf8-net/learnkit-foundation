@@ -35,6 +35,14 @@ interface Reading {
 const KEYBOARD_PARTS =
   'keys,page-tabs,page-tab,suggestions,page,row,key,key-digit,key-operator,key-function,key-letter,key-control,status';
 
+// Material Symbols "keyboard" and "keyboard_hide" (weight 300), Apache License 2.0.
+const KEYBOARD_ICON =
+  'M4.31,18.5q-0.76,0-1.28-0.52T2.5,16.69V7.31q0-0.76 0.52-1.28T4.31,5.5H19.69q0.76,0 1.28,0.52T21.5,7.31v9.38q0,0.76-0.52,1.28T19.69,18.5H4.31Zm0-1.5H19.69q0.12,0 0.21-0.1T20,16.69V7.31q0-0.12-0.1-0.21T19.69,7H4.31Q4.19,7 4.1,7.1T4,7.31v9.38q0,0.12 0.1,0.21T4.31,17Zm3.81-1.12h7.77V14.12H8.12v1.77Zm-3-3H6.88V11.12H5.12v1.77Zm3,0H9.88V11.12H8.12v1.77Zm3,0h1.77V11.12H11.12v1.77Zm3,0h1.77V11.12H14.12v1.77Zm3,0h1.77V11.12H17.12v1.77Zm-12-3H6.88V8.12H5.12V9.88Zm3,0H9.88V8.12H8.12V9.88Zm3,0h1.77V8.12H11.12V9.88Zm3,0h1.77V8.12H14.12V9.88Zm3,0h1.77V8.12H17.12V9.88ZM4,17q0,0 0-0.1t0-0.21V7.31Q4,7.19 4,7.1T4,7T4,7.1T4,7.31v9.38q0,0.12 0,0.21T4,17Z';
+const KEYBOARD_HIDE_ICON =
+  'M12,22.42L8.46,18.88h7.08L12,22.42ZM4.31,16.5q-0.76,0-1.28-0.52T2.5,14.69V5.31q0-0.76 0.52-1.28T4.31,3.5H19.69q0.76,0 1.28,0.52T21.5,5.31v9.38q0,0.76-0.52,1.28T19.69,16.5H4.31Zm0-1.5H19.69q0.12,0 0.21-0.1T20,14.69V5.31q0-0.12-0.1-0.21T19.69,5H4.31Q4.19,5 4.1,5.1T4,5.31v9.38q0,0.12 0.1,0.21T4.31,15Zm3.81-1.12h7.77V12.12H8.12v1.77Zm-3-3H6.88V9.12H5.12v1.77Zm3,0H9.88V9.12H8.12v1.77Zm3,0h1.77V9.12H11.12v1.77Zm3,0h1.77V9.12H14.12v1.77Zm3,0h1.77V9.12H17.12v1.77Zm-12-3H6.88V6.12H5.12V7.88Zm3,0H9.88V6.12H8.12V7.88Zm3,0h1.77V6.12H11.12V7.88Zm3,0h1.77V6.12H14.12V7.88Zm3,0h1.77V6.12H17.12V7.88ZM4,15q0,0 0-0.1t0-0.21V5.31Q4,5.19 4,5.1T4,5T4,5.1T4,5.31v9.38q0,0.12 0,0.21T4,15Z';
+
+const keepFocus = (event: Event) => event.preventDefault();
+
 /**
  * A form field for a formula or a number: a text field in the `lk-math` syntax, a live preview of
  * what it says, and an on-screen keyboard for phones and tablets that writes valid syntax.
@@ -46,6 +54,12 @@ const KEYBOARD_PARTS =
  * on submit, and the preview then shows the text as typed with the unreadable part marked. Until
  * then the preview keeps the last formula that could be read, dimmed. The field is described by
  * what its value reads as, so a screen reader user can check it without hearing it after every key.
+ *
+ * `keyboard-placement="docked"` takes the keyboard out of the page's flow: it lies over the bottom of
+ * the viewport, so nothing on the page moves when it opens or closes. With a finger it is there while
+ * the field has focus; with a mouse an icon button in the field opens and closes it (Escape closes it
+ * too). It is away while the field is read-only or disabled, and the field is scrolled clear of it if
+ * the page can scroll that far.
  *
  * The keyboard is an aid and never a gate: the field always takes a hardware keyboard, paste and
  * drop. Provide a `label` so the field has an accessible name. The parts of the keyboard
@@ -62,6 +76,8 @@ const KEYBOARD_PARTS =
  * @part error - The error message below the field.
  * @part preview - The typeset formula (or the text as typed, when it can't be read) below the field.
  * @part keyboard-toggle - The button that opens and closes the keyboard (`keyboard="auto"` with a mouse).
+ *   With `keyboard-placement="docked"` it is an icon button inside the control.
+ * @part dock - With `keyboard-placement="docked"`: the panel at the bottom of the viewport.
  * @part device-keyboard - The button that switches to the device's own keyboard and back.
  */
 @Component({
@@ -120,6 +136,12 @@ export class LkMathInput {
    */
   @Prop({ reflect: true, mutable: true }) keyboardOpen = false;
 
+  /**
+   * Where the keyboard is. `inline`: below the field, in the flow of the page. `docked`: over the
+   * bottom of the viewport.
+   */
+  @Prop({ reflect: true }) keyboardPlacement: 'inline' | 'docked' = 'inline';
+
   /** The keys of the keyboard, as in `lk-math-keyboard`: a preset name, or your own pages as a property. */
   @Prop() layout: LayoutPreset | KeyPage[] = 'full';
 
@@ -150,12 +172,16 @@ export class LkMathInput {
   @State() coarse = false;
   /** The learner switched to the device's own keyboard. */
   @State() deviceKeyboard = false;
+  /** The focus is somewhere in the field or its keyboard. */
+  @State() focused = false;
   /** The field was left, or submitted, since the last edit: a syntax error may show now. */
   @State() checked = false;
   /** The decimal comma hint; set when the field is left, empty when it doesn't apply. */
   @State() decimalHint = '';
 
   private control: HTMLInputElement | undefined;
+  private dock: HTMLElement | undefined;
+  private dockShown = false;
   private initialValue = '';
   private committed = '';
   private reading: Reading | undefined;
@@ -190,6 +216,7 @@ export class LkMathInput {
 
   componentDidRender() {
     this.sync();
+    this.raise();
   }
 
   /** Form lifecycle: `form.reset()` restores the initial value. */
@@ -216,11 +243,25 @@ export class LkMathInput {
     this.checked = true;
   }
 
+  @Listen('focusin')
+  enterField() {
+    this.focused = true;
+  }
+
+  /** Escape, on a key or in the field, puts a docked keyboard that the button opened away. */
+  @Listen('lk-keyboard-exit')
+  closeDock() {
+    if (this.keyboardPlacement === 'docked') this.keyboardOpen = false;
+  }
+
   /** Leaving the whole field commits the value, whichever way the text got there. */
   @Listen('focusout')
   leave(event: FocusEvent) {
     const next = event.relatedTarget as Node | null;
     if (next && (next === this.host || this.host.contains(next))) return;
+    this.focused = false;
+    // A docked keyboard starts again with our own keys at the next visit: its button for that is gone.
+    if (this.keyboardPlacement === 'docked') this.deviceKeyboard = false;
     this.commit();
   }
 
@@ -282,6 +323,10 @@ export class LkMathInput {
     this.internals?.form?.requestSubmit();
   }
 
+  private toggle = () => {
+    this.keyboardOpen = !this.keyboardOpen;
+  };
+
   private handleInput = (ev: Event) => {
     this.value = (ev.target as HTMLInputElement).value;
     this.checked = false;
@@ -295,6 +340,7 @@ export class LkMathInput {
   };
 
   private handleKeyDown = (ev: KeyboardEvent) => {
+    if (ev.key === 'Escape') this.closeDock();
     if (ev.key !== 'Enter' || ev.isComposing) return;
     ev.preventDefault();
     this.enter();
@@ -302,8 +348,30 @@ export class LkMathInput {
 
   private keyboardShown(): boolean {
     if (this.keyboard === 'never') return false;
+    const docked = this.keyboardPlacement === 'docked';
+    // Over the page, keys that can write nothing would only hide it.
+    if (docked && (this.readonly || this.disabled || this.formDisabled)) return false;
     if (this.keyboard === 'always') return true;
-    return this.coarse || this.keyboardOpen;
+    // A finger has no button: a docked keyboard comes and goes with the focus.
+    if (this.coarse) return docked ? this.focused : true;
+    return this.keyboardOpen;
+  }
+
+  /** Shows a docked keyboard in the top layer, so that no ancestor can clip or move it. */
+  private raise() {
+    const dock = this.dock;
+    if (!dock) {
+      this.dockShown = false;
+      return;
+    }
+    if (this.dockShown) return;
+    this.dockShown = true;
+    dock.showPopover?.();
+    // The browser scrolls as far as the page allows; nothing is added to the page for it.
+    if (this.host.scrollIntoView) {
+      this.host.style.scrollMarginBlockEnd = `${dock.offsetHeight}px`;
+      this.host.scrollIntoView({ block: 'nearest' });
+    }
   }
 
   private preview_() {
@@ -336,6 +404,8 @@ export class LkMathInput {
     const invalid = this.invalid || message !== '';
     const hint = [this.hint, this.decimalHint].filter(Boolean).join(' ');
     const shown = this.keyboardShown();
+    const docked = this.keyboardPlacement === 'docked';
+    const hasToggle = this.keyboard === 'auto' && !this.coarse;
     const spoken = reading.speech ? words.spoken(reading.speech) : '';
     return (
       <Host exportparts={KEYBOARD_PARTS}>
@@ -348,37 +418,55 @@ export class LkMathInput {
           hintId={this.hintId}
           errorId={this.errorId}
         >
-          <input
-            ref={(el) => {
-              this.control = el;
-            }}
-            class={{ control: true, 'is-invalid': invalid }}
-            part="control"
-            id={this.controlId}
-            type="text"
-            value={this.value}
-            disabled={disabled}
-            readOnly={this.readonly}
-            required={this.required}
-            autocomplete="off"
-            autocapitalize="off"
-            spellcheck="false"
-            enterKeyHint={this.enterkeyhint}
-            {...defined({
-              placeholder: this.placeholder || undefined,
-              // The device's own keyboard stays away while ours is shown, unless asked for.
-              inputmode: shown && !this.deviceKeyboard ? 'none' : undefined,
-              'aria-invalid': invalid ? 'true' : undefined,
-              'aria-describedby': describedBy([
-                hint !== '' && this.hintId,
-                message !== '' && this.errorId,
-                spoken !== '' && this.spokenId,
-              ]),
-            })}
-            onInput={this.handleInput}
-            onChange={this.handleChange}
-            onKeyDown={this.handleKeyDown}
-          />
+          <div class="field">
+            <input
+              ref={(el) => {
+                this.control = el;
+              }}
+              class={{ control: true, 'is-invalid': invalid, 'has-toggle': docked && hasToggle }}
+              part="control"
+              id={this.controlId}
+              type="text"
+              value={this.value}
+              disabled={disabled}
+              readOnly={this.readonly}
+              required={this.required}
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              enterKeyHint={this.enterkeyhint}
+              {...defined({
+                placeholder: this.placeholder || undefined,
+                // The device's own keyboard stays away while ours is shown, unless asked for.
+                inputmode: shown && !this.deviceKeyboard ? 'none' : undefined,
+                'aria-invalid': invalid ? 'true' : undefined,
+                'aria-describedby': describedBy([
+                  hint !== '' && this.hintId,
+                  message !== '' && this.errorId,
+                  spoken !== '' && this.spokenId,
+                ]),
+              })}
+              onInput={this.handleInput}
+              onChange={this.handleChange}
+              onKeyDown={this.handleKeyDown}
+            />
+            {docked && hasToggle && (
+              <button
+                type="button"
+                class="icon-toggle"
+                part="keyboard-toggle"
+                disabled={disabled || this.readonly}
+                aria-label={words.toggle}
+                aria-expanded={shown ? 'true' : 'false'}
+                aria-controls={shown ? this.panelId : undefined}
+                onClick={this.toggle}
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                  <path d={shown ? KEYBOARD_HIDE_ICON : KEYBOARD_ICON} />
+                </svg>
+              </button>
+            )}
+          </div>
           {this.preview_()}
         </FormField>
         {spoken !== '' && (
@@ -386,7 +474,7 @@ export class LkMathInput {
             {spoken}
           </span>
         )}
-        {this.keyboard === 'auto' && !this.coarse && (
+        {!docked && hasToggle && (
           <button
             type="button"
             class="toggle"
@@ -394,15 +482,30 @@ export class LkMathInput {
             disabled={disabled}
             aria-expanded={this.keyboardOpen ? 'true' : 'false'}
             aria-controls={this.keyboardOpen ? this.panelId : undefined}
-            onClick={() => {
-              this.keyboardOpen = !this.keyboardOpen;
-            }}
+            onClick={this.toggle}
           >
             {words.toggle}
           </button>
         )}
         {shown && (
-          <div class="panel" id={this.panelId}>
+          <div
+            class={{ panel: true, dock: docked }}
+            id={this.panelId}
+            ref={(el) => {
+              this.dock = docked ? el : undefined;
+            }}
+            // A press beside a key must not take the focus, which would put the keyboard away.
+            {...defined(
+              docked
+                ? {
+                    part: 'dock',
+                    popover: 'manual',
+                    onPointerDown: keepFocus,
+                    onMouseDown: keepFocus,
+                  }
+                : {},
+            )}
+          >
             <lk-math-keyboard
               for={this.controlId}
               layout={this.layout}

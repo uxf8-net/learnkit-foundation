@@ -231,6 +231,30 @@ test.describe('keyboard modes', () => {
     });
   });
 
+  test('a docked keyboard lies at the bottom of the viewport and moves nothing', async ({
+    page,
+  }) => {
+    await mount(
+      page,
+      '<lk-math-input id="answer" label="Answer" keyboard-placement="docked"></lk-math-input><p id="after">after</p>',
+    );
+    const toggle = field(page).locator('[part="keyboard-toggle"]');
+    const top = () => page.locator('#after').evaluate((el) => el.getBoundingClientRect().top);
+    const before = await top();
+    await toggle.click();
+    const dock = field(page).locator('[part="dock"]');
+    await expect(dock).toBeVisible();
+    const height = page.viewportSize()?.height ?? 0;
+    await expect
+      .poll(() => dock.evaluate((el) => Math.round(el.getBoundingClientRect().bottom)))
+      .toBe(height);
+    expect(await top()).toBe(before);
+    await key(page, 'digit-1').click();
+    await expect(input(page)).toHaveValue('1');
+    await input(page).press('Escape');
+    await expect(dock).toHaveCount(0);
+  });
+
   test('it fits 320 px', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
     await mount(page, FORM);

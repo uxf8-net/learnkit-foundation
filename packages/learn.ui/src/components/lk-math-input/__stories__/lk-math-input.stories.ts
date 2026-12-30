@@ -46,6 +46,7 @@ interface Args {
   invalid: boolean;
   keyboard: 'auto' | 'always' | 'never';
   keyboardOpen: boolean;
+  keyboardPlacement: 'inline' | 'docked';
   layout: 'numpad' | 'basic' | 'algebra' | 'full';
   disabledKeys: string;
   suggestions: boolean;
@@ -61,6 +62,7 @@ const meta: Meta<Args> = {
   component: 'lk-math-input',
   argTypes: {
     keyboard: { control: 'inline-radio', options: ['auto', 'always', 'never'] },
+    keyboardPlacement: { control: 'inline-radio', options: ['inline', 'docked'] },
     layout: { control: 'inline-radio', options: ['numpad', 'basic', 'algebra', 'full'] },
     disabledKeys: {
       control: 'text',
@@ -86,6 +88,7 @@ const meta: Meta<Args> = {
     invalid: false,
     keyboard: 'auto',
     keyboardOpen: false,
+    keyboardPlacement: 'inline',
     layout: 'full',
     disabledKeys: '',
     suggestions: true,
@@ -107,6 +110,7 @@ const meta: Meta<Args> = {
     ?invalid=${a.invalid}
     keyboard=${a.keyboard}
     ?keyboard-open=${a.keyboardOpen}
+    keyboard-placement=${a.keyboardPlacement}
     layout=${a.layout}
     disabled-keys=${a.disabledKeys}
     .suggestions=${a.suggestions}
@@ -223,6 +227,18 @@ export const KeyboardModes: Story = {
       expect(part(auto, 'keyboard-toggle')?.getAttribute('aria-expanded')).toBe('true');
     }
   },
+};
+
+export const DockedKeyboard: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '`keyboard-placement="docked"` lays the keyboard over the bottom of the viewport, so the page does not move. With a mouse an icon button in the field opens it; with a finger it is there while the field has focus.',
+      },
+    },
+  },
+  args: { keyboardPlacement: 'docked', layout: 'basic' },
 };
 
 export const Layouts: Story = {

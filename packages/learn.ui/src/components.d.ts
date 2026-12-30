@@ -425,6 +425,11 @@ export namespace Components {
      * on submit, and the preview then shows the text as typed with the unreadable part marked. Until
      * then the preview keeps the last formula that could be read, dimmed. The field is described by
      * what its value reads as, so a screen reader user can check it without hearing it after every key.
+     * `keyboard-placement="docked"` takes the keyboard out of the page's flow: it lies over the bottom of
+     * the viewport, so nothing on the page moves when it opens or closes. With a finger it is there while
+     * the field has focus; with a mouse an icon button in the field opens and closes it (Escape closes it
+     * too). It is away while the field is read-only or disabled, and the field is scrolled clear of it if
+     * the page can scroll that far.
      * The keyboard is an aid and never a gate: the field always takes a hardware keyboard, paste and
      * drop. Provide a `label` so the field has an accessible name. The parts of the keyboard
      * (`keys`, `key`, `status`, ...; see `lk-math-keyboard`) are passed on with `exportparts`.
@@ -478,6 +483,11 @@ export namespace Components {
           * @default false
          */
         "keyboardOpen": boolean;
+        /**
+          * Where the keyboard is. `inline`: below the field, in the flow of the page. `docked`: over the bottom of the viewport.
+          * @default 'inline'
+         */
+        "keyboardPlacement": 'inline' | 'docked';
         /**
           * Visible label. Also the accessible name, so it should always be set.
           * @default ''
@@ -1094,6 +1104,11 @@ declare global {
      * on submit, and the preview then shows the text as typed with the unreadable part marked. Until
      * then the preview keeps the last formula that could be read, dimmed. The field is described by
      * what its value reads as, so a screen reader user can check it without hearing it after every key.
+     * `keyboard-placement="docked"` takes the keyboard out of the page's flow: it lies over the bottom of
+     * the viewport, so nothing on the page moves when it opens or closes. With a finger it is there while
+     * the field has focus; with a mouse an icon button in the field opens and closes it (Escape closes it
+     * too). It is away while the field is read-only or disabled, and the field is scrolled clear of it if
+     * the page can scroll that far.
      * The keyboard is an aid and never a gate: the field always takes a hardware keyboard, paste and
      * drop. Provide a `label` so the field has an accessible name. The parts of the keyboard
      * (`keys`, `key`, `status`, ...; see `lk-math-keyboard`) are passed on with `exportparts`.
@@ -1685,6 +1700,11 @@ declare namespace LocalJSX {
      * on submit, and the preview then shows the text as typed with the unreadable part marked. Until
      * then the preview keeps the last formula that could be read, dimmed. The field is described by
      * what its value reads as, so a screen reader user can check it without hearing it after every key.
+     * `keyboard-placement="docked"` takes the keyboard out of the page's flow: it lies over the bottom of
+     * the viewport, so nothing on the page moves when it opens or closes. With a finger it is there while
+     * the field has focus; with a mouse an icon button in the field opens and closes it (Escape closes it
+     * too). It is away while the field is read-only or disabled, and the field is scrolled clear of it if
+     * the page can scroll that far.
      * The keyboard is an aid and never a gate: the field always takes a hardware keyboard, paste and
      * drop. Provide a `label` so the field has an accessible name. The parts of the keyboard
      * (`keys`, `key`, `status`, ...; see `lk-math-keyboard`) are passed on with `exportparts`.
@@ -1742,6 +1762,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "keyboardOpen"?: boolean;
+        /**
+          * Where the keyboard is. `inline`: below the field, in the flow of the page. `docked`: over the bottom of the viewport.
+          * @default 'inline'
+         */
+        "keyboardPlacement"?: 'inline' | 'docked';
         /**
           * Visible label. Also the accessible name, so it should always be set.
           * @default ''
@@ -2300,6 +2325,7 @@ declare namespace LocalJSX {
         "invalid": boolean;
         "keyboard": 'auto' | 'always' | 'never';
         "keyboardOpen": boolean;
+        "keyboardPlacement": 'inline' | 'docked';
         "layout": LayoutPreset | KeyPage[];
         "disabledKeys": string | string[];
         "suggestions": boolean;
@@ -2512,6 +2538,11 @@ declare module "@stencil/core" {
              * on submit, and the preview then shows the text as typed with the unreadable part marked. Until
              * then the preview keeps the last formula that could be read, dimmed. The field is described by
              * what its value reads as, so a screen reader user can check it without hearing it after every key.
+             * `keyboard-placement="docked"` takes the keyboard out of the page's flow: it lies over the bottom of
+             * the viewport, so nothing on the page moves when it opens or closes. With a finger it is there while
+             * the field has focus; with a mouse an icon button in the field opens and closes it (Escape closes it
+             * too). It is away while the field is read-only or disabled, and the field is scrolled clear of it if
+             * the page can scroll that far.
              * The keyboard is an aid and never a gate: the field always takes a hardware keyboard, paste and
              * drop. Provide a `label` so the field has an accessible name. The parts of the keyboard
              * (`keys`, `key`, `status`, ...; see `lk-math-keyboard`) are passed on with `exportparts`.
