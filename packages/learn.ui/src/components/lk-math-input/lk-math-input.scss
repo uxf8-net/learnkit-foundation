@@ -6,6 +6,62 @@
   display: block;
 }
 
+:host {
+  /**
+   * @prop --lk-math-input-dock-width: Widest the keys of a docked keyboard get. Defaults to the smallest container width (`--lk-container-sm`).
+   */
+  --_dock-width: var(--lk-container-sm);
+}
+
+// The control and the button that lies in it, out of the flow.
+.field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.control.has-toggle {
+  padding-inline-end: var(--lk-size-control-lg);
+}
+
+.icon-toggle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  inline-size: var(--lk-size-control-lg);
+  padding: 0;
+  border: 0;
+  border-radius: var(--lk-radius-md);
+  background: transparent;
+  color: var(--lk-color-text);
+  cursor: pointer;
+
+  svg {
+    inline-size: var(--lk-space-6);
+    block-size: var(--lk-space-6);
+  }
+
+  &:hover {
+    background: var(--lk-color-surface-subtle);
+  }
+
+  &:focus-visible {
+    outline: var(--lk-focus-ring-width) solid var(--lk-color-border-focus);
+    outline-offset: calc(-1 * var(--lk-focus-ring-width));
+  }
+
+  &[aria-expanded="true"] {
+    color: var(--lk-color-action);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
 // The toggle and the panel sit below the field.
 .panel {
   margin-block-start: var(--lk-space-2);
@@ -47,6 +103,36 @@
 
   lk-math-keyboard {
     inline-size: 100%;
+  }
+}
+
+// Over the bottom of the viewport. It is a popover, so the rules of the browser for one are replaced.
+.panel.dock {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: var(--lk-z-overlay);
+  box-sizing: border-box;
+  inline-size: auto;
+  max-inline-size: none;
+  max-block-size: 100%;
+  margin: 0;
+  padding: var(--lk-space-2) var(--lk-space-2) max(var(--lk-space-2), env(safe-area-inset-bottom));
+  overflow: auto;
+  align-items: center;
+  border: 0;
+  border-block-start: var(--lk-border-width-thin) solid var(--lk-color-border);
+  background: var(--lk-color-surface);
+  box-shadow: var(--lk-shadow-lg);
+  color: var(--lk-color-text);
+  transition: translate var(--lk-duration-normal) var(--lk-ease-standard);
+
+  // It slides in from below; the duration is zero for who asks for less motion.
+  @starting-style {
+    translate: 0 100%;
+  }
+
+  > * {
+    max-inline-size: var(--lk-math-input-dock-width, var(--_dock-width));
   }
 }
 
@@ -106,6 +192,14 @@
   .toggle,
   .preview {
     border: var(--lk-border-width-thin) solid ButtonText;
+  }
+
+  .panel.dock {
+    border-block-start: var(--lk-border-width-thin) solid CanvasText;
+  }
+
+  .icon-toggle[aria-expanded="true"] {
+    border: var(--lk-border-width-medium) solid ButtonText;
   }
 
   .toggle[aria-pressed="true"],

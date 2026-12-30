@@ -231,6 +231,144 @@ describe('lk-math-input: the keyboard', () => {
   });
 });
 
+describe('lk-math-input: a docked keyboard', () => {
+  const toggleOf = (root: HTMLElement) =>
+    q(root, '[part="keyboard-toggle"]') as HTMLButtonElement | null;
+  const icon = (root: HTMLElement) => q(root, '.icon-toggle path')?.getAttribute('d');
+  const fire = (target: EventTarget, type: string, init: object = {}) => {
+    const event = new Event(type, { bubbles: true, cancelable: true });
+    Object.assign(event, init);
+    target.dispatchEvent(event);
+    return event;
+  };
+  const focusOut = (root: HTMLElement, next: Node | null = null) =>
+    fire(root, 'focusout', { relatedTarget: next });
+
+  it('is in the flow of the page unless it is asked to be docked', async () => {
+    const { root } = await render(
+      <lk-math-input label="A" keyboard="always" keyboardPlacement="inline" />,
+    );
+    expect(root.getAttribute('keyboard-placement')).toBe('inline');
+    expect(q(root, '[part="dock"]')).toBeNull();
+    expect(q(root, '.panel')?.hasAttribute('popover')).toBe(false);
+  });
+
+  it('has an icon button with a name and no words, which opens and closes it', async () => {
+    coarsePointer(false);
+    const { root, waitForChanges } = await render(
+      <lk-math-input label="A" keyboardPlacement="docked" />,
+    );
+    const toggle = toggleOf(root) as HTMLButtonElement;
+    expect(toggle.getAttribute('aria-label')).toBe('Keyboard');
+    expect(toggle.textContent).toBe('');
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    const closed = icon(root);
+    expect(q(root, '[part="dock"]')).toBeNull();
+
+    toggle.click();
+    await waitForChanges();
+    expect(toggleOf(root)?.getAttribute('aria-expanded')).toBe('true');
+    expect(toggleOf(root)?.getAttribute('aria-controls')).toBe(q(root, '[part="dock"]')?.id);
+    expect(q(root, '[part="dock"]')?.getAttribute('popover')).toBe('manual');
+    expect(icon(root)).not.toBe(closed);
+
+    toggleOf(root)?.click();
+    await waitForChanges();
+    expect(q(root, '[part="dock"]')).toBeNull();
+    expect(icon(root)).toBe(closed);
+  });
+
+  it('keeps the focus in the field when it is pressed beside a key', async () => {
+    const { root } = await render(
+      <lk-math-input label="A" keyboard="always" keyboardPlacement="docked" />,
+    );
+    const dock = q(root, '[part="dock"]') as HTMLElement;
+    for (const type of ['pointerDown', 'pointerdown', 'mouseDown', 'mousedown']) {
+      const event = fire(dock, type);
+      if (event.defaultPrevented) return;
+    }
+    throw new Error('no press was stopped');
+  });
+
+  it('is closed by Escape, in the field or on a key', async () => {
+    coarsePointer(false);
+    const { root, waitForChanges } = await render(
+      <lk-math-input label="A" keyboardPlacement="docked" keyboardOpen />,
+    );
+    fire(control(root), KEYDOWN, { key: 'Escape' });
+    await waitForChanges();
+    expect(q(root, '[part="dock"]')).toBeNull();
+    toggleOf(root)?.click();
+    await waitForChanges();
+    fire(root, 'lk-keyboard-exit');
+    await waitForChanges();
+    expect(q(root, '[part="dock"]')).toBeNull();
+  });
+
+  it('leaves an inline keyboard open on Escape', async () => {
+    coarsePointer(false);
+    const { root, waitForChanges } = await render(<lk-math-input label="A" keyboardOpen />);
+    fire(control(root), KEYDOWN, { key: 'Escape' });
+    await waitForChanges();
+    expect(q(root, 'lk-math-keyboard')).not.toBeNull();
+  });
+
+  it('comes and goes with the focus for a finger, without a button for it', async () => {
+    coarsePointer(true);
+    const { root, waitForChanges } = await render(
+      <lk-math-input label="A" keyboardPlacement="docked" />,
+    );
+    expect(toggleOf(root)).toBeNull();
+    expect(q(root, '[part="dock"]')).toBeNull();
+    fire(root, 'focusin');
+    await waitForChanges();
+    expect(q(root, '[part="dock"]')).not.toBeNull();
+    focusOut(root, root);
+    await waitForChanges();
+    expect(q(root, '[part="dock"]')).not.toBeNull();
+    (q(root, '[part="device-keyboard"]') as HTMLButtonElement).click();
+    await waitForChanges();
+    expect(control(root).hasAttribute('inputmode')).toBe(false);
+    focusOut(root);
+    await waitForChanges();
+    expect(q(root, '[part="dock"]')).toBeNull();
+    fire(root, 'focusin');
+    await waitForChanges();
+    expect(control(root).getAttribute('inputmode')).toBe('none');
+  });
+
+  it('is away while the field is read-only or disabled', async () => {
+    coarsePointer(false);
+    for (const off of [{ readonly: true }, { disabled: true }]) {
+      const { root, setProps } = await render(
+        <lk-math-input label="A" keyboard="always" keyboardPlacement="docked" />,
+      );
+      expect(q(root, '[part="dock"]')).not.toBeNull();
+      await setProps(off);
+      expect(q(root, '[part="dock"]')).toBeNull();
+    }
+  });
+
+  it('is raised once, and the field scrolled clear of it', async () => {
+    const show = vi.fn();
+    const scroll = vi.fn();
+    type Raisable = HTMLElement & { showPopover: unknown; scrollIntoView: unknown };
+    // The test DOM has neither: they are given to the elements before the keyboard is there.
+    const { root, setProps } = await render(<lk-math-input label="A" keyboardPlacement="docked" />);
+    (root as Raisable).scrollIntoView = scroll;
+    const proto = Object.getPrototypeOf(document.createElement('div')) as Raisable;
+    proto.showPopover = show;
+    try {
+      await setProps({ keyboard: 'always' });
+      await setProps({ value: '1' });
+      expect(show).toHaveBeenCalledTimes(1);
+      expect(scroll).toHaveBeenCalledWith({ block: 'nearest' });
+    } finally {
+      delete (proto as { showPopover?: unknown }).showPopover;
+    }
+  });
+});
+
 describe('lk-math-input: the preview', () => {
   it('shows nothing for an empty value, or when it is switched off', async () => {
     const empty = await render(<lk-math-input label="A" keyboard="never" />);

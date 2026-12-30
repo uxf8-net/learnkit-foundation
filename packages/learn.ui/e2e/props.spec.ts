@@ -264,3 +264,18 @@ test.describe('group direction', () => {
     });
   }
 });
+
+test('lk-math-input: a docked keyboard is fixed to the viewport, an inline one is in the flow', async ({
+  page,
+}) => {
+  await mount(
+    page,
+    ['inline', 'docked']
+      .map(
+        (p) =>
+          `<lk-math-input label="A" keyboard="always" keyboard-placement="${p}"></lk-math-input>`,
+      )
+      .join(''),
+  );
+  expect(await styles(page, '.panel', 'position')).toEqual(['static', 'fixed']);
+});

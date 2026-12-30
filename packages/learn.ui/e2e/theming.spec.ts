@@ -38,7 +38,7 @@ const FULL: Record<string, string> = {
   'lk-input': '<lk-input label="Label" hint="Hint" error="Error" required></lk-input>',
   'lk-math-keyboard': '<lk-math-keyboard value="2" selection-start="1"></lk-math-keyboard>',
   'lk-math-input':
-    '<lk-math-input label="Label" hint="Hint" error="Error" required value="x^2" keyboard="auto" keyboard-open></lk-math-input>',
+    '<lk-math-input label="Label" hint="Hint" error="Error" required value="x^2" keyboard="auto" keyboard-open keyboard-placement="docked"></lk-math-input>',
   'lk-paragraph': '<lk-paragraph>Text</lk-paragraph>',
   'lk-radio': '<lk-radio label="Label" hint="Hint"></lk-radio>',
   'lk-radio-group':

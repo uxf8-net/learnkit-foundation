@@ -83,6 +83,11 @@ and "Device keyboard" gives the field back to the device.
 - **The focus stays in the field.** A pointer press does not take the focus (the pointer events are not passive and
   are prevented), so the caret, the selection and the undo history stay, and a phone's own keyboard does not flicker
   (`inputmode="none"` while the keys are shown).
+- **Docked keyboard** (`keyboard-placement="docked"`). The keys lie over the bottom of the viewport and nothing on
+  the page moves. With a mouse, the button in the field has no visible words: its name is "Keyboard" and
+  `aria-expanded` says whether it is open; Escape closes it. With a finger it follows the focus. It is a manual
+  popover in the field's shadow root, so the tab order goes from the field to it. **Known gap:** it can cover
+  content (WCAG 2.2, 2.4.11); the field is scrolled clear of it, but only as far as the page can scroll.
 - **What a key did.** A visually hidden polite `output` says the name of the key, "deleted square root", "cleared",
   "brackets, cursor inside". It never reads the whole formula.
 - **What the field holds.** The control is described by its hint, its error and a hidden "Reads as: …" with the
@@ -227,7 +232,7 @@ Safari, and NVDA with Firefox or Chrome). Items 1 to 13 are in the **Components*
     enough to follow, or too noisy or too quiet? Does Escape return to the field, and does the field keep the
     caret?
 12. On a real phone and an iPad: does `inputmode="none"` keep the device keyboard away while the keys are shown,
-    does "Device keyboard" bring it back, and does the field stay in view when the keyboard is open? Can every key
+    does "Device keyboard" bring it back, and does the field stay in view when the keyboard is open (also docked, in landscape and at the end of a page)? Can every key
     be hit with a thumb (44px aim)? Does an iPad with a hardware keyboard type into the same field?
 13. `lk-math-input`: after typing a formula and focusing the field again, is "Reads as: …" read, and is it right in
     English and in German? Is the error read when the field is left, and is `0,5` met with the hint?

@@ -218,7 +218,7 @@ The library must provide at least the following three groups. Everything is buil
 - [x] A generated documentation page for every component (description, properties, slots, parts, CSS properties) from the JSDoc, via a Custom Elements Manifest
 - [x] Storybook deployed to GitHub Pages _(the manual `storybook-pages` workflow is ready; the first deploy needs Settings → Pages → Source: GitHub Actions)_
 - [x] Package published to npm: `@uxf8/learn.ui@0.1.0` _(released 2026-12-22. The first release is 0.x, as the API is still settling. It was published by hand with 2FA, as `--provenance=false`, because a trusted publisher can only be configured for a package that already exists; the next releases go through the manual `publish` workflow, see the comment at the top of `publish.yml`)_
-- [x] React 19 wrappers published as `@uxf8/learn.ui-react@0.1.0` _(released 2026-12-29 by hand, without provenance; hand-written, no runtime dependency, tested in Chromium against the components; the trusted publisher on npm is still to be added)_
+- [x] React 19 wrappers published as `@uxf8/learn.ui-react@0.1.0` _(released 2026-12-29 by hand, without provenance; hand-written, no runtime dependency, tested in Chromium against the components; `0.1.1` followed through `publish.yml`, with provenance)_
 - [x] `CHANGELOG.md` generated via Changesets _(`packages/learn.ui/CHANGELOG.md`, from `pnpm version-packages`; `format` is off in `.changeset/config.json` because Changesets runs `pnpm exec @biomejs/biome`, which fails: Biome formats the file in `pnpm check`)_
 
 #### Milestone 1.5 — Math display for solutions and exercises
