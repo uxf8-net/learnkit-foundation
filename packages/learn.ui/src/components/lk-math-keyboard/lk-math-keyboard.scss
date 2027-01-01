@@ -1,8 +1,13 @@
+@use "../../styles/tokens/layout";
+
 :host {
   /**
    * @prop --lk-math-keyboard-key-height: Minimum height of a key. Defaults to the control height (`--lk-size-control-md`, and `--lk-size-control-lg` for a touch screen).
    */
   display: block;
+  // The keys don't give the keyboard a width of its own (their labels follow it), so it takes what
+  // there is, also where a parent would shrink it to fit, as the docked keyboard's does.
+  inline-size: 100%;
   // Keys are tapped, not zoomed: no double-tap zoom, and no text selection by a long press.
   touch-action: manipulation;
   user-select: none;
@@ -32,7 +37,7 @@ fieldset {
   padding: var(--lk-space-2);
   border: var(--lk-border-width-thin) solid var(--lk-color-border);
   border-radius: var(--lk-radius-lg);
-  background: var(--lk-color-surface-subtle);
+  background: var(--lk-color-surface);
   color: var(--lk-color-text);
   font-family: var(--lk-font-sans);
   font-size: var(--lk-text-md);
@@ -51,14 +56,26 @@ fieldset {
   gap: var(--lk-space-1);
 }
 
-.tabs {
-  flex-wrap: wrap;
-}
-
 .page {
   display: flex;
   flex-direction: column;
   gap: var(--lk-space-1);
+}
+
+// Wider gaps where there is room: on a phone the keys need the width.
+@include layout.up(sm) {
+  .tabs,
+  .row,
+  .page {
+    gap: var(--lk-space-2);
+  }
+}
+
+// A label is as large as its key allows: by the height, and by the width for a long one (`arcsin`).
+.key {
+  --_label-size: calc(var(--lk-math-keyboard-key-height, var(--_key-height)) * 0.6);
+
+  container-type: inline-size;
 }
 
 // Every row fills the width, so a short row has wider keys. A key can be several cells wide (`--_span`).
@@ -69,18 +86,22 @@ fieldset {
   min-block-size: var(--lk-math-keyboard-key-height, var(--_key-height));
   min-inline-size: 0;
   padding: 0 var(--lk-space-1);
-  border: var(--lk-border-width-thin) solid var(--lk-color-border-strong);
-  border-radius: var(--lk-radius-md);
-  background: var(--lk-color-surface);
+  // Transparent, not none: forced colors draws it.
+  border: var(--lk-border-width-thin) solid transparent;
+  border-radius: var(--lk-radius-full);
+  background: var(--lk-color-key);
   color: var(--lk-color-text);
   font: inherit;
   font-weight: var(--lk-weight-medium);
-  font-family: var(--lk-font-math, var(--lk-font-sans));
   line-height: var(--lk-leading-tight);
   cursor: pointer;
   transition:
     background-color var(--lk-duration-fast) var(--lk-ease-standard),
     color var(--lk-duration-fast) var(--lk-ease-standard);
+
+  &:where(.tab) {
+    font-size: var(--lk-text-lg);
+  }
 
   &:focus-visible {
     outline: var(--lk-focus-ring-width) solid var(--lk-color-border-focus);
@@ -88,7 +109,7 @@ fieldset {
   }
 
   &:hover {
-    background: var(--lk-color-surface-subtle);
+    background: var(--lk-color-key-control);
   }
 
   // A press: a change of surface and of text color, not of color alone, as the key also moves in the
@@ -101,34 +122,70 @@ fieldset {
   &[aria-disabled="true"] {
     opacity: 0.5;
     cursor: not-allowed;
-    background: var(--lk-color-surface);
+    background: var(--lk-color-key);
     color: var(--lk-color-text);
   }
 }
 
-.key-control {
-  background: var(--lk-color-surface-subtle);
+.label {
+  display: block;
+  font-size: min(var(--_label-size), calc(100cqi / (var(--_chars, 1) * 0.65)));
+  white-space: nowrap;
+}
+
+// The number pad (digits and the decimal point) is a shade apart from the other keys.
+.key-digit,
+.key-digit[aria-disabled="true"] {
+  background: var(--lk-color-key-digit);
+}
+
+.key-digit:hover {
+  background: var(--lk-color-key-control);
+}
+
+.key-control,
+.key-control[aria-disabled="true"] {
+  background: var(--lk-color-key-control);
 }
 
 .key-control:hover {
-  background: var(--lk-color-surface);
+  background: var(--lk-color-key);
+}
+
+// The four operations and the equals sign stand out, as on a calculator.
+.key:is(
+  [data-key="divide"],
+  [data-key="times"],
+  [data-key="minus"],
+  [data-key="plus"],
+  [data-key="equals"]
+) {
+  background: var(--lk-color-action);
+  color: var(--lk-color-on-action);
+
+  &:hover {
+    background: var(--lk-color-action-hover);
+  }
+
+  &:active {
+    background: var(--lk-color-action-subtle);
+    color: var(--lk-color-action);
+  }
 }
 
 // The suggested keys stand out from the page below them.
-.suggestion {
-  border-color: var(--lk-color-action);
+.key.suggestion {
   background: var(--lk-color-action-subtle);
   color: var(--lk-color-action);
 }
 
-.suggestion:hover {
-  background: var(--lk-color-surface);
+.key.suggestion:hover {
+  background: var(--lk-color-key);
 }
 
 // The current page: not by color alone, but by the weight too.
 .tab[aria-current="true"] {
   background: var(--lk-color-action);
-  border-color: var(--lk-color-action);
   color: var(--lk-color-on-action);
   font-weight: var(--lk-weight-bold);
 }

@@ -311,7 +311,7 @@ export const UsingTheKeysAndTheEvent: Story = {
       seen.push((event as CustomEvent<KeyPressDetail>).detail),
     );
     // One tab stop: the arrow keys move over the keys, Enter presses.
-    button(host, 'digit-7').focus();
+    button(host, 'digit-1').focus();
     await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowDown}');
     expect(host.shadowRoot?.activeElement?.getAttribute('data-key')).toBe('digit-6');
     await userEvent.keyboard('{ArrowLeft}{ArrowDown}{ArrowDown}{ArrowLeft}');

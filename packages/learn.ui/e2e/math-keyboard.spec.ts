@@ -119,25 +119,25 @@ test.describe('keyboard', () => {
   test('the arrow keys, Home and End move over the keys, Enter and Space press', async ({
     page,
   }) => {
-    await key(page, 'digit-7').focus();
+    await key(page, 'digit-1').focus();
     const at = () =>
       keyboard(page).evaluate((el) => el.shadowRoot?.activeElement?.getAttribute('data-key'));
     await page.keyboard.press('ArrowRight');
-    expect(await at()).toBe('digit-8');
+    expect(await at()).toBe('digit-2');
     await page.keyboard.press('ArrowDown');
     expect(await at()).toBe('digit-5');
     await page.keyboard.press('Home');
     expect(await at()).toBe('digit-4');
     await page.keyboard.press('End');
     expect(await at()).toBe('left');
-    await key(page, 'digit-7').focus();
+    await key(page, 'digit-1').focus();
     await page.keyboard.press('Enter');
     await page.keyboard.press('Space');
-    expect((await state(page)).value).toBe('77');
+    expect((await state(page)).value).toBe('11');
   });
 
   test('Escape gives the focus back to the field', async ({ page }) => {
-    await key(page, 'digit-7').focus();
+    await key(page, 'digit-1').focus();
     await page.keyboard.press('Escape');
     expect((await state(page)).focus).toBe('field');
   });
