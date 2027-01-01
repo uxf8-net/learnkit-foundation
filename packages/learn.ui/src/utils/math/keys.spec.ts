@@ -159,9 +159,9 @@ describe('resolveLayout', () => {
 
   it('keeps the number pad to what a number needs', () => {
     expect(ids(resolveLayout('numpad'))).toEqual([
-      ...['digit-7', 'digit-8', 'digit-9', 'backspace'],
+      ...['digit-1', 'digit-2', 'digit-3', 'backspace'],
       ...['digit-4', 'digit-5', 'digit-6', 'minus'],
-      ...['digit-1', 'digit-2', 'digit-3', 'plus'],
+      ...['digit-7', 'digit-8', 'digit-9', 'plus'],
       ...['digit-0', 'point', 'left', 'right'],
       ...['clear', 'enter'],
     ]);

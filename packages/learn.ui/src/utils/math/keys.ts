@@ -229,11 +229,11 @@ const PAGES: Readonly<Record<KeyPageId, (compact: boolean) => KeyPage>> = {
   numbers: () => ({
     id: 'numbers',
     keys: rows(
-      ['digit-7', 'digit-8', 'digit-9', 'divide', 'sqrt', 'backspace'],
+      ['digit-1', 'digit-2', 'digit-3', 'divide', 'sqrt', 'backspace'],
       ['digit-4', 'digit-5', 'digit-6', 'times', 'fraction', 'left'],
-      ['digit-1', 'digit-2', 'digit-3', 'minus', 'power2', 'right'],
-      ['digit-0', 'point', 'equals', 'plus', 'power', 'enter'],
-      ['parens', 'close-paren', 'space', 'letter-x', 'letter-y', 'clear'],
+      ['digit-7', 'digit-8', 'digit-9', 'minus', 'power2', 'right'],
+      ['digit-0', 'point', 'space', 'plus', 'power', 'enter'],
+      ['parens', 'close-paren', 'clear', 'equals', 'letter-x', 'letter-y'],
     ),
   }),
   letters: (compact) => ({
@@ -317,9 +317,9 @@ const PRESET_PAGES: Readonly<Record<LayoutPreset, readonly [KeyPageId, boolean][
 const NUMPAD: KeyPage = {
   id: 'numbers',
   keys: rows(
-    ['digit-7', 'digit-8', 'digit-9', 'backspace'],
+    ['digit-1', 'digit-2', 'digit-3', 'backspace'],
     ['digit-4', 'digit-5', 'digit-6', 'minus'],
-    ['digit-1', 'digit-2', 'digit-3', 'plus'],
+    ['digit-7', 'digit-8', 'digit-9', 'plus'],
     ['digit-0', 'point', 'left', 'right'],
   ).concat([
     [

@@ -530,7 +530,7 @@ describe('lk-math-keyboard', () => {
     it('gives the focus back to the field on Escape', async () => {
       const input = field('x', 1);
       const { root } = await render(<lk-math-keyboard for="answer" />);
-      keydown(key(root, 'digit-7'), 'Escape');
+      keydown(key(root, 'digit-1'), 'Escape');
       expect(input.focus).toHaveBeenCalled();
     });
   });
@@ -555,7 +555,7 @@ describe('lk-math-keyboard', () => {
 
     it('is one tab stop: the first key, until another has had the focus', async () => {
       const { root, waitForChanges } = await render(<lk-math-keyboard />);
-      expect(stopOf(root)).toEqual(['key:digit-7']);
+      expect(stopOf(root)).toEqual(['key:digit-1']);
       key(root, 'digit-5').dispatchEvent(
         new FocusEvent('focusin', { bubbles: true, composed: true }),
       );
@@ -573,7 +573,7 @@ describe('lk-math-keyboard', () => {
       );
       await waitForChanges();
       await setProps({ disabledKeys: 'digit-5' });
-      expect(stopOf(root)).toEqual(['key:digit-7']);
+      expect(stopOf(root)).toEqual(['key:digit-1']);
     });
 
     it('moves with the arrow keys, over a row and between rows', async () => {
@@ -582,21 +582,21 @@ describe('lk-math-keyboard', () => {
       for (const button of [...keyButtons(root), ...tabs(root)]) {
         button.focus = () => focus(button.getAttribute('data-stop'));
       }
-      const e = keydown(key(root, 'digit-7'), 'ArrowRight');
+      const e = keydown(key(root, 'digit-1'), 'ArrowRight');
       expect(e.defaultPrevented).toBe(true);
-      expect(focus).toHaveBeenLastCalledWith('key:digit-8');
-      keydown(key(root, 'digit-8'), 'ArrowLeft');
-      expect(focus).toHaveBeenLastCalledWith('key:digit-7');
-      keydown(key(root, 'digit-8'), 'ArrowDown');
+      expect(focus).toHaveBeenLastCalledWith('key:digit-2');
+      keydown(key(root, 'digit-2'), 'ArrowLeft');
+      expect(focus).toHaveBeenLastCalledWith('key:digit-1');
+      keydown(key(root, 'digit-2'), 'ArrowDown');
       expect(focus).toHaveBeenLastCalledWith('key:digit-5');
       keydown(key(root, 'digit-5'), 'ArrowUp');
-      expect(focus).toHaveBeenLastCalledWith('key:digit-8');
-      keydown(key(root, 'digit-7'), 'End');
+      expect(focus).toHaveBeenLastCalledWith('key:digit-2');
+      keydown(key(root, 'digit-1'), 'End');
       expect(focus).toHaveBeenLastCalledWith('key:backspace');
       keydown(key(root, 'backspace'), 'Home');
-      expect(focus).toHaveBeenLastCalledWith('key:digit-7');
+      expect(focus).toHaveBeenLastCalledWith('key:digit-1');
       // Up from the first key row goes to the tabs.
-      keydown(key(root, 'digit-9'), 'ArrowUp');
+      keydown(key(root, 'digit-3'), 'ArrowUp');
       expect(focus).toHaveBeenLastCalledWith('tab:functions');
     });
 
@@ -604,11 +604,11 @@ describe('lk-math-keyboard', () => {
       const { root } = await render(<lk-math-keyboard suggestions={false} />);
       const focus = vi.fn();
       for (const button of keyButtons(root)) button.focus = () => focus();
-      expect(keydown(key(root, 'digit-7'), 'ArrowLeft').defaultPrevented).toBe(true);
+      expect(keydown(key(root, 'digit-1'), 'ArrowLeft').defaultPrevented).toBe(true);
       expect(keydown(key(root, 'backspace'), 'ArrowRight').defaultPrevented).toBe(true);
       expect(focus).not.toHaveBeenCalled();
-      expect(keydown(key(root, 'digit-7'), 'a').defaultPrevented).toBe(false);
-      expect(keydown(key(root, 'digit-7'), 'Enter').defaultPrevented).toBe(false);
+      expect(keydown(key(root, 'digit-1'), 'a').defaultPrevented).toBe(false);
+      expect(keydown(key(root, 'digit-1'), 'Enter').defaultPrevented).toBe(false);
     });
 
     it('mirrors the arrows in a right-to-left layout', async () => {
@@ -617,10 +617,10 @@ describe('lk-math-keyboard', () => {
       const focus = vi.fn();
       for (const button of keyButtons(root))
         button.focus = () => focus(button.getAttribute('data-stop'));
-      keydown(key(root, 'digit-8'), 'ArrowRight');
-      expect(focus).toHaveBeenLastCalledWith('key:digit-7');
-      keydown(key(root, 'digit-8'), 'ArrowLeft');
-      expect(focus).toHaveBeenLastCalledWith('key:digit-9');
+      keydown(key(root, 'digit-2'), 'ArrowRight');
+      expect(focus).toHaveBeenLastCalledWith('key:digit-1');
+      keydown(key(root, 'digit-2'), 'ArrowLeft');
+      expect(focus).toHaveBeenLastCalledWith('key:digit-3');
     });
 
     it('says it is done on Escape', async () => {

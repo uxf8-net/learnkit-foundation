@@ -419,10 +419,12 @@ export class LkMathKeyboard {
           tabIndex={stop === id ? 0 : -1}
           aria-label={nameWithGlyph(key.label, keyName(key, lexicon, words))}
           aria-disabled={enabled ? undefined : 'true'}
-          style={{ '--_span': String(key.span ?? 1) }}
+          style={{ '--_span': String(key.span ?? 1), '--_chars': String([...key.label].length) }}
           onClick={() => this.press(key)}
         >
-          <span aria-hidden="true">{key.label}</span>
+          <span class="label" aria-hidden="true">
+            {key.label}
+          </span>
         </button>
       );
     };
