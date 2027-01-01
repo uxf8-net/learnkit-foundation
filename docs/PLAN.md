@@ -252,6 +252,7 @@ of the concept are answered (keypad with `.` only plus a hint for a decimal comm
 - [x] Stories, unit and Playwright tests, the syntax page (how each part is typed), `docs/ACCESSIBILITY.md`, AGENTS and README
 - [ ] Manual pass with VoiceOver, TalkBack, NVDA, voice control, switch access and touch (`docs/ACCESSIBILITY.md`)
 - [x] Released as a minor version of `@uxf8/learn.ui` (0.3.0) _(through the manual `publish` workflow, tokenless)_
+- [x] Docked keyboard for `lk-math-input` (`keyboard-placement="docked"`) _(released 2026-12-30 as `@uxf8/learn.ui@0.4.0`, with `@uxf8/learn.ui-react@0.1.2`, through `publish.yml`, with provenance)_
 
 ---
 
