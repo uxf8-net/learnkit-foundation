@@ -1,5 +1,12 @@
 # @uxf8/learn.ui
 
+## 0.5.0
+
+### Minor Changes
+
+- 22c1009: `lk-math-keyboard` looks more like a calculator: round keys without borders, larger sans-serif labels, and the four operations and the equals sign in the action color. The digits and the decimal point are a shade apart. New color tokens `--lk-color-key`, `--lk-color-key-control` and `--lk-color-key-digit`.
+- 22c1009: The number keys of `lk-math-keyboard` (the numbers page and the `numpad` layout) now read in order, 1 top left to 9 bottom right, then 0 and the decimal point. On the numbers page the equals sign joins the other operators in their column.
+
 ## 0.4.0
 
 ### Minor Changes
